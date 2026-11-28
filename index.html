@@ -280,6 +280,13 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
  <div class="updates-window">
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Что нового?</h2>
+<div class="updates-entry">
+ <div class="updates-entry-date">28.11.2026 · ОБНОВЛЕНИЕ ИНТЕРФЕЙСА</div>
+ <h3>Новая вкладка «Материалы»</h3>
+ <p>В главном меню появился раздел «Материалы». В него перенесена вкладка «Персонажи» со всеми биографиями, изображениями и анимациями. Порядок остальных разделов не изменился.</p>
+ <p>Добавлены три новые категории: «История игроков», «Консоль» и «Карта сервера». Для каждой предусмотрены отдельное оформление, анимации и плавные переходы. Консоль доступна в предварительном режиме, а история игроков и карта сервера появятся в будущем.</p>
+ <a class="updates-link" href="#materials">Открыть материалы →</a>
+</div>
 <div class="updates-entry updates-newyear-entry">
  <div class="updates-entry-date">20.11.2026 · НОВЫЙ ИВЕНТ</div>
  <h3>Новогодние подарки</h3>
@@ -303,7 +310,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" id="updates-done" class="updates-done">Понятно</button>
  </div>
 </div>
-<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small>Новый ивент «Новогодние подарки»</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
+<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small>Новая вкладка «Материалы»</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
 
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><radialgradient id="moon"><stop stop-color="#ffe4a0"></stop><stop offset="1" stop-color="#bf5c2a"></stop></radialgradient><lineargradient id="cloak" x2="1" y2="1"><stop stop-color="#251d32"></stop><stop offset="1" stop-color="#08090e"></stop></lineargradient><lineargradient id="pumpkin" x2="0" y2="1"><stop stop-color="#f8ac45"></stop><stop offset="1" stop-color="#8b361c"></stop></lineargradient><filter id="glow"><fegaussianblur result="b" stddeviation="8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 
@@ -686,7 +693,7 @@ const pages=['home','chapters','chapter1','chapter2','events','newyear-gifts','w
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
 (function(){
-const key='nemine-updates-2026-11-20-newyear';
+const key='nemine-updates-2026-11-28-materials';
 const trigger=document.getElementById('updates-trigger');
 const panel=document.getElementById('updates-panel');
 const toast=document.getElementById('updates-toast');
