@@ -409,8 +409,8 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
  <h3>Зима на nemine</h3><p>Зимнее обновление началось: обморожение, град, метели, согревающая мазь и новые механики выживания. Окончание 01.02.2027.</p><span class="updates-link">Перейти к зимнему обновлению <span aria-hidden="true">→</span></span>
 </a>
 <a class="updates-entry updates-launch-card updates-launch-treasure" href="#treasure-hunt" aria-label="Поиск сокровищ, открыть ивент">
- <div class="updates-launch-top"><span class="updates-entry-date">01.12.2026 · 18:00 МСК</span><span class="updates-launch-status" id="updates-treasure-status">СТАРТ В 18:00</span></div>
- <h3>Поиск сокровищ</h3><p><span id="updates-treasure-start">Ивент начнётся сегодня в 18:00 МСК.</span> Ищите тайники с оружием от 1★ до 5★ и Гларами. Новые загадки каждый день в 14:00 МСК. Завершение 01.01.2027 в 18:00 МСК.</p><span class="updates-link">Перейти к поиску сокровищ <span aria-hidden="true">→</span></span>
+ <div class="updates-launch-top"><span class="updates-entry-date">01.12.2026 · 14:00 МСК</span><span class="updates-launch-status" id="updates-treasure-status">СТАРТ В 14:00</span></div>
+ <h3>Поиск сокровищ</h3><p><span id="updates-treasure-start">Ивент начнётся сегодня в 14:00 МСК.</span> Ищите тайники с оружием от 1★ до 5★ и Гларами. Новые загадки каждый день в 14:00 МСК. Завершение 01.01.2027 в 18:00 МСК.</p><span class="updates-link">Перейти к поиску сокровищ <span aria-hidden="true">→</span></span>
 </a>
 <div class="updates-archive-heading">Предыдущие обновления</div>
 
@@ -913,13 +913,13 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
  const treasureStart=document.getElementById('updates-treasure-start');
  const toastText=document.getElementById('updates-toast-text');
  if(!trigger||!panel||!toast||!closeButton)return;
- const treasureLaunch=Date.parse('2026-12-01T18:00:00+03:00');
+ const treasureLaunch=Date.parse('2026-12-01T14:00:00+03:00');
  function refreshLaunch(){
   const started=Date.now()>=treasureLaunch;
   if(title)title.textContent=started?'Три декабрьских ивента стартовали!':'Сегодня стартуют три ивента!';
-  if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 18:00 МСК.';
-  if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 18:00';
-  if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 18:00 МСК.';
+  if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 14:00 МСК.';
+  if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 14:00';
+  if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 14:00 МСК.';
   if(toastText)toastText.textContent='Проклятие зимы: доступна первая глава';
  }
  refreshLaunch();
