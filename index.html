@@ -481,6 +481,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
  <div class="updates-window">
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
+<a class="updates-entry updates-launch-card updates-launch-treasure" href="#treasure-riddles" aria-label="Прочитать загадку №1 «Отголоски прошлого»">
+ <div class="updates-launch-top"><span class="updates-entry-date">01.12.2026 · ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">НОВАЯ ЗАГАДКА</span></div>
+ <h3>Загадка №1 - «Отголоски прошлого»</h3>
+ <p>В ивенте «Поиск сокровищ» появилась первая загадка.</p>
+ <span class="updates-link">Читать загадку <span aria-hidden="true">→</span></span>
+</a>
 <a class="updates-entry updates-launch-card updates-console-card" href="#console" aria-label="Открыть обновлённую консоль Nemine">
  <div class="updates-launch-top"><span class="updates-entry-date">01.12.2026 · МАТЕРИАЛЫ</span><span class="updates-launch-status">ОБНОВЛЕНИЕ</span></div>
  <div class="console-notice-heading"><h3>Консоль Nemine обновлена</h3><span class="console-notice-symbol" aria-hidden="true">&gt;_<i></i></span></div>
@@ -552,7 +558,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" id="updates-done" class="updates-done">Понятно</button>
  </div>
 </div>
-<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Консоль Nemine обновлена: 121 слово и секретные записи</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
+<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Появилась загадка №1 «Отголоски прошлого»</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
 
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><radialgradient id="moon"><stop stop-color="#ffe4a0"></stop><stop offset="1" stop-color="#bf5c2a"></stop></radialgradient><lineargradient id="cloak" x2="1" y2="1"><stop stop-color="#251d32"></stop><stop offset="1" stop-color="#08090e"></stop></lineargradient><lineargradient id="pumpkin" x2="0" y2="1"><stop stop-color="#f8ac45"></stop><stop offset="1" stop-color="#8b361c"></stop></lineargradient><filter id="glow"><fegaussianblur result="b" stddeviation="8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 
@@ -1080,7 +1086,7 @@ const pages=['home','chapters','chapter1','chapter2','events','newyear-gifts','w
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
 (function(){
- const key='nemine-updates-2026-12-01-console-archive';
+ const key='nemine-updates-2026-12-01-treasure-riddle-1';
  const trigger=document.getElementById('updates-trigger');
  const panel=document.getElementById('updates-panel');
  const toast=document.getElementById('updates-toast');
@@ -1098,7 +1104,7 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
   if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 14:00 МСК.';
   if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 14:00';
   if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 14:00 МСК.';
-  if(toastText)toastText.textContent='Консоль Nemine обновлена: 121 слово и секретные записи';
+  if(toastText)toastText.textContent='Появилась загадка №1 «Отголоски прошлого»';
  }
  refreshLaunch();
  const remaining=treasureLaunch-Date.now();
