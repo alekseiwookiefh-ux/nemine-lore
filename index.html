@@ -352,6 +352,20 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(max-width:600px){#updates-panel .updates-window{max-height:88dvh}#updates-panel .updates-launch-card{padding:13px 12px}#updates-panel .updates-launch-summary h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){#updates-panel,#updates-panel .updates-window,#updates-panel .updates-entry,#updates-panel .updates-entry:before,#updates-panel .updates-link span,#updates-panel .updates-close,#updates-panel .updates-done,#updates-toast{transition:none!important;transform:none!important}}
 </style>
+<style id="nemine-latest-updates-style">
+#updates-panel .updates-latest-heading{margin:8px 0 10px;color:#e7c8a8;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+#updates-panel .updates-latest-card{border-inline-start:3px solid rgba(var(--notice-rgb),.58)}
+#updates-panel .updates-latest-head{display:flex;align-items:center;gap:10px;margin:7px 0}
+#updates-panel .updates-latest-head h3{margin:0;line-height:1.25}
+#updates-panel .updates-latest-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;color:var(--notice-accent);background:rgba(var(--notice-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--notice-rgb),.28);font-size:16px;transition:transform .28s ease,box-shadow .28s ease}
+#updates-panel .updates-latest-card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(var(--notice-rgb),.10) 50%,transparent 70%);transform:translateX(-130%)}
+#updates-panel.is-open .updates-latest-card{animation:updatesLatestArrive .48s cubic-bezier(.2,.75,.3,1) backwards;animation-delay:calc(60ms + var(--updates-order)*70ms)}
+#updates-panel.is-open .updates-latest-card::after{animation:updatesLatestShine .95s ease-out backwards;animation-delay:calc(180ms + var(--updates-order)*95ms)}
+#updates-panel .updates-latest-card:is(:hover,:focus-visible) .updates-latest-icon{transform:rotate(-9deg) scale(1.08);box-shadow:0 0 12px rgba(var(--notice-rgb),.34)}
+@keyframes updatesLatestArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes updatesLatestShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){#updates-panel.is-open .updates-latest-card,#updates-panel.is-open .updates-latest-card::after{animation:none}#updates-panel .updates-latest-icon{transition:none}#updates-panel .updates-latest-card:is(:hover,:focus-visible) .updates-latest-icon{transform:none}}
+</style>
 <style id="nemine-winter-lore-style">
 #winter-nemine .winter-lore-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}
 #winter-nemine .winter-lore-actions .btn{margin:0}
@@ -490,6 +504,37 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
  <div class="updates-window">
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
+  <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-new-characters">
+   <div class="updates-launch-top"><span class="updates-entry-date">ЗИМНИЙ ИВЕНТ</span><span class="updates-launch-status">НОВЫЕ NPC</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">❄</span><h3>Норвин и Рудольф</h3></div>
+   <p>В зимнем ивенте появились два новых персонажа. Норвин что-то скрывает, а Рудольф предлагает специальное задание.</p>
+   <span class="updates-link">Познакомиться с персонажами <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:1" href="#winter-lore" data-updates-target="winter-lore-chapter-3">
+   <div class="updates-launch-top"><span class="updates-entry-date">ПРОКЛЯТИЕ ЗИМЫ</span><span class="updates-launch-status">ГЛАВА III</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">✧</span><h3>На следу бандитов</h3></div>
+   <p>Дед Мороз и Revi16 отправились на поиски бандитов. Чем закончилась вылазка и что нового стало известно об Архонтах?</p>
+   <span class="updates-link">Читать главу III <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="updates-entry updates-launch-card updates-launch-treasure updates-latest-card" style="--updates-order:2" href="#treasure-riddles" data-updates-target="treasure-riddle-2">
+   <div class="updates-launch-top"><span class="updates-entry-date">ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">ЗАГАДКА №2</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">◇</span><h3>Там, где молчат руины</h3></div>
+   <p>Вторая загадка уже на сайте. Разгадайте подсказку о забытом замке и отправляйтесь на поиски тайника.</p>
+   <span class="updates-link">Читать загадку №2 <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:3" href="#winter-lore" data-updates-target="winter-lore-chapter-2">
+   <div class="updates-launch-top"><span class="updates-entry-date">ПРОКЛЯТИЕ ЗИМЫ</span><span class="updates-launch-status">ГЛАВА II</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">❅</span><h3>Итоги первой встречи</h3></div>
+   <p>Игроки заслужили доверие Деда Мороза, построили ему дом и починили сани. Затем на Некомпани напали бандиты.</p>
+   <span class="updates-link">Читать итоги встречи <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:4" href="#winter-nemine" data-updates-target="winter-new-inhabitants">
+   <div class="updates-launch-top"><span class="updates-entry-date">ЗИМА НА NEMINE</span><span class="updates-launch-status">НОВЫЕ ВСТРЕЧИ</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">✦</span><h3>Новые обитатели мира</h3></div>
+   <p>В мире появились странники и бандиты. С одними можно поговорить или нанять их в спутники, от других лучше держаться подальше.</p>
+   <span class="updates-link">Открыть новость <span aria-hidden="true">→</span></span>
+  </a>
 <a class="updates-entry updates-launch-card updates-launch-treasure" href="#treasure-riddles" aria-label="Прочитать загадку №1 «Отголоски прошлого»">
  <div class="updates-launch-top"><span class="updates-entry-date">01.12.2026 · ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">НОВАЯ ЗАГАДКА</span></div>
  <h3>Загадка №1 - «Отголоски прошлого»</h3>
@@ -567,7 +612,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" id="updates-done" class="updates-done">Понятно</button>
  </div>
 </div>
-<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Появилась загадка №1 «Отголоски прошлого»</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
+<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Новые персонажи, главы II и III и загадка №2</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
 
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><radialgradient id="moon"><stop stop-color="#ffe4a0"></stop><stop offset="1" stop-color="#bf5c2a"></stop></radialgradient><lineargradient id="cloak" x2="1" y2="1"><stop stop-color="#251d32"></stop><stop offset="1" stop-color="#08090e"></stop></lineargradient><lineargradient id="pumpkin" x2="0" y2="1"><stop stop-color="#f8ac45"></stop><stop offset="1" stop-color="#8b361c"></stop></lineargradient><filter id="glow"><fegaussianblur result="b" stddeviation="8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 
@@ -1203,7 +1248,7 @@ const pages=['home','chapters','chapter1','chapter2','events','newyear-gifts','w
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
 (function(){
- const key='nemine-updates-2026-12-01-treasure-riddle-1';
+ const key='nemine-updates-2026-12-02-winter-and-riddle-2';
  const trigger=document.getElementById('updates-trigger');
  const panel=document.getElementById('updates-panel');
  const toast=document.getElementById('updates-toast');
@@ -1221,7 +1266,7 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
   if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 14:00 МСК.';
   if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 14:00';
   if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 14:00 МСК.';
-  if(toastText)toastText.textContent='Появилась загадка №1 «Отголоски прошлого»';
+  if(toastText)toastText.textContent='Новые персонажи, главы II и III и загадка №2';
  }
  refreshLaunch();
  const remaining=treasureLaunch-Date.now();
@@ -1273,7 +1318,24 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
  document.getElementById('updates-toast-open').addEventListener('click',showUpdates);
  document.getElementById('updates-toast-dismiss').addEventListener('click',markSeen);
  panel.addEventListener('click',event=>{if(event.target===panel)hideUpdates()});
- panel.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>hideUpdates(false)));
+ panel.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const target=link.dataset.updatesTarget&&document.getElementById(link.dataset.updatesTarget);
+  hideUpdates(false);
+  if(!target)return;
+  event.preventDefault();
+  const hash=link.getAttribute('href');
+  const reveal=()=>window.setTimeout(()=>{
+   if(location.hash!==hash||panelOpen)return;
+   const heading=target.querySelector('h2')||target;
+   if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
+   heading.focus({preventScroll:true});
+   const offset=(document.querySelector('header')?.offsetHeight||0)+16;
+   window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:motionReduced()?'auto':'smooth'});
+  },motionReduced()?0:360);
+  if(location.hash===hash)reveal();
+  else{window.addEventListener('hashchange',reveal,{once:true});location.hash=hash;}
+ }));
  document.addEventListener('keydown',event=>{
   if(!panelOpen)return;
   if(event.key==='Escape'){event.preventDefault();hideUpdates();return}
