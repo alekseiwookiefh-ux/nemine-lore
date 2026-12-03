@@ -366,6 +366,28 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @keyframes updatesLatestShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
 @media(prefers-reduced-motion:reduce){#updates-panel.is-open .updates-latest-card,#updates-panel.is-open .updates-latest-card::after{animation:none}#updates-panel .updates-latest-icon{transition:none}#updates-panel .updates-latest-card:is(:hover,:focus-visible) .updates-latest-icon{transform:none}}
 </style>
+<style id="nemine-npc-update-style">
+#winter-nemine #winter-nemine-npc-update .npcu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+#winter-nemine #winter-nemine-npc-update .npcu-card{min-width:0;padding:clamp(15px,2.8vw,25px);border:1px solid #9bdfed40;border-radius:14px;background:radial-gradient(ellipse at top right,#62bcd21a,transparent 65%),#102630}
+#winter-nemine #winter-nemine-npc-update .npcu-card h3{margin:0 0 12px;color:#c9f6ff}
+#winter-nemine #winter-nemine-npc-update .npcu-card ul{margin:0 0 15px;padding-inline-start:1.25em;line-height:1.55}
+#winter-nemine #winter-nemine-npc-update .npcu-card li+li{margin-top:7px}
+#winter-nemine #winter-nemine-npc-update .npcu-card> :last-child{margin-bottom:0}
+#winter-nemine #winter-nemine-npc-update .npcu-commands{grid-column:1/-1}
+#winter-nemine #winter-nemine-npc-update .npcu-commands dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#winter-nemine #winter-nemine-npc-update .npcu-commands dl div{padding:11px 13px;border:1px solid #a4eff519;border-radius:9px;background:#0a1c24}
+#winter-nemine #winter-nemine-npc-update .npcu-commands dd{margin:5px 0 0}
+#winter-nemine #winter-nemine-npc-update .npcu-card code{color:#aeebf3;overflow-wrap:anywhere}
+#winter-nemine #winter-nemine-npc-update .npcu-outlook{border-inline-start:2px solid #8fdae8;padding-inline-start:14px}
+#updates-panel .npcu-notice{--notice-rgb:122,222,233;--notice-accent:#c3f7ff;background:radial-gradient(ellipse at 100% 0%,#59cbe52d,transparent 60%),linear-gradient(125deg,#13313b,#17222e);border-color:#82def38c}
+#updates-panel .npcu-notice .updates-latest-icon svg{width:18px;height:18px}
+#updates-panel.is-open .npcu-notice .updates-latest-icon svg{animation:npcuIconTurn .8s cubic-bezier(.2,.75,.25,1) backwards}
+#updates-panel.is-open .npcu-notice .updates-launch-status{animation:npcuBadgeFrost 1.5s ease-out .18s 1}
+@keyframes npcuIconTurn{from{opacity:.35;transform:rotate(-90deg) scale(.65)}to{opacity:1;transform:none}}
+@keyframes npcuBadgeFrost{0%,100%{box-shadow:none}40%{box-shadow:0 0 15px #8aeaff73}}
+@media(max-width:700px){#winter-nemine #winter-nemine-npc-update .npcu-grid,#winter-nemine #winter-nemine-npc-update .npcu-commands dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#updates-panel.is-open .npcu-notice .updates-latest-icon svg,#updates-panel.is-open .npcu-notice .updates-launch-status{animation:none}}
+</style>
 <style id="nemine-winter-lore-style">
 #winter-nemine .winter-lore-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}
 #winter-nemine .winter-lore-actions .btn{margin:0}
@@ -505,6 +527,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card npcu-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-nemine-npc-update">
+   <div class="updates-launch-top"><span class="updates-entry-date">03.12.2026 · ЗИМА НА NEMINE</span><span class="updates-launch-status">ОБНОВЛЕНИЕ NPC</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 5l3 3 3-3m-6 14 3-3 3 3M4.8 10.7l4.2-1.1-1.1-4.2m8.2 13.2L15 14.4l4.2-1.1M4.8 13.3 9 14.4l-1.1 4.2m8.2-13.2L15 9.6l4.2 1.1"/></svg></span><h3>NemineNPC: компаньоны и враги</h3></div>
+   <p>Персональные компаньоны, очки отношений, охрана ферм и новые реплики союзников и противников.</p>
+   <span class="updates-link">Читать обновление <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-new-characters">
    <div class="updates-launch-top"><span class="updates-entry-date">02.12.2026 · ЗИМНИЙ ИВЕНТ</span><span class="updates-launch-status">НОВЫЕ NPC</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">❄</span><h3>Норвин и Рудольф</h3></div>
@@ -612,7 +640,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" id="updates-done" class="updates-done">Понятно</button>
  </div>
 </div>
-<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Новые персонажи, главы II и III и загадка №2</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
+<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">NemineNPC: новые механики компаньонов и врагов</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
 
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><radialgradient id="moon"><stop stop-color="#ffe4a0"></stop><stop offset="1" stop-color="#bf5c2a"></stop></radialgradient><lineargradient id="cloak" x2="1" y2="1"><stop stop-color="#251d32"></stop><stop offset="1" stop-color="#08090e"></stop></lineargradient><lineargradient id="pumpkin" x2="0" y2="1"><stop stop-color="#f8ac45"></stop><stop offset="1" stop-color="#8b361c"></stop></lineargradient><filter id="glow"><fegaussianblur result="b" stddeviation="8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 
@@ -932,6 +960,69 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <img src="winter-npc-bandit.png" width="2560" height="1440" loading="lazy" decoding="async" alt="Бандит третьего уровня на заснеженном склоне" style="display:block;width:100%;height:auto;border-radius:12px">
    </div>
   </article>
+  <article class="eventbody" id="winter-nemine-npc-update" aria-labelledby="winter-nemine-npc-update-title">
+   <div class="kicker">03.12.2026 · ОБНОВЛЕНИЕ ПЛАГИНА</div>
+   <h2 id="winter-nemine-npc-update-title">ОБНОВЛЕНИЕ NEMINENPC | НОВЫЕ МЕХАНИКИ КОМПАНЬОНОВ И ВРАГОВ</h2>
+   <p>Вышло масштабное обновление системы НПС, затрагивающее компаньонов, отношения с персонажами, взаимодействия и боевое поведение противников.</p>
+   <div class="npcu-grid">
+    <section class="npcu-card" aria-labelledby="npcu-companions-title">
+     <h3 id="npcu-companions-title">Персональные компаньоны</h3>
+     <p>Теперь каждый игрок получает собственную копию нанятого НПС. Одного персонажа могут одновременно нанять несколько игроков, при этом у каждого будет свой независимый компаньон.</p>
+     <ul>
+      <li>Найм и продление доступны через <code>/neminenpc traveler</code>.</li>
+      <li>Некоторые персонажи доступны для найма исключительно при личной встрече в мире.</li>
+      <li>Добавлена возможность посадить компаньона на голову. Для снятия нажмите <kbd>Shift</kbd>.</li>
+      <li>Добавлен режим охраны фермы с настройкой радиуса от 2 до 24 блоков и выбором целей. Опыт и добыча выпадают как при обычном убийстве игроком.</li>
+     </ul>
+    </section>
+    <section class="npcu-card" aria-labelledby="npcu-relations-title">
+     <h3 id="npcu-relations-title">Система отношений</h3>
+     <p>ОО (очки отношений) - показатель вашей дружбы с конкретным персонажем. Максимальное количество - 1000 ОО.</p>
+     <p>Чем выше уровень отношений, тем больше доступных взаимодействий и скидка на найм компаньона - от 3% до 50%.</p>
+     <p><strong>Доступные взаимодействия:</strong></p>
+     <ul>
+      <li>Обнять - +15 ОО.</li>
+      <li>Ходить за руку - +10 ОО.</li>
+      <li>Сидеть вместе - +5 ОО.</li>
+      <li>Поцеловать - +20 ОО (с 3 уровня).</li>
+      <li>Дать лютую - +30 ОО (с 4 уровня).</li>
+     </ul>
+     <p>Каждое взаимодействие сопровождается собственными эффектами, звуками и анимациями. На получение очков за отдельные действия действуют ограничения.</p>
+     <p>При первом найме открывается уровень отношений «Знакомые».</p>
+    </section>
+    <section class="npcu-card" aria-labelledby="npcu-voices-title">
+     <h3 id="npcu-voices-title">Реплики компаньонов</h3>
+     <p>Теперь компаньоны реагируют на происходящее вокруг своего хозяина:</p>
+     <ul>
+      <li>Убийство мобов и игроков.</li>
+      <li>Смерть и возрождение хозяина.</li>
+      <li>Критически низкий уровень здоровья.</li>
+      <li>Нападение другого игрока.</li>
+      <li>Найм компаньона и случайные разговоры.</li>
+     </ul>
+     <p>Реплики произносятся с определённым шансом и имеют ограничения по частоте. Их слышат хозяин и игроки в радиусе 16 блоков.</p>
+     <p>Отключить реплики можно в разделе «Команды» вашего компаньона.</p>
+    </section>
+    <section class="npcu-card" aria-labelledby="npcu-enemies-title">
+     <h3 id="npcu-enemies-title">Боевые реплики противников</h3>
+     <p>Враждебные НПС теперь реагируют на начало сражения, получение урона, атаки, низкий уровень здоровья, гибель и попытки игрока сбежать.</p>
+     <p>Обычные диалоги с враждебными НПС отключены. Нейтральные персонажи продолжают общаться вне боя.</p>
+    </section>
+    <section class="npcu-card npcu-commands" aria-labelledby="npcu-commands-title">
+     <h3 id="npcu-commands-title">Актуальные команды</h3>
+     <dl>
+      <div><dt><code>/neminenpc traveler</code></dt><dd>Меню найма компаньонов.</dd></div>
+      <div><dt><code>/neminenpc traveler list</code></dt><dd>Список ваших компаньонов.</dd></div>
+      <div><dt><code>/neminenpc traveler tp &lt;ник&gt;</code></dt><dd>Телепортироваться к компаньону.</dd></div>
+      <div><dt><code>/neminenpc traveler tphere &lt;ник&gt;</code></dt><dd>Призвать компаньона к себе.</dd></div>
+     </dl>
+    </section>
+   </div>
+   <div class="npcu-outlook">
+    <p><strong>В дальнейшем планируется расширение системы отношений, добавление новых взаимодействий, уровней дружбы и возможности получения Глар за развитие отношений с персонажами.</strong></p>
+    <p><em>Компаньоны становятся не просто помощниками, а полноценными спутниками ваших приключений в мире Немайна.</em></p>
+   </div>
+  </article>
   <article class="eventbody" id="winter-new-characters" aria-labelledby="winter-new-characters-title">
    <h2 id="winter-new-characters-title">❄️ НОВЫЕ ПЕРСОНАЖИ | ПРОКЛЯТИЕ ЗИМЫ</h2>
    <p>В рамках зимнего сюжетного события в мире Немайна появились два новых уникальных персонажа, с которыми игроки уже могут взаимодействовать.</p>
@@ -1248,7 +1339,7 @@ const pages=['home','chapters','chapter1','chapter2','events','newyear-gifts','w
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
 (function(){
- const key='nemine-updates-2026-12-02-winter-and-riddle-2';
+ const key='nemine-updates-2026-12-03-neminenpc';
  const trigger=document.getElementById('updates-trigger');
  const panel=document.getElementById('updates-panel');
  const toast=document.getElementById('updates-toast');
@@ -1266,7 +1357,7 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
   if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 14:00 МСК.';
   if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 14:00';
   if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 14:00 МСК.';
-  if(toastText)toastText.textContent='Новые персонажи, главы II и III и загадка №2';
+  if(toastText)toastText.textContent='NemineNPC: новые механики компаньонов и врагов';
  }
  refreshLaunch();
  const remaining=treasureLaunch-Date.now();
