@@ -407,6 +407,27 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(max-width:700px){#winter-nemine #winter-valdrik-aurel .wva-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-valdrik-aurel .wva-card::after{animation:none}#winter-nemine #winter-valdrik-aurel .wva-card{transition:none}#winter-nemine #winter-valdrik-aurel .wva-card:hover{transform:none}}
 </style>
+<style id="nemine-winter-highlighted-card-effects">
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card),#winter-nemine #winter-nemine-npc-update .npcu-commands dl>div{--wfx-rgb:135,210,235;--wfx-ink:#d8f6ff;--wfx-delay:0s;position:relative;isolation:isolate;overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+#winter-nemine #winter-new-characters [aria-labelledby="winter-norvin-title"]{--wfx-rgb:186,159,255;--wfx-ink:#e1d6ff;--wfx-delay:-1s}
+#winter-nemine #winter-new-characters [aria-labelledby="winter-rudolf-title"]{--wfx-rgb:255,201,133;--wfx-ink:#ffe1b4;--wfx-delay:-4s}
+#winter-nemine #winter-nemine-npc-update [aria-labelledby="npcu-relations-title"]{--wfx-rgb:147,224,209;--wfx-ink:#d2f8ee;--wfx-delay:-3s}
+#winter-nemine #winter-nemine-npc-update [aria-labelledby="npcu-voices-title"]{--wfx-rgb:169,206,252;--wfx-ink:#d7ebff;--wfx-delay:-5s}
+#winter-nemine #winter-nemine-npc-update [aria-labelledby="npcu-enemies-title"]{--wfx-rgb:168,190,231;--wfx-ink:#dce9ff;--wfx-delay:-7s}
+#winter-nemine #winter-nemine-npc-update .npcu-commands{--wfx-delay:-2s}
+#winter-nemine #winter-nemine-npc-update .npcu-commands dl>div{--wfx-delay:-3s}
+#winter-nemine #winter-nemine-npc-update .npcu-commands dl>div:nth-child(2n){--wfx-delay:-6s}
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 95% 0%,rgba(var(--wfx-rgb),.17),transparent 58%)}
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card,#winter-nemine-npc-update .npcu-commands dl>div)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(var(--wfx-rgb),.105) 49%,transparent 70%);transform:translateX(-125%)}
+#winter-nemine.active :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card,#winter-nemine-npc-update .npcu-commands dl>div)::after{animation:wvaFrostShine 8s ease-in-out var(--wfx-delay) infinite}
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card) h3{color:var(--wfx-ink)}
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card,#winter-nemine-npc-update .npcu-commands dl>div):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(var(--wfx-rgb),.43),0 7px 22px rgba(var(--wfx-rgb),.13)}
+#updates-panel .wfx-npc-notice{--notice-rgb:135,216,206;--notice-accent:#caffef;border-color:#8ee7d980;background:radial-gradient(ellipse at top right,#59ae9442,transparent 62%),linear-gradient(125deg,#142e37,#10252c)}
+@media(prefers-reduced-motion:reduce){
+#winter-nemine.active :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card,#winter-nemine-npc-update .npcu-commands dl>div)::after{animation:none}
+#winter-nemine :is(#winter-new-characters [aria-labelledby="winter-norvin-title"],#winter-new-characters [aria-labelledby="winter-rudolf-title"],#winter-nemine-npc-update .npcu-card,#winter-nemine-npc-update .npcu-commands dl>div){transition:none;transform:none}
+}
+</style>
 <style id="nemine-winter-video-style">
 #winter-nemine #winter-curse-video{position:relative;isolation:isolate;overflow:hidden;border-color:#8ee7ee69;background:radial-gradient(ellipse at 90% 0,#28728245,transparent 58%),linear-gradient(140deg,#14333f,#0a1c26 77%);box-shadow:0 14px 35px #07151b70}
 #winter-nemine #winter-curse-video::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 33%,#94edff24 49%,transparent 65%);transform:translateX(-120%)}
@@ -565,6 +586,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wfx-npc-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-valdrik-aurel">
+   <div class="updates-launch-top"><span class="updates-entry-date">03.12.2026 · ПРОКЛЯТИЕ ЗИМЫ</span><span class="updates-launch-status">НОВЫЕ NPC</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">❄</span><h3>Вальдрик и Аурель</h3></div>
+   <p>В рамках зимнего сюжетного события мир Немайна продолжает пополняться новыми персонажами. Каждый из них обладает собственной историей, характером и информацией, которая может помочь игрокам разобраться в происходящих событиях.</p>
+   <span class="updates-link">Познакомиться с персонажами <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card npcu-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-nemine-npc-update">
    <div class="updates-launch-top"><span class="updates-entry-date">03.12.2026 · ЗИМА НА NEMINE</span><span class="updates-launch-status">ОБНОВЛЕНИЕ NPC</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 5l3 3 3-3m-6 14 3-3 3 3M4.8 10.7l4.2-1.1-1.1-4.2m8.2 13.2L15 14.4l4.2-1.1M4.8 13.3 9 14.4l-1.1 4.2m8.2-13.2L15 9.6l4.2 1.1"/></svg></span><h3>NemineNPC: компаньоны и враги</h3></div>
@@ -678,7 +705,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" id="updates-done" class="updates-done">Понятно</button>
  </div>
 </div>
-<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">NemineNPC: новые механики компаньонов и врагов</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
+<div class="updates-toast" id="updates-toast" role="status" hidden><span class="toast-exclamation">!</span><div><strong>Новое на Nemine</strong><small id="updates-toast-text">Проклятие зимы: Вальдрик и Аурель</small></div><button type="button" id="updates-toast-open">Посмотреть</button><button type="button" id="updates-toast-dismiss" aria-label="Скрыть уведомление">×</button></div>
 
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><radialgradient id="moon"><stop stop-color="#ffe4a0"></stop><stop offset="1" stop-color="#bf5c2a"></stop></radialgradient><lineargradient id="cloak" x2="1" y2="1"><stop stop-color="#251d32"></stop><stop offset="1" stop-color="#08090e"></stop></lineargradient><lineargradient id="pumpkin" x2="0" y2="1"><stop stop-color="#f8ac45"></stop><stop offset="1" stop-color="#8b361c"></stop></lineargradient><filter id="glow"><fegaussianblur result="b" stddeviation="8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 
@@ -1084,7 +1111,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   </article>
   <article class="eventbody" id="winter-valdrik-aurel" aria-labelledby="winter-valdrik-aurel-title">
    <div class="kicker">03.12.2026 · НОВЫЕ NPC</div>
-   <h2 id="winter-valdrik-aurel-title">❄️ НОВЫЕ ПЕРСОНАЖИ | ПРОКЛЯТИЕ ЗИМЫ</h2>
+   <h2 id="winter-valdrik-aurel-title">Вальдрик и Аурель | ПРОКЛЯТИЕ ЗИМЫ</h2>
    <p>В рамках зимнего сюжетного события мир Немайна продолжает пополняться новыми персонажами. Каждый из них обладает собственной историей, характером и информацией, которая может помочь игрокам разобраться в происходящих событиях.</p>
    <div class="wva-grid">
     <section class="wva-card" aria-labelledby="wva-valdrik-title">
@@ -1417,7 +1444,7 @@ const pages=['home','chapters','chapter1','chapter2','events','newyear-gifts','w
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
 (function(){
- const key='nemine-updates-2026-12-03-neminenpc';
+ const key='nemine-updates-2026-12-03-valdrik-aurel';
  const trigger=document.getElementById('updates-trigger');
  const panel=document.getElementById('updates-panel');
  const toast=document.getElementById('updates-toast');
@@ -1435,7 +1462,7 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
   if(description)description.textContent=started?'Новогодние подарки, зимнее обновление и поиск сокровищ уже доступны игрокам.':'Новогодние подарки и зима уже начались. Поиск сокровищ стартует сегодня в 14:00 МСК.';
   if(treasureStatus)treasureStatus.textContent=started?'СТАРТОВАЛ':'СТАРТ В 14:00';
   if(treasureStart)treasureStart.textContent=started?'Ивент стартовал!':'Ивент начнётся сегодня в 14:00 МСК.';
-  if(toastText)toastText.textContent='NemineNPC: новые механики компаньонов и врагов';
+  if(toastText)toastText.textContent='Проклятие зимы: Вальдрик и Аурель';
  }
  refreshLaunch();
  const remaining=treasureLaunch-Date.now();
