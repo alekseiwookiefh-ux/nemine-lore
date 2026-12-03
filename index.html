@@ -388,6 +388,25 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(max-width:700px){#winter-nemine #winter-nemine-npc-update .npcu-grid,#winter-nemine #winter-nemine-npc-update .npcu-commands dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#updates-panel.is-open .npcu-notice .updates-latest-icon svg,#updates-panel.is-open .npcu-notice .updates-launch-status{animation:none}}
 </style>
+<style id="nemine-winter-npc-valdrik-aurel-style">
+#winter-nemine #winter-valdrik-aurel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 4% 0,#6294b329,transparent 58%),radial-gradient(ellipse at 98% 85%,#397d6242,transparent 58%),linear-gradient(140deg,#16313b,#10232d 52%,#122932)}
+#winter-nemine #winter-valdrik-aurel .wva-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+#winter-nemine #winter-valdrik-aurel .wva-card{--wva-rgb:151,201,255;--wva-ink:#c9e7ff;position:relative;isolation:isolate;min-width:0;overflow:hidden;padding:clamp(14px,2.6vw,22px);border:1px solid rgba(var(--wva-rgb),.32);border-radius:14px;background:radial-gradient(ellipse at 100% 0,rgba(var(--wva-rgb),.12),transparent 62%),#10242d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+#winter-nemine #winter-valdrik-aurel .wva-forest{--wva-rgb:133,225,180;--wva-ink:#c5ffe2}
+#winter-nemine #winter-valdrik-aurel .wva-card:hover{transform:translateY(-3px);border-color:rgba(var(--wva-rgb),.68);box-shadow:0 10px 30px rgba(var(--wva-rgb),.14)}
+#winter-nemine #winter-valdrik-aurel .wva-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(var(--wva-rgb),.11) 49%,transparent 70%);transform:translateX(-125%)}
+#winter-nemine.active #winter-valdrik-aurel .wva-card::after{animation:wvaFrostShine 8s ease-in-out infinite}
+#winter-nemine.active #winter-valdrik-aurel .wva-forest::after{animation-delay:-4s}
+#winter-nemine #winter-valdrik-aurel .wva-card h3{margin:0 0 8px;color:var(--wva-ink)}
+#winter-nemine #winter-valdrik-aurel .wva-coords{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:5px 8px;border:1px solid rgba(var(--wva-rgb),.33);border-radius:7px;color:var(--wva-ink);background:#0b1c24;font-size:12px}
+#winter-nemine #winter-valdrik-aurel .wva-card img{display:block;width:100%;height:auto;aspect-ratio:1672/941;border-radius:9px;margin-bottom:17px}
+#winter-nemine #winter-valdrik-aurel .wva-card>:last-child{margin-bottom:0}
+#winter-nemine #winter-valdrik-aurel .wva-outro{padding-inline-start:14px;border-inline-start:2px solid #8ee5ee;box-shadow:-5px 0 10px -10px #90eefc}
+#winter-nemine #winter-valdrik-aurel .wva-outro>:last-child{margin-bottom:0}
+@keyframes wvaFrostShine{0%,36%{transform:translateX(-125%)}70%,100%{transform:translateX(125%)}}
+@media(max-width:700px){#winter-nemine #winter-valdrik-aurel .wva-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-valdrik-aurel .wva-card::after{animation:none}#winter-nemine #winter-valdrik-aurel .wva-card{transition:none}#winter-nemine #winter-valdrik-aurel .wva-card:hover{transform:none}}
+</style>
 <style id="nemine-winter-video-style">
 #winter-nemine #winter-curse-video{position:relative;isolation:isolate;overflow:hidden;border-color:#8ee7ee69;background:radial-gradient(ellipse at 90% 0,#28728245,transparent 58%),linear-gradient(140deg,#14333f,#0a1c26 77%);box-shadow:0 14px 35px #07151b70}
 #winter-nemine #winter-curse-video::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 33%,#94edff24 49%,transparent 65%);transform:translateX(-120%)}
@@ -1061,6 +1080,32 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
    <div class="npcu-outlook">
     <p><strong>В дальнейшем планируется расширение системы отношений, добавление новых взаимодействий, уровней дружбы и возможности получения Глар за развитие отношений с персонажами.</strong></p>
     <p><em>Компаньоны становятся не просто помощниками, а полноценными спутниками ваших приключений в мире Немайна.</em></p>
+   </div>
+  </article>
+  <article class="eventbody" id="winter-valdrik-aurel" aria-labelledby="winter-valdrik-aurel-title">
+   <div class="kicker">03.12.2026 · НОВЫЕ NPC</div>
+   <h2 id="winter-valdrik-aurel-title">❄️ НОВЫЕ ПЕРСОНАЖИ | ПРОКЛЯТИЕ ЗИМЫ</h2>
+   <p>В рамках зимнего сюжетного события мир Немайна продолжает пополняться новыми персонажами. Каждый из них обладает собственной историей, характером и информацией, которая может помочь игрокам разобраться в происходящих событиях.</p>
+   <div class="wva-grid">
+    <section class="wva-card" aria-labelledby="wva-valdrik-title">
+     <h3 id="wva-valdrik-title">⚔️ Вальдрик</h3>
+     <p class="wva-coords"><span>X Y Z</span> <code>-9 71 -50</code></p>
+     <img src="winter-npc-valdrik.png" width="1672" height="941" loading="lazy" decoding="async" alt="Вальдрик среди заснеженных каменных колонн">
+     <p>Сдержанный и наблюдательный персонаж, обращающий внимание на необычные изменения окружающего мира. В ходе разговора с ним игроки смогут услышать интересные сведения и размышления о происходящем.</p>
+     <p>Его слова могут помочь лучше понять текущую ситуацию и обратить внимание на детали, которые ранее оставались незамеченными. Возможно, некоторые его наблюдения имеют гораздо большее значение, чем кажется на первый взгляд.</p>
+    </section>
+    <section class="wva-card wva-forest" aria-labelledby="wva-aurel-title">
+     <h3 id="wva-aurel-title">🌿 Аурель</h3>
+     <p class="wva-coords"><span>X Y Z</span> <code>13 66 -55</code></p>
+     <img src="winter-npc-aurel.png" width="1672" height="941" loading="lazy" decoding="async" alt="Аурель с посохом у заснеженной тропы">
+     <p>Загадочная, но дружелюбная странница, обладающая интересными сведениями о происходящих в мире событиях.</p>
+     <p>При общении с Аурель игроки смогут получить новые сюжетные подсказки, а также принять участие в специальном квесте с ценными наградами.</p>
+     <p>Рекомендуем внимательно изучить её диалоги и не упускать возможность выполнить предложенное задание.</p>
+    </section>
+   </div>
+   <div class="wva-outro">
+    <p><strong>Отправляйтесь на поиски новых персонажей, изучайте их истории и раскрывайте тайны зимнего события.</strong></p>
+    <p><em>Мир постепенно меняется. Но далеко не каждый замечает происходящее.</em></p>
    </div>
   </article>
   <article class="eventbody" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
