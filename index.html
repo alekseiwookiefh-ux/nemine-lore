@@ -388,6 +388,25 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(max-width:700px){#winter-nemine #winter-nemine-npc-update .npcu-grid,#winter-nemine #winter-nemine-npc-update .npcu-commands dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#updates-panel.is-open .npcu-notice .updates-latest-icon svg,#updates-panel.is-open .npcu-notice .updates-launch-status{animation:none}}
 </style>
+<style id="nemine-winter-video-style">
+#winter-nemine #winter-curse-video{position:relative;isolation:isolate;overflow:hidden;border-color:#8ee7ee69;background:radial-gradient(ellipse at 90% 0,#28728245,transparent 58%),linear-gradient(140deg,#14333f,#0a1c26 77%);box-shadow:0 14px 35px #07151b70}
+#winter-nemine #winter-curse-video::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 33%,#94edff24 49%,transparent 65%);transform:translateX(-120%)}
+#winter-nemine.active #winter-curse-video::before{animation:winterVideoGlint 7s ease-in-out infinite}
+#winter-nemine #winter-curse-video .wv-heading{position:relative;z-index:1}
+#winter-nemine #winter-curse-video .wv-heading h2{margin-bottom:10px}
+#winter-nemine #winter-curse-video .wv-heading p{margin-bottom:22px;color:#c1dae0}
+#winter-nemine #winter-curse-video .wv-sigil{display:inline-grid;place-items:center;width:24px;height:24px;margin-inline-end:8px;border-radius:8px;border:1px solid #98edf554;box-shadow:0 0 14px #82deee3c;font-size:13px;color:#c3faff}
+#winter-nemine #winter-curse-video .wv-frame{margin:0;padding:3px;border-radius:15px;border:1px solid #9cebf776;background:#081720;box-shadow:0 0 19px #67c4de35;transition:border-color .25s ease,box-shadow .25s ease}
+#winter-nemine #winter-curse-video .wv-frame:is(:hover,:focus-within){border-color:#b6f9ff;box-shadow:0 0 23px #87deec64}
+#winter-nemine #winter-curse-video video{display:block;width:100%;height:auto;aspect-ratio:7/4;border-radius:11px;background:#081720}
+#winter-nemine #winter-curse-video video:focus-visible{outline:2px solid #c2f7ff;outline-offset:-3px}
+#winter-nemine #winter-curse-video .wv-snow{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#winter-nemine #winter-curse-video .wv-snow i{position:absolute;top:-10px;left:var(--x);width:var(--size,3px);height:var(--size,3px);border-radius:50%;background:#d1faff;box-shadow:0 0 9px #9fedff}
+#winter-nemine.active #winter-curse-video .wv-snow i{animation:winterVideoSnow var(--speed,8s) var(--delay,0s) linear infinite}
+@keyframes winterVideoGlint{0%,37%{transform:translateX(-120%)}71%,100%{transform:translateX(120%)}}
+@keyframes winterVideoSnow{0%{opacity:0;transform:translate(0,0)}18%{opacity:.63}88%{opacity:.35}100%{opacity:0;transform:translate(37px,340px)}}
+@media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-curse-video::before,#winter-nemine.active #winter-curse-video .wv-snow i{animation:none}#winter-nemine #winter-curse-video .wv-frame{transition:none}}
+</style>
 <style id="nemine-winter-lore-style">
 #winter-nemine .winter-lore-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}
 #winter-nemine .winter-lore-actions .btn{margin:0}
@@ -1043,6 +1062,20 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <p><strong>В дальнейшем планируется расширение системы отношений, добавление новых взаимодействий, уровней дружбы и возможности получения Глар за развитие отношений с персонажами.</strong></p>
     <p><em>Компаньоны становятся не просто помощниками, а полноценными спутниками ваших приключений в мире Немайна.</em></p>
    </div>
+  </article>
+  <article class="eventbody" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
+   <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
+   <div class="wv-heading">
+    <div class="kicker"><span class="wv-sigil" aria-hidden="true">❄</span>NEMINE / ВИДЕОТИЗЕР</div>
+    <h2 id="winter-curse-video-title">Проклятие зимы</h2>
+    <p>Иногда в снегу остаются следы, которых здесь быть не должно.</p>
+   </div>
+   <figure class="wv-frame">
+    <video controls playsinline preload="none" poster="winter-curse-teaser.jpg" aria-labelledby="winter-curse-video-title">
+     <source src="winter-curse-teaser.mp4" type="video/mp4">
+     <a href="winter-curse-teaser.mp4">Открыть видео «Проклятие зимы»</a>
+    </video>
+   </figure>
   </article>
   <a class="btn outline" href="#events" style="justify-self:start">← Ко всем ивентам</a>
  </div>
