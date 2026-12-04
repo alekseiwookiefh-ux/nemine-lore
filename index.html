@@ -388,6 +388,26 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(max-width:700px){#winter-nemine #winter-nemine-npc-update .npcu-grid,#winter-nemine #winter-nemine-npc-update .npcu-commands dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#updates-panel.is-open .npcu-notice .updates-latest-icon svg,#updates-panel.is-open .npcu-notice .updates-launch-status{animation:none}}
 </style>
+<style id="nemine-live-companions-style">
+#winter-nemine #winter-live-companions{background:radial-gradient(ellipse at 92% 0,#73cce426,transparent 58%),linear-gradient(135deg,#142e39,#10232c)}
+#winter-live-companions .nlc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+#winter-live-companions .nlc-card{--nlc-rgb:140,220,245;--nlc-delay:0s;min-width:0;position:relative;isolation:isolate;overflow:hidden;padding:clamp(15px,2.8vw,25px);border:1px solid rgba(var(--nlc-rgb),.32);border-radius:14px;background:radial-gradient(ellipse at 95% 0,rgba(var(--nlc-rgb),.15),transparent 65%),#102630;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+#winter-live-companions [aria-labelledby="nlc-personality-title"]{--nlc-rgb:160,204,255;--nlc-delay:-2s}
+#winter-live-companions [aria-labelledby="nlc-inventory-title"]{--nlc-rgb:139,226,213;--nlc-delay:-4s}
+#winter-live-companions [aria-labelledby="nlc-home-title"]{--nlc-rgb:172,213,250;--nlc-delay:-6s}
+#winter-live-companions .nlc-testing{--nlc-rgb:151,218,237;--nlc-delay:-5s;border-inline-start:2px solid #9de0ef}
+#winter-live-companions .nlc-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(var(--nlc-rgb),.12) 49%,transparent 70%);transform:translateX(-125%)}
+#winter-nemine.active #winter-live-companions .nlc-card::after{animation:wvaFrostShine 8s ease-in-out var(--nlc-delay) infinite}
+#winter-live-companions .nlc-card:hover{transform:translateY(-2px);border-color:rgba(var(--nlc-rgb),.62);box-shadow:0 8px 26px rgba(var(--nlc-rgb),.13)}
+#winter-live-companions .nlc-card h3{margin:0 0 12px;color:#d4f5ff}
+#winter-live-companions .nlc-card ul{margin:0 0 15px;padding-inline-start:1.25em;line-height:1.55}
+#winter-live-companions .nlc-card li+li{margin-top:7px}
+#winter-live-companions .nlc-card>:last-child{margin-bottom:0}
+#winter-live-companions code{color:#aeebf3;overflow-wrap:anywhere}
+#winter-live-companions .nlc-outro{margin:18px 0 0}
+@media(max-width:700px){#winter-live-companions .nlc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-live-companions .nlc-card::after{animation:none}#winter-live-companions .nlc-card{transition:none}#winter-live-companions .nlc-card:hover{transform:none}}
+</style>
 <style id="nemine-winter-npc-valdrik-aurel-style">
 #winter-nemine #winter-valdrik-aurel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 4% 0,#6294b329,transparent 58%),radial-gradient(ellipse at 98% 85%,#397d6242,transparent 58%),linear-gradient(140deg,#16313b,#10232d 52%,#122932)}
 #winter-nemine #winter-valdrik-aurel .wva-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
@@ -586,6 +606,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card npcu-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-live-companions">
+   <div class="updates-launch-top"><span class="updates-entry-date">04.12.2026 · ЗИМА НА NEMINE</span><span class="updates-launch-status">ОБНОВЛЕНИЕ NPC</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/><path d="M3 13h5l2-3 3 6 2-3h6"/></svg></span><h3>NemineNPC: Живые компаньоны</h3></div>
+   <p>Компаньоны сами выбирают занятия, реагируют на мир и получают собственный инвентарь и дом.</p>
+   <span class="updates-link">Читать обновление <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-treasure updates-latest-card" style="--updates-order:0" href="#treasure-riddles" data-updates-target="treasure-riddle-4">
    <div class="updates-launch-top"><span class="updates-entry-date">03.12.2026 · ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">ЗАГАДКА №4</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">◇</span><h3>Следы среди тьмы</h3></div>
@@ -1146,6 +1172,63 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <p><strong>Отправляйтесь на поиски новых персонажей, изучайте их истории и раскрывайте тайны зимнего события.</strong></p>
     <p><em>Мир постепенно меняется. Но далеко не каждый замечает происходящее.</em></p>
    </div>
+  </article>
+  <article class="eventbody" id="winter-live-companions" aria-labelledby="winter-live-companions-title">
+   <div class="kicker">04.12.2026 · ОБНОВЛЕНИЕ NPC</div>
+   <h2 id="winter-live-companions-title">NEMINENPC | ЖИВЫЕ КОМПАНЬОНЫ</h2>
+   <p>Вышло обновление neminenpc, главной особенностью которого стала система «Живой НПС». Теперь компаньоны обладают собственным характером, настроением, интересами и самостоятельно реагируют на происходящее вокруг.</p>
+   <div class="nlc-grid">
+    <section class="nlc-card" aria-labelledby="nlc-behavior-title">
+     <h3 id="nlc-behavior-title">Живое поведение</h3>
+     <p>Компаньоны больше не ограничиваются обычным следованием за игроком. Теперь они самостоятельно выбирают занятия, учитывая окружающую обстановку, погоду, время суток и действия хозяина.</p>
+     <p><strong>Что теперь умеют компаньоны:</strong></p>
+     <ul>
+      <li>Бегать вокруг хозяина, прыгать, приседать и дурачиться.</li>
+      <li>Повторять некоторые движения игрока.</li>
+      <li>Рассматривать окружающие объекты, растения и животных.</li>
+      <li>Танцевать, задумываться и осматриваться по сторонам.</li>
+      <li>Отдыхать возле костра и ложиться на кровать.</li>
+      <li>Играть в снежки и реагировать на погоду.</li>
+      <li>Общаться с другими живыми компаньонами.</li>
+      <li>Замечать открытую алмазную руду.</li>
+      <li>Предупреждать хозяина о приближающейся опасности.</li>
+     </ul>
+     <p>Компаньоны самостоятельно выбирают занятия каждые 15–60 секунд. Если хозяин продолжит движение, НПС прервёт своё занятие и последует за ним.</p>
+    </section>
+    <section class="nlc-card" aria-labelledby="nlc-personality-title">
+     <h3 id="nlc-personality-title">Характер и настроение</h3>
+     <p>Добавлено 15 различных характеров, влияющих на поведение персонажей. Каждый компаньон теперь обладает индивидуальными особенностями.</p>
+     <p>Трусливые прячутся за хозяином, агрессивные охотно вступают в бой, стеснительные избегают незнакомцев, ленивые жалуются на долгие путешествия, а саркастичные шутят над неудачами игрока.</p>
+     <p>Настроение компаньона отображается в его меню и влияет на выбор самостоятельных занятий.</p>
+     <p>Также добавлено 32 новые категории реплик, связанных с окружающим миром, поведением и различными игровыми ситуациями.</p>
+    </section>
+    <section class="nlc-card" aria-labelledby="nlc-inventory-title">
+     <h3 id="nlc-inventory-title">Инвентарь и экипировка</h3>
+     <p>У компаньонов появился собственный инвентарь:</p>
+     <ul>
+      <li>От 5 до 10 ячеек в зависимости от уровня отношений.</li>
+      <li>Возможность передавать оружие, броню и щиты.</li>
+      <li>Оружие увеличивает боевой урон компаньона.</li>
+      <li>Экипировка позволяет снизить получаемый урон до 75%.</li>
+      <li>Передача подарка приносит +5 ОО один раз в день.</li>
+     </ul>
+     <p>Все переданные предметы и экипировка сохраняются даже после окончания найма.</p>
+     <p>Забрать их можно через <code>/neminenpc traveler</code>:</p>
+     <ul>
+      <li>Shift + ЛКМ - забрать предметы.</li>
+      <li>Shift + ПКМ - забрать экипировку.</li>
+     </ul>
+    </section>
+    <section class="nlc-card" aria-labelledby="nlc-home-title">
+     <h3 id="nlc-home-title">Личный дом</h3>
+     <p>Теперь компаньону можно назначить собственный дом. Отправленный домой персонаж останется там даже после выхода хозяина с сервера.</p>
+     <p>Самостоятельное поведение отключается во время сражений, охраны фермы, ожидания и совместных взаимодействий.</p>
+    </section>
+   </div>
+   <div class="nlc-card nlc-testing">
+    <p><strong>Обновление находится на этапе проверки на игровом сервере. Возможны небольшие визуальные ошибки и недочёты в анимациях.</strong></p>
+   </div>
+   <p class="nlc-outro"><em>Теперь компаньоны - не просто помощники, а живые персонажи со своим характером, привычками и поведением.</em></p>
   </article>
   <article class="eventbody" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
    <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
