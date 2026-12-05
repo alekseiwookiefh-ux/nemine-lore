@@ -601,24 +601,24 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @keyframes ncNoticeBlink{50%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){#updates-panel .updates-console-card,#updates-panel .updates-console-card::before,#updates-panel .console-notice-cursor,#updates-panel .console-notice-symbol i{animation:none!important;transition:none!important}#updates-panel .updates-console-card:hover{transform:none}}
 </style><style id="nemine-winter-borya-style">
-#winter-nemine #winter-borya{--borya-rgb:193,163,255;--borya-gold:#ffe29a;isolation:isolate;background:radial-gradient(ellipse at 0 0,#a676df30,transparent 55%),radial-gradient(ellipse at 100% 100%,#c5933b20,transparent 52%),linear-gradient(145deg,#24253e,#142830 72%);border-color:rgba(var(--borya-rgb),.33)}
+#winter-nemine #winter-borya{--borya-rgb:140,220,245;--borya-ice:#b5edff;isolation:isolate;background:radial-gradient(ellipse at 0 0,#6294b329,transparent 55%),radial-gradient(ellipse at 100% 100%,#4eacb12b,transparent 52%),linear-gradient(145deg,#16313b,#122932 72%);border-color:rgba(var(--borya-rgb),.33)}
 #winter-borya .borya-grid,#winter-borya .borya-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
-#winter-borya .borya-card,#winter-borya .borya-shot{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid rgba(var(--borya-rgb),.34);border-radius:14px;background:radial-gradient(ellipse at 100% 0,rgba(var(--borya-rgb),.12),transparent 65%),#152332;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+#winter-borya .borya-card,#winter-borya .borya-shot{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid rgba(var(--borya-rgb),.34);border-radius:14px;background:radial-gradient(ellipse at 100% 0,rgba(var(--borya-rgb),.12),transparent 65%),#102630;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
 #winter-borya .borya-card{padding:clamp(14px,2.4vw,22px)}
-#winter-borya .borya-card h3{margin:0 0 10px;color:var(--borya-gold)}
+#winter-borya .borya-card h3{margin:0 0 10px;color:var(--borya-ice)}
 #winter-borya .borya-card>:last-child{margin-bottom:0}
 #winter-borya .borya-shot{margin:0}
-#winter-borya .borya-shot:first-child{grid-column:1/-1}
 #winter-borya .borya-shot img{display:block;width:100%;height:auto}
 #winter-borya :is(.borya-card,.borya-shot):hover{transform:translateY(-3px);border-color:rgba(var(--borya-rgb),.72);box-shadow:0 10px 26px rgba(var(--borya-rgb),.16)}
 #winter-borya :is(.borya-card,.borya-shot)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 29%,rgba(var(--borya-rgb),.12) 50%,transparent 71%);transform:translateX(-125%)}
 #winter-nemine.active #winter-borya :is(.borya-card,.borya-shot)::after{animation:wvaFrostShine 8s ease-in-out infinite}
 #winter-nemine.active #winter-borya :is(.borya-card,.borya-shot):nth-child(2)::after{animation-delay:-2s}
 #winter-nemine.active #winter-borya .borya-shot:nth-child(3)::after{animation-delay:-4s}
-#winter-borya .borya-outro{padding-inline-start:14px;border-inline-start:2px solid var(--borya-gold)}
-#updates-panel .borya-notice{--notice-rgb:193,163,255;--notice-accent:#ffe29a;border-color:#c1a3ff80;background:radial-gradient(ellipse at top right,#9865d34d,transparent 65%),linear-gradient(125deg,#25243d,#142934)}
+#winter-nemine.active #winter-borya .borya-shot:nth-child(4)::after{animation-delay:-6s}
+#winter-borya .borya-outro{padding-inline-start:14px;border-inline-start:2px solid var(--borya-ice)}
+#updates-panel .borya-notice{--notice-rgb:140,220,245;--notice-accent:#b5edff;border-color:#87c7ec80;background:radial-gradient(ellipse at top right,#4c9abd3e,transparent 65%),linear-gradient(125deg,#16313b,#10252c)}
 #updates-panel.is-open .borya-notice .updates-latest-icon svg{animation:boryaPawGlow 3.6s ease-in-out infinite}
-@keyframes boryaPawGlow{0%,100%{filter:drop-shadow(0 0 2px #ffe29a66);transform:scale(1)}50%{filter:drop-shadow(0 0 7px #ffe29aaa);transform:scale(1.12)}}
+@keyframes boryaPawGlow{0%,100%{filter:drop-shadow(0 0 2px #b5edff66);transform:scale(1)}50%{filter:drop-shadow(0 0 7px #b5edffaa);transform:scale(1.12)}}
 @media(max-width:700px){#winter-borya .borya-grid,#winter-borya .borya-gallery{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-borya :is(.borya-card,.borya-shot)::after,#updates-panel.is-open .borya-notice .updates-latest-icon svg{animation:none}#winter-borya :is(.borya-card,.borya-shot){transition:none}#winter-borya :is(.borya-card,.borya-shot):hover{transform:none}}
 </style>
@@ -1291,6 +1291,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <figure class="borya-shot"><img src="winter-borya-2.webp" width="2048" height="1152" loading="lazy" decoding="async" alt="Боря крупным планом: чёрный кот с ярко-жёлтыми глазами"></figure>
     <figure class="borya-shot"><img src="winter-borya-1.webp" width="2048" height="1152" loading="lazy" decoding="async" alt="Боря у доски объявлений на зимнем спавне"></figure>
     <figure class="borya-shot"><img src="winter-borya-3.webp" width="2048" height="1152" loading="lazy" decoding="async" alt="Игроки собрались на заснеженной площади спавна"></figure>
+    <figure class="borya-shot"><img src="winter-borya-3.webp" width="2048" height="1152" loading="lazy" decoding="async" alt="Групповой снимок игроков на заснеженном спавне"></figure>
    </div>
    <div class="borya-grid">
     <section class="borya-card" aria-labelledby="borya-character-title">
