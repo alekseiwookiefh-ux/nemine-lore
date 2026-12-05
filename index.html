@@ -606,10 +606,10 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
-  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:0" href="#winter-lore" data-updates-target="winter-lore-chapter-4">
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card" style="--updates-order:0" href="#winter-lore" data-updates-target="winter-lore-chapter-4" data-updates-revision="bandit-warning">
    <div class="updates-launch-top"><span class="updates-entry-date">05.12.2026 · ПРОКЛЯТИЕ ЗИМЫ</span><span class="updates-launch-status">ГЛАВА IV</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">✧</span><h3>Искажение Грейтона</h3></div>
-   <p>Бандиты напали на дом Деда Мороза, а в Грейтоне появилась область с аномалиями. Узнайте, что произошло на пятый день ивента.</p>
+   <p>Глава IV дополнена: игрокам предстоит сдерживать аномалии Грейтона и бандитов, чья численность будет расти, если их оставить без внимания.</p>
    <span class="updates-link">Читать главу IV <span aria-hidden="true">→</span></span>
   </a>
   <a class="updates-entry updates-launch-card updates-launch-treasure updates-latest-card" style="--updates-order:0" href="#treasure-riddles" data-updates-target="treasure-riddle-7">
@@ -1403,6 +1403,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <p>Игрокам необходимо объединить усилия, своевременно реагировать на появление новых угроз и не допускать дальнейшего распространения искажений за пределы поражённой территории.</p>
     <p>Рекомендуем регулярно посещать сервер, следить за изменениями окружающего мира и принимать участие в устранении аномальной активности.</p>
     <p>Не исключено, что дальнейшие сюжетные события позволят раскрыть причины происходящего и установить личность того, кто может стоять за всеми этими происшествиями.</p>
+    <p>Так же советуем иногда совершать нападение на бандитов и сдерживать их! В случае игнорирования проблемы бандитов, по миру так же будут расти их числинности!</p>
     <p>Зимний праздник постепенно оказывается под угрозой, а вопросов с каждым днём становится всё больше.</p>
     <p><em>Кто скрывается за звоном цепей? Почему бандиты преследуют Деда Мороза? И что именно заставило пространство Грейтона исказиться?</em></p>
     <div class="winter-lore-next"><span aria-hidden="true">❄</span><p><strong>Продолжение следует...</strong></p></div>
@@ -1720,7 +1721,7 @@ document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('
  if(!trigger||!panel||!toast||!closeButton)return;
  // The first latest-update card is the newest. A new top card makes the bell unread again.
  const newest=panel.querySelector('.updates-latest-card[data-updates-target]');
- const key='nemine-updates-latest:'+String(newest?.dataset.updatesTarget||'initial');
+ const key='nemine-updates-latest:'+String(newest?.dataset.updatesTarget||'initial')+(newest?.dataset.updatesRevision?':'+newest.dataset.updatesRevision:'');
  const newestTitle=newest?.querySelector('h3')?.textContent.trim();
  const readLabel=trigger.getAttribute('aria-label');
  const treasureLaunch=Date.parse('2026-12-01T14:00:00+03:00');
