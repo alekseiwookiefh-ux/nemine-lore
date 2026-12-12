@@ -82,3 +82,50 @@
  },true);
 })();
 
+
+(()=>{
+ const up=document.createElement('button');
+ up.id='page-up';
+ up.type='button';
+ up.title='Наверх';
+ up.setAttribute('aria-label','Наверх');
+ up.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20" pathLength="100" transform="rotate(-90 24 24)" stroke-width="1.6"/><path d="M16 24l8-8 8 8M24 16v16" stroke-width="2.5"/></svg>';
+ document.body.append(up);
+ const root=document.documentElement;
+ let pending=false;
+ function update(){
+   pending=false;
+   const max=root.scrollHeight-root.clientHeight;
+   const y=Math.max(0,window.scrollY);
+   up.classList.toggle('shown',max>0 && y>=Math.min(320,root.clientHeight*.5,max*.65));
+   up.style.setProperty('--left',max>0?100*(1-Math.min(1,y/max)):100);
+ }
+ function schedule(){
+   if(!pending){pending=true;requestAnimationFrame(update)}
+ }
+ up.addEventListener('click',()=>{
+   document.querySelector('header .brand')?.focus({preventScroll:true});
+   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ });
+ for(const event of ['scroll','resize','hashchange','pageshow','load'])window.addEventListener(event,schedule,{passive:true});
+ const layout=()=>{
+   let offset=0;
+   for(const note of document.querySelectorAll('#updates-toast:not([hidden]),#news-live:not([hidden])')){
+     const box=note.getBoundingClientRect();
+     if(box.height)offset=Math.max(offset,innerHeight-box.top+12);
+   }
+   up.style.bottom=offset?offset+'px':'';
+   schedule();
+ };
+ const observer=new ResizeObserver(layout);
+ observer.observe(document.body);
+ function observeNotes(){for(const note of document.querySelectorAll('#updates-toast,#news-live')){
+   observer.observe(note);
+   note.addEventListener('transitionend',layout);
+ }
+ }
+ observeNotes();
+ document.addEventListener('DOMContentLoaded',observeNotes,{once:true});
+ window.addEventListener('resize',layout);
+ layout();
+})();
