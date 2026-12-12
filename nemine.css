@@ -42,25 +42,25 @@ html[data-front=nemine] body:has(#home.active){background:#060204;--gold:#ff334c
 [data-front=nemine] #home .hero>:is(.art,.embers,.scene-particles),[data-front=nemine] #home .hero:after{display:none}
 [data-front=nemine] #home .hero .wrap{pointer-events:none}
 [data-front=nemine] #home .hero .copy{max-width:47%;padding:48px 0 72px;pointer-events:auto}
-[data-front=nemine] #home .hero h1{font-size:clamp(68px,8.45vw,118px);color:#fffafa}
+[data-front=nemine] #home .hero h1{font-size:clamp(50px,7.1vw,91px);line-height:1.01;letter-spacing:-.035em;color:#fff}
 [data-front=nemine] #home .hero h1 span{color:#f71939!important;text-shadow:0 0 36px #e3002340}
-[data-front=nemine] #home .hero p{color:#f1e2e5;max-width:465px}
-[data-front=nemine] #home .hero .kicker{color:#ff435c}
+[data-front=nemine] #home .hero p{color:#fff;max-width:390px;text-wrap:balance}
+#home .server-welcome{display:none}
+[data-front=nemine] #home .hero .server-welcome{display:block}
+[data-front=nemine] #home .hero .copy:not(.server-welcome),
+[data-front=nemine] #home>.wrap.section{display:none}
+@media(min-width:751px){
+ [data-front=nemine] #home .hero{min-height:max(510px,calc(100svh - 220px))}
+}
 [data-front=nemine] #home #code-heart{display:block;position:absolute;top:0;height:100%;width:min(56vw,820px);left:calc(50% + min(21vw,278px));transform:translateX(-50%);touch-action:pan-y}
-[data-front=nemine] #home :is(.hero,.section>div:last-child) .btn{background:linear-gradient(130deg,#e31130,#880019)!important;border:1px solid #ff4964a3!important;color:white!important;box-shadow:0 8px 30px #d7002736!important}
-html[data-front=nemine][data-skin=glass] #home :is(.hero,.section>div:last-child) .btn{background:linear-gradient(135deg,#ff677984,#de002968 55%,#ff637b63),#4d0014a8!important;box-shadow:var(--rim),0 6px 24px #e0092b38!important}
-[data-front=nemine] #home .sectionhead a,[data-front=nemine] #home .stats strong{color:#ff415b!important}
-[data-front=nemine] #home .line{background:linear-gradient(90deg,#d80128,transparent)}
-[data-front=nemine] #home .stats{background:#560616;border-color:#a915315e}
-[data-front=nemine] #home .stats>div{background:linear-gradient(125deg,#27030b,#0b0306);color:white}
-[data-front=nemine] #home .stats span,[data-front=nemine] body:has(#home.active) .footer{color:#f3dfe1}
-[data-front=nemine] #home .cards{--gold:#ed9d52;--ink:#f4e8d8;--muted:#aa9690}
+[data-front=nemine] #home .hero .btn{background:linear-gradient(130deg,#e31130,#880019)!important;border:1px solid #ff4964a3!important;color:white!important;box-shadow:0 8px 30px #d7002736!important}
+html[data-front=nemine][data-skin=glass] #home .hero .btn{background:linear-gradient(135deg,#ff677984,#de002968 55%,#ff637b63),#4d0014a8!important;box-shadow:var(--rim),0 6px 24px #e0092b38!important}
 @media(max-width:750px){
  [data-front=nemine] #home .hero{flex-direction:column;background:radial-gradient(ellipse at 50% 72%,#390009,transparent 50%)}
  [data-front=nemine] #home .hero .copy{max-width:100%;text-align:center;padding:36px 0 0}
  [data-front=nemine] #home .hero p{margin:16px auto 22px;font-size:16px}
- [data-front=nemine] #home .hero h1{font-size:clamp(54px,13vw,80px)}
- [data-front=nemine] #home #code-heart{position:relative;order:2;left:auto;transform:none;width:100%;height:min(90vw,430px)}
+ [data-front=nemine] #home .hero h1{font-size:clamp(38px,14vw,76px)}
+ [data-front=nemine] #home #code-heart{position:relative;order:2;left:auto;transform:none;width:100%;height:min(90vw,430px);margin-top:12px}
  #player-history .tile-copy,#player-reygar .scene-copy{max-width:100%;padding-top:220px}
  #player-reygar .character-sub{max-width:100%}
  .north-art{mask-image:none}
