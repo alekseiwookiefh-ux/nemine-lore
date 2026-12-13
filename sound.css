@@ -1,0 +1,23 @@
+#appearance .sound-control{margin-top:18px;padding:7px 0;border:0;background:none;color:inherit}
+#appearance #sound-enabled{appearance:none;cursor:pointer;flex:none;width:46px;height:26px;margin:0 0 0 auto;padding:3px;background:#ffffff30;border-radius:20px;box-shadow:inset 0 1px 2px #fff4}
+#sound-enabled:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:white;transition:transform .22s}
+#appearance #sound-enabled:checked{background:#bb3541}
+#sound-enabled:checked:before{transform:translateX(20px)}
+#updates-panel .sound-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 0,#7a122e77,transparent 65%),linear-gradient(140deg,#19080d,#090407);border:1px solid #b7304d99;box-shadow:inset 0 0 32px #9c00261c}
+[data-skin=glass] #updates-panel .sound-card{background:linear-gradient(135deg,#ffdbdb16,transparent 46%,#e5204d1c),#280512aa;backdrop-filter:blur(18px);box-shadow:var(--rim);border-radius:26px}
+#updates-panel .sound-card :is(.updates-entry-date,.updates-link){color:#ff9baa}
+#updates-panel .sound-card .updates-launch-status{background:#92102d66;color:#ffdce5;border-color:#ec426566}
+#updates-panel .sound-card p{color:#f5dde3;margin:.65em 0}
+#updates-panel .sound-card h3{color:#fff6f8}
+#updates-panel #sound-settings{font:700 14px Manrope,sans-serif;cursor:pointer;border:1px solid #ff6c855e;background:#a012334a;border-radius:12px;padding:10px 16px}
+[data-skin=glass] #updates-panel #sound-settings{box-shadow:var(--rim);border-radius:40px;background:var(--frost)}
+#updates-panel #sound-settings:hover{color:white;background:#bb1438aa}
+.sound-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;min-width:46px;filter:drop-shadow(0 0 6px #fa003b99)}
+.sound-wave i{width:3px;height:36px;border-radius:3px;background:linear-gradient(#ff2347,#ffced8,#ff2347);animation:soundBar 1.1s ease-in-out infinite alternate}
+.sound-wave i:nth-child(even){height:27px;animation-delay:-.45s}
+.sound-wave i:nth-child(3n){height:31px;animation-delay:-.85s}
+.sound-wave i:is(:first-child,:last-child){height:15px;animation-delay:-.2s}
+.sound-card:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(115deg,transparent 34%,#ff637b14,transparent 64%);animation:soundLight 5s ease-in-out infinite}
+@keyframes soundLight{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes soundBar{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.sound-wave i,.sound-card:after{animation:none}#sound-enabled:before{transition:none}}

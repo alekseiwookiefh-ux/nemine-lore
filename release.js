@@ -106,6 +106,7 @@
      if(!post?.title)return;
      if(current.id!==post.id){
        const link=document.getElementById('news-live');
+       if(link.dataset.postId!==post.id)link.dataset.postId=post.id;
        link.hidden=false;link.textContent='Новая публикация · '+post.title;
      }
      const notify=async()=>{
