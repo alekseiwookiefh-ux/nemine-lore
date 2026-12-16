@@ -9,15 +9,40 @@
    for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[chars[i],chars[j]]=[chars[j],chars[i]]}
    return chars.join('');
  }
- let cycle=0,word=Math.floor(Math.random()*words.length),timer;
+ const clues=['Он','Идет','Рядом','Невидимка','Смотрящий','Скованный','Высшие?','Знает?','Не обычный','Скоро?','Скоро'];
+ const sequence=[...clues.slice(0,3)];
+ words.forEach((old,i)=>{
+   sequence.push(old);
+   if(i<clues.length-3)sequence.push(clues[i+3]);
+ });
+ let cursor=0,timer,ticker;
  const visible=()=>location.hash==='#void'&&!document.hidden;
  function change(){
+   clearTimeout(ticker);
    if(document.hidden)return;
-   cipher.textContent=code(5);
-   if(!visible())return;
-   if(cycle%10===8){signal.textContent=words[word++%words.length];signal.classList.add('word')}
-   else if(cycle%10!==9){signal.textContent=code(7);signal.classList.remove('word')}
-   signal.dataset.echo=signal.textContent;cycle++;
+   const until=performance.now()+1200+Math.random()*800;
+   cipher.classList.remove('word');
+   signal.classList.remove('word');
+   function scramble(){
+     if(document.hidden)return;
+     const remaining=until-performance.now();
+     if(remaining>0){
+       cipher.textContent=code(5);
+       if(visible())signal.dataset.echo=signal.textContent=code(7);
+       ticker=setTimeout(scramble,Math.min(remaining,low.matches?1000:60));
+       return;
+     }
+     const clue=sequence[cursor++%sequence.length];
+     cipher.textContent=clue;
+     cipher.classList.add('word');
+     if(visible()){
+       signal.dataset.echo=signal.textContent=clue;
+       signal.classList.add('word');
+       document.dispatchEvent(new Event('nemine:signal'));
+     }
+     ticker=setTimeout(change,1800);
+   }
+   scramble();
  }
  const motes=Array.from({length:520},()=>[Math.random(),Math.random(),Math.random()]);
  function draw(){
@@ -49,10 +74,10 @@
    canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;draw();
    if(!low.matches)timer=setInterval(draw,50);
  }
- function enter(){cycle=0;change();reset()}
- window.addEventListener('resize',reset);low.addEventListener('change',reset);
+ function enter(){change();reset()}
+ window.addEventListener('resize',reset);low.addEventListener('change',enter);
  window.addEventListener('hashchange',enter);document.addEventListener('visibilitychange',enter);
- enter();setInterval(change,1000);
+ enter();
 })();
 
 // The first journal card is the publication source for both themes.

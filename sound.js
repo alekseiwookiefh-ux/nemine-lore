@@ -532,7 +532,36 @@
        for(let i=0;i<5;i++)hiss(s,t+random(.3,2),random(800,4700),1,.12,.09);
        return random(4,7);
      });
-     repeat(s,t=>{voice(track(s,'speech'),t,true);return random(6,11)},1.7);
+     const breath=track(s,'speech'),space=track(s,'wind');
+     repeat(s,t=>{voice(breath,t,true);return random(6,11)},1.7);
+     // A close inhalation and an uneven exhale pass across the headphones.
+     repeat(s,t=>{
+       hiss(breath,t,920,1.3,.15,1.5,0,.72);
+       hiss(breath,t+.19,2710,1.8,.065,1.18,0,.58);
+       hiss(breath,t+1.65,510,.9,.16,2.1,0,.35);
+       return random(9,15);
+     },4);
+     // Uneven footsteps alternate with a metallic scrape and a distant echo.
+     let steps=true;
+     repeat(s,t=>{
+       if(steps){
+         [0,.62,1.39,1.94].forEach((dt,i)=>{
+           note(space,t+dt,108,.32,.045+.022*i,.009,36);
+           hiss(space,t+dt,290,1.4,.15,.3);
+           hiss(space,t+dt+.09,1450,1,.047,.22);
+         });
+       }else{
+         const pitch=random(430,590);
+         hiss(space,t,1700,3,.077,1.6,0,.43);
+         for(const [delay,gain] of [[0,.032],[.68,.012],[1.27,.005]]){
+           note(space,t+delay,pitch,2,gain,.38,pitch*.45,'triangle');
+           note(space,t+delay,pitch*1.03,1.7,gain*.6,.36,pitch*.42);
+           bell(space,t+delay+1.2,318,gain,2.4);
+         }
+       }
+       steps=!steps;
+       return random(6,10);
+     },2.6);
    },
    console(s){
      for(const [hz,volume] of [[55,.047],[110.4,.022],[221,.007]]){
@@ -541,6 +570,13 @@
      }
    }
  };
+ document.addEventListener('nemine:signal',()=>{
+   if(scene?.name!=='void'||!toggle.checked||document.hidden||ctx.state!=='running')return;
+   const t=ctx.currentTime+.01;
+   note(scene,t,84,.75,.115,.014,32);
+   hiss(scene,t,1850,1.4,.08,.105);
+   if(Math.random()<.45)note(scene,t+.24,68,.49,.07,.02,35);
+ });
  function stop(seconds=2.5){
    if(!scene)return;
    const old=scene;scene=null;
