@@ -698,6 +698,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice wcb-companion-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-quests-companions">
+   <div class="updates-launch-top"><span class="updates-entry-date">16.12.2026 · ЗИМА НА NEMINE</span><span class="updates-launch-status">ОБНОВЛЕНИЕ ИВЕНТА</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21 3.8 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.2 8Z"/><path d="M4 12h4l2-4 3 8 2-4h5"/></svg></span><h3>ЗАДАНИЯ НПС И КОМПАНЬОНЫ</h3></div>
+   <p>Задания НПС разделили на пять категорий. Компаньоны теперь могут проголодаться, получить урон и погибнуть. Узнайте, как их кормить, лечить и возрождать.</p>
+   <span class="updates-link">Читать обновление <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-treasure updates-latest-card" style="--updates-order:0" href="#treasure-riddles" data-updates-target="treasure-riddle-18">
    <div class="updates-launch-top"><span class="updates-entry-date">15.12.2026 · ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">ЗАГАДКА №18</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">◇</span><h3>Тайна заснеженных крон</h3></div>
@@ -1696,6 +1702,102 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     </section>
    </div>
    <p style="margin-top:18px"><strong>Продолжайте исследовать мир, общаться с персонажами и раскрывать тайны Немайна!</strong></p>
+  </article>
+  <article class="eventbody wcb-post" id="winter-quests-companions" aria-labelledby="winter-quests-companions-title">
+   <div class="kicker">16.12.2026 · ОБНОВЛЕНИЕ ИВЕНТА</div>
+   <h2 id="winter-quests-companions-title">ЗАДАНИЯ НПС И КОМПАНЬОНЫ | NEMINE</h2>
+   <div class="wcb-grid" style="grid-template-columns:minmax(0,1fr)">
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-categories">
+     <h3 id="winter-quests-companions-categories">📜 Категории заданий</h3>
+     <p><strong>Задания НПС теперь разделяются на пять категорий:</strong></p>
+     <ul>
+      <li><strong>Сюжетные</strong> - основные задания, связанные с сюжетом.</li>
+      <li><strong>Побочные</strong> - дополнительные задания.</li>
+      <li><strong>Ежедневные</strong> - обновляются каждый день в 00:00 по МСК.</li>
+      <li><strong>Еженедельные</strong> - обновляются каждый понедельник.</li>
+      <li><strong>Секретные</strong> - скрытые задания, которые можно обнаружить во время взаимодействия с НПС.</li>
+     </ul>
+     <p>Сюжетные задания отображаются первыми в журнале. Для ежедневных и еженедельных заданий показывается время до их обновления.</p>
+     <p>Секретные задания не отображаются в списке заданий НПС до их обнаружения.</p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-health">
+     <h3 id="winter-quests-companions-health">❤️ Здоровье и сытость компаньонов</h3>
+     <p><strong>Теперь над головой компаньона отображаются показатели его здоровья и сытости.</strong></p>
+     <p><strong>Пример:</strong> <code>Боря ❤ 18 ♨ 15 ⌛ Ник 1ч</code></p>
+     <ul>
+      <li>Цвет сердца меняется в зависимости от оставшегося здоровья.</li>
+      <li>Индикатор сытости меняет цвет, когда компаньон начинает голодать.</li>
+     </ul>
+     <p>Оба показателя также доступны в главном меню компаньона.</p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-damage">
+     <h3 id="winter-quests-companions-damage">⚔️ Урон по компаньонам</h3>
+     <p><strong>Теперь компаньоны могут получать урон и погибать!</strong></p>
+     <p>Нанести урон компаньону могут:</p>
+     <ul>
+      <li>Враждебные существа.</li>
+      <li>Враждебные НПС.</li>
+      <li>Взрывы.</li>
+      <li>Другие игроки, если такая возможность включена.</li>
+     </ul>
+     <p>Враждебные существа теперь могут переключать своё внимание на атакующего их компаньона.</p>
+     <p>Хозяин по-прежнему не может нанести урон своему компаньону.</p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-revive">
+     <h3 id="winter-quests-companions-revive">💀 Гибель и возрождение компаньонов</h3>
+     <p><strong>При гибели компаньон произнесёт свои последние слова и переместится в карман.</strong></p>
+     <ul>
+      <li>Теряется 10% оставшегося времени найма.</li>
+      <li>Компаньон автоматически восстановится через 5 минут.</li>
+      <li>Во время восстановления время найма не расходуется.</li>
+      <li>До окончания восстановления достать компаньона обычным способом невозможно.</li>
+     </ul>
+     <p>Не хотите ждать? Компаньона можно мгновенно возродить за <strong>5 Глар</strong> через сообщение в чате, меню кармана или команду:</p>
+     <p><code>/neminenpc pocket revive</code></p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-hunger">
+     <h3 id="winter-quests-companions-hunger">🍖 Система голода</h3>
+     <p><strong>Компаньонам теперь необходимо регулярно питаться!</strong></p>
+     <p>Сытость расходуется только тогда, когда компаньон находится рядом с хозяином.</p>
+     <ul>
+      <li>Во время боя голод расходуется в 2 раза быстрее.</li>
+      <li>При добыче ресурсов - в 1,5 раза быстрее.</li>
+      <li>В кармане сытость не расходуется.</li>
+     </ul>
+     <p>Голодный компаньон перестаёт самостоятельно восстанавливать здоровье, передвигается медленнее и наносит на 20% меньше урона. При полном истощении он становится ещё слабее.</p>
+     <p>Компаньон будет сообщать хозяину о своём голоде, а над его головой появятся частицы дыма.</p>
+     <p><strong>От голода компаньон погибнуть не может.</strong></p>
+     <p>Кормить компаньона можно в любое время, однако ОО за кормление по-прежнему начисляются раз в 12 часов.</p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-healing">
+     <h3 id="winter-quests-companions-healing">🧪 Самостоятельное лечение и питание</h3>
+     <p><strong>Компаньоны научились самостоятельно использовать предметы из собственного инвентаря!</strong></p>
+     <p><strong>При здоровье ниже 50%:</strong></p>
+     <ul>
+      <li>Используют зелья лечения.</li>
+      <li>Используют зелья регенерации.</li>
+      <li>Едят золотые яблоки.</li>
+     </ul>
+     <p><strong>При сытости ниже 14:</strong></p>
+     <ul>
+      <li>В первую очередь едят любимую пищу.</li>
+      <li>Нелюбимую пищу используют только при отсутствии другой.</li>
+      <li>Не употребляют гнилое мясо и подобную пищу.</li>
+     </ul>
+     <p>Процесс употребления еды и зелий сопровождается соответствующими анимациями. Пустые бутылки и миски возвращаются в инвентарь компаньона.</p>
+    </section>
+    <section class="wcb-card" aria-labelledby="winter-quests-companions-markers">
+     <h3 id="winter-quests-companions-markers">❗ Новые обозначения над НПС</h3>
+     <p><strong>Теперь каждый игрок видит персональные значки над НПС в зависимости от своего прогресса.</strong></p>
+     <ul>
+      <li><strong>!</strong> - доступно новое задание.</li>
+      <li><strong>★</strong> - задание выполнено, можно забрать награду.</li>
+      <li><strong>?</strong> - задание находится в процессе выполнения.</li>
+      <li><strong>✉</strong> - доступен новый, ещё не прочитанный диалог.</li>
+     </ul>
+     <p>Секретные задания не имеют обозначения до момента их обнаружения.</p>
+    </section>
+   </div>
   </article>
   <article class="eventbody" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
    <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
