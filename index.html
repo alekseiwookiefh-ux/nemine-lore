@@ -698,6 +698,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice" style="--updates-order:0" href="#winter-lore" data-updates-target="winter-lost-signal">
+   <div class="updates-launch-top"><time class="updates-entry-date" datetime="2026-12-16">16.12.2026 · ПРОКЛЯТИЕ ЗИМЫ</time><span class="updates-launch-status">АНОНС</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8.5v7l5.5-3.5Z"/><path d="M7 6a8 8 0 0 0 0 12M17 6a8 8 0 0 1 0 12M4.5 3.5a11.5 11.5 0 0 0 0 17M19.5 3.5a11.5 11.5 0 0 1 0 17"/></svg></span><h3>Проклятие зимы | Потерянный сигнал</h3></div>
+   <p>Что знает Норвин? 17 декабря в 18:00 по МСК встречаемся на спавне и отправляемся в путь вместе с ним и Товальдом.</p>
+   <span class="updates-link">Смотреть видео <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice wcb-companion-notice" style="--updates-order:0" href="#winter-nemine" data-updates-target="winter-quests-companions">
    <div class="updates-launch-top"><span class="updates-entry-date">16.12.2026 · ЗИМА НА NEMINE</span><span class="updates-launch-status">ОБНОВЛЕНИЕ ИВЕНТА</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21 3.8 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.2 8Z"/><path d="M4 12h4l2-4 3 8 2-4h5"/></svg></span><h3>ЗАДАНИЯ НПС И КОМПАНЬОНЫ</h3></div>
@@ -2122,6 +2128,30 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     <div class="winter-lore-next"><span aria-hidden="true">❄</span><p><strong>Когда? Совсем скоро!</strong></p></div>
    </div>
   </article>
+  <hr style="width:80%;max-width:680px;height:2px;margin:32px auto;border:0;background:linear-gradient(90deg,transparent,#9de5ef,transparent)">
+  <article class="winter-lore-chapter" id="winter-lost-signal" aria-labelledby="winter-lost-signal-title">
+   <div class="winter-lore-chapter-head">
+    <h2 id="winter-lost-signal-title">❄️ ПРОКЛЯТИЕ ЗИМЫ | Потерянный сигнал</h2>
+   </div>
+   <div class="winter-lore-body">
+    <ul class="winter-lore-list">
+     <li>Дата начала события - <strong><time datetime="2026-12-17T18:00:00+03:00">17.12.26 в 18:00 (МСК)</time></strong></li>
+     <li>Место старта - <strong>Спавн</strong>.</li>
+    </ul>
+    <p><em>Товальда очень заинтересовал Норвин. Откуда этот странный человек знает так много? Вместе с Товальдом и Норвином вы отправитесь в небольшое путешествие. По пути Норвин понемногу расскажет вам о том, что ему известно.</em></p>
+    <figure class="wv-frame" style="margin:0;padding:3px;border-radius:15px;border:1px solid #9cebf776;background:#081720;box-shadow:0 0 19px #67c4de35;transition:border-color .25s ease,box-shadow .25s ease">
+     <video controls playsinline preload="none" poster="lost-signal.jpg" aria-labelledby="winter-lost-signal-title" style="display:block;width:100%;height:auto;aspect-ratio:848/480;border-radius:11px;background:#081720">
+      <source src="lost-signal.mp4" type="video/mp4">
+      <a href="lost-signal.mp4">Открыть видео «Потерянный сигнал»</a>
+     </video>
+    </figure>
+   </div>
+  </article>
+  <script>
+   window.addEventListener('hashchange',()=>{
+     if(location.hash!=='#winter-lore')document.querySelector('#winter-lost-signal video').pause();
+   });
+  </script>
   <a class="btn outline" href="#winter-nemine">← К зимнему обновлению</a>
  </div>
 </section>
