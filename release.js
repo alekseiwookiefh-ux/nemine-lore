@@ -10,9 +10,10 @@
    return chars.join('');
  }
  const clues=['Он','Идет','Рядом','Невидимка','Смотрящий','Скованный','Высшие?','Знает?','Не обычный','Скоро?','Скоро'];
+ const echoes=['Отголосок','Бездна','Забвение','Предатель','Заточение','Запечатанный','Пробудившийся','Восьмой','Единство','Раскол','Шепот','Освобождение','Отклонение','Начало'];
  const sequence=[...clues.slice(0,3)];
  words.forEach((old,i)=>{
-   sequence.push(old);
+   sequence.push(old,echoes[i]);
    if(i<clues.length-3)sequence.push(clues[i+3]);
  });
  let cursor=0,timer,ticker;
@@ -23,6 +24,7 @@
    const until=performance.now()+1200+Math.random()*800;
    cipher.classList.remove('word');
    signal.classList.remove('word');
+   signal.style.fontSize='';
    function scramble(){
      if(document.hidden)return;
      const remaining=until-performance.now();
@@ -33,9 +35,19 @@
        return;
      }
      const clue=sequence[cursor++%sequence.length];
-     cipher.textContent=clue;
+     if(clue.length>10){
+       // Fit long words inside the existing 10ch slot without moving the navigation.
+       const label=document.createElement('span');
+       label.textContent=clue;
+       label.style.display='inline-block';
+       label.style.width=clue.length+'ch';
+       label.style.transformOrigin='left center';
+       label.style.transform='scaleX('+(10/clue.length)+')';
+       cipher.replaceChildren(label);
+     }else cipher.textContent=clue;
      cipher.classList.add('word');
      if(visible()){
+       if(clue.length>10)signal.style.fontSize='min(5.5vw,109px)';
        signal.dataset.echo=signal.textContent=clue;
        signal.classList.add('word');
        document.dispatchEvent(new Event('nemine:signal'));
