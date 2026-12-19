@@ -322,8 +322,8 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 @media(prefers-reduced-motion:reduce){#treasure-hunt .treasure-riddles-button::before,.treasure-riddle-ring,.treasure-riddle-diamond,.treasure-riddle-question,.treasure-riddles-empty{animation:none!important}}
 </style>
 <style id="nemine-winter-mechanics-style">
-#winter-mechanics{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 140px);background:linear-gradient(180deg,#0b2433,#071a24 40%,#0b202b)}
-#winter-mechanics h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(48px,8vw,90px);line-height:1.04;margin:16px 0 30px;text-shadow:0 0 28px #96e5ef33}
+#winter-videos,#winter-mechanics{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 140px);background:linear-gradient(180deg,#0b2433,#071a24 40%,#0b202b)}
+#winter-videos h1,#winter-mechanics h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(48px,8vw,90px);line-height:1.04;margin:16px 0 30px;text-shadow:0 0 28px #96e5ef33}
 #winter-mechanics .winter-recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
 #winter-mechanics .winter-recipes article{min-width:0;padding:clamp(16px,3vw,28px)}
 #winter-mechanics .winter-recipes article:nth-child(2){animation-delay:.1s}
@@ -466,23 +466,26 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 }
 </style>
 <style id="nemine-winter-video-style">
-#winter-nemine #winter-curse-video{position:relative;isolation:isolate;overflow:hidden;border-color:#8ee7ee69;background:radial-gradient(ellipse at 90% 0,#28728245,transparent 58%),linear-gradient(140deg,#14333f,#0a1c26 77%);box-shadow:0 14px 35px #07151b70}
-#winter-nemine #winter-curse-video::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 33%,#94edff24 49%,transparent 65%);transform:translateX(-120%)}
-#winter-nemine.active #winter-curse-video::before{animation:winterVideoGlint 7s ease-in-out infinite}
-#winter-nemine #winter-curse-video .wv-heading{position:relative;z-index:1}
-#winter-nemine #winter-curse-video .wv-heading h2{margin-bottom:10px}
-#winter-nemine #winter-curse-video .wv-heading p{margin-bottom:22px;color:#c1dae0}
-#winter-nemine #winter-curse-video .wv-sigil{display:inline-grid;place-items:center;width:24px;height:24px;margin-inline-end:8px;border-radius:8px;border:1px solid #98edf554;box-shadow:0 0 14px #82deee3c;font-size:13px;color:#c3faff}
-#winter-nemine #winter-curse-video .wv-frame{margin:0;padding:3px;border-radius:15px;border:1px solid #9cebf776;background:#081720;box-shadow:0 0 19px #67c4de35;transition:border-color .25s ease,box-shadow .25s ease}
-#winter-nemine #winter-curse-video .wv-frame:is(:hover,:focus-within){border-color:#b6f9ff;box-shadow:0 0 23px #87deec64}
-#winter-nemine #winter-curse-video video{display:block;width:100%;height:auto;aspect-ratio:7/4;border-radius:11px;background:#081720}
-#winter-nemine #winter-curse-video video:focus-visible{outline:2px solid #c2f7ff;outline-offset:-3px}
-#winter-nemine #winter-curse-video .wv-snow{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-#winter-nemine #winter-curse-video .wv-snow i{position:absolute;top:-10px;left:var(--x);width:var(--size,3px);height:var(--size,3px);border-radius:50%;background:#d1faff;box-shadow:0 0 9px #9fedff}
-#winter-nemine.active #winter-curse-video .wv-snow i{animation:winterVideoSnow var(--speed,8s) var(--delay,0s) linear infinite}
+#winter-videos .winter-film{position:relative;isolation:isolate;overflow:hidden;border-color:#8ee7ee69;background:radial-gradient(ellipse at 90% 0,#28728245,transparent 58%),linear-gradient(140deg,#14333f,#0a1c26 77%);box-shadow:0 14px 35px #07151b70}
+#winter-videos .winter-film::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 33%,#94edff24 49%,transparent 65%);transform:translateX(-120%)}
+#winter-videos.active .winter-film::before{animation:winterVideoGlint 7s ease-in-out infinite}
+#winter-videos .winter-film .wv-heading{position:relative;z-index:1}
+#winter-videos .winter-film .wv-heading h2{margin-bottom:10px}
+#winter-videos .winter-film .wv-heading p{margin-bottom:22px;color:#c1dae0}
+#winter-videos .winter-film .wv-sigil{display:inline-grid;place-items:center;width:24px;height:24px;margin-inline-end:8px;border-radius:8px;border:1px solid #98edf554;box-shadow:0 0 14px #82deee3c;font-size:13px;color:#c3faff}
+#winter-videos .winter-film .wv-frame{margin:0;padding:3px;border-radius:15px;border:1px solid #9cebf776;background:#081720;box-shadow:0 0 19px #67c4de35;transition:border-color .25s ease,box-shadow .25s ease}
+#winter-videos .winter-film .wv-frame:is(:hover,:focus-within){border-color:#b6f9ff;box-shadow:0 0 23px #87deec64}
+#winter-videos .winter-film video{display:block;width:100%;height:auto;aspect-ratio:7/4;border-radius:11px;background:#081720}
+#winter-videos .winter-film + .winter-film{margin-top:32px}
+#winter-videos .winter-film:not(:first-of-type) video{aspect-ratio:848/480}
+#winter-videos .wv-heading time{font-weight:bold;color:#b9f4fc}
+#winter-videos .winter-film video:focus-visible{outline:2px solid #c2f7ff;outline-offset:-3px}
+#winter-videos .winter-film .wv-snow{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#winter-videos .winter-film .wv-snow i{position:absolute;top:-10px;left:var(--x);width:var(--size,3px);height:var(--size,3px);border-radius:50%;background:#d1faff;box-shadow:0 0 9px #9fedff}
+#winter-videos.active .winter-film .wv-snow i{animation:winterVideoSnow var(--speed,8s) var(--delay,0s) linear infinite}
 @keyframes winterVideoGlint{0%,37%{transform:translateX(-120%)}71%,100%{transform:translateX(120%)}}
 @keyframes winterVideoSnow{0%{opacity:0;transform:translate(0,0)}18%{opacity:.63}88%{opacity:.35}100%{opacity:0;transform:translate(37px,340px)}}
-@media(prefers-reduced-motion:reduce){#winter-nemine.active #winter-curse-video::before,#winter-nemine.active #winter-curse-video .wv-snow i{animation:none}#winter-nemine #winter-curse-video .wv-frame{transition:none}}
+@media(prefers-reduced-motion:reduce){#winter-videos.active .winter-film::before,#winter-videos.active .winter-film .wv-snow i{animation:none}#winter-videos .winter-film .wv-frame{transition:none}}
 </style>
 <style id="nemine-winter-lore-style">
 #winter-nemine .winter-lore-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}
@@ -698,6 +701,12 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
   <button type="button" class="updates-close" id="updates-close" aria-label="Закрыть уведомления">×</button>
   <div class="updates-kicker">NEMINE / ЖУРНАЛ ИЗМЕНЕНИЙ</div><h2 id="updates-title">Уведомления</h2>
   <div class="updates-latest-heading">Последние обновления</div>
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice" style="--updates-order:0" href="#winter-videos" data-updates-target="winter-video-2">
+   <div class="updates-launch-top"><time class="updates-entry-date" datetime="2026-12-19">19.12.2026 · ПРОКЛЯТИЕ ЗИМЫ</time><span class="updates-launch-status">НОВОЕ ЛОРНОЕ ВИДЕО</span></div>
+   <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8.5v7l5.5-3.5Z"/><path d="M7 6a8 8 0 0 0 0 12M17 6a8 8 0 0 1 0 12M4.5 3.5a11.5 11.5 0 0 0 0 17M19.5 3.5a11.5 11.5 0 0 1 0 17"/></svg></span><h3>Проклятие зимы | Дополнительная глава II</h3></div>
+   <p>Вышло новое лорное видео. Узнайте, что случилось с родителями Рудольфа и его деревней после нападения бандитов. Анонс - 20 декабря в 18:00 (МСК).</p>
+   <span class="updates-link">Смотреть видео <span aria-hidden="true">→</span></span>
+  </a>
   <a class="updates-entry updates-launch-card updates-launch-treasure updates-latest-card" style="--updates-order:0" href="#treasure-riddles" data-updates-target="treasure-riddle-21">
    <div class="updates-launch-top"><span class="updates-entry-date">19.12.2026 · ПОИСК СОКРОВИЩ</span><span class="updates-launch-status">ЗАГАДКИ №21 И №22</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true">◇</span><h3>Весна посреди зимы и белые стражи у воды</h3></div>
@@ -734,7 +743,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
    <p>Девятнадцатая загадка уже на сайте. Кто оставил одинокий верстак в лесу у подножия холма? Присмотритесь к следам забытого путника.</p>
    <span class="updates-link">Читать загадку №19 <span aria-hidden="true">→</span></span>
   </a>
-  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice" style="--updates-order:0" href="#winter-lore" data-updates-target="winter-lost-signal">
+  <a class="updates-entry updates-launch-card updates-launch-winter updates-latest-card wcb-notice" style="--updates-order:0" href="#winter-videos" data-updates-target="winter-video-1">
    <div class="updates-launch-top"><time class="updates-entry-date" datetime="2026-12-16">16.12.2026 · ПРОКЛЯТИЕ ЗИМЫ</time><span class="updates-launch-status">АНОНС</span></div>
    <div class="updates-latest-head"><span class="updates-latest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8.5v7l5.5-3.5Z"/><path d="M7 6a8 8 0 0 0 0 12M17 6a8 8 0 0 1 0 12M4.5 3.5a11.5 11.5 0 0 0 0 17M19.5 3.5a11.5 11.5 0 0 1 0 17"/></svg></span><h3>Проклятие зимы | Потерянный сигнал</h3></div>
    <p>Что знает Норвин? 17 декабря в 18:00 по МСК встречаемся на спавне и отправляемся в путь вместе с ним и Товальдом.</p>
@@ -1353,7 +1362,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
    <h1>Зима на nemine</h1>
    <p class="winter-tagline">Холод приходит даже в знакомые миры.</p>
    <div class="eventmeta"><span>Начало: 01.12.2026</span><span>Конец: 01.02.2027</span></div>
-   <div class="winter-lore-actions"><a class="btn eventjump" data-event-scroll="winter-nemine" href="#">Читать об обновлении ↓</a><a class="btn winter-lore-button" href="#winter-lore"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5Q7 2 3 4v15q5-2 9 1 4-3 9-1V4q-5-2-9 1Z"/><path d="M12 5v15M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg>Лор ивента <span class="winter-lore-arrow" aria-hidden="true">→</span></a><a class="btn winter-lore-button" href="#winter-mechanics"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M9 3h6l.6 3 2 .9 2.6-1.6 3 5.2-2.4 2 .1 2.2 2.3 2-3 5.2-2.7-1.5-2 .9-.6 2.7H9l-.6-2.7-2-.9-2.7 1.5-3-5.2 2.3-2 .1-2.2-2.4-2 3-5.2 2.6 1.6 2-.9Z" transform="translate(2 2) scale(.83)"/><circle cx="12" cy="12" r="3.2"/></svg>Механики <span class="winter-lore-arrow" aria-hidden="true">→</span></a></div>
+   <div class="winter-lore-actions"><a class="btn eventjump" data-event-scroll="winter-nemine" href="#">Читать об обновлении ↓</a><a class="btn winter-lore-button" href="#winter-lore"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5Q7 2 3 4v15q5-2 9 1 4-3 9-1V4q-5-2-9 1Z"/><path d="M12 5v15M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg>Лор ивента <span class="winter-lore-arrow" aria-hidden="true">→</span></a><a class="btn winter-lore-button" href="#winter-mechanics"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M9 3h6l.6 3 2 .9 2.6-1.6 3 5.2-2.4 2 .1 2.2 2.3 2-3 5.2-2.7-1.5-2 .9-.6 2.7H9l-.6-2.7-2-.9-2.7 1.5-3-5.2 2.3-2 .1-2.2-2.4-2 3-5.2 2.6 1.6 2-.9Z" transform="translate(2 2) scale(.83)"/><circle cx="12" cy="12" r="3.2"/></svg>Механики <span class="winter-lore-arrow" aria-hidden="true">→</span></a><a class="btn winter-lore-button" href="#winter-videos"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8.5v7l5.5-3.5Z"/></svg>Видео истории <span class="winter-lore-arrow" aria-hidden="true">→</span></a></div>
   </div>
  </div>
  <div class="wrap section eventcontent" style="display:grid;gap:24px">
@@ -1898,7 +1907,16 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
    </div>
    <p style="margin-top:18px"><strong>Приятной игры на Немайне!</strong></p>
   </article>
-  <article class="eventbody" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
+  <a class="btn outline" href="#events" style="justify-self:start">← Ко всем ивентам</a>
+ </div>
+</section>
+
+<section class="page eventdetail winter" id="winter-videos">
+ <div class="winter-lore-background" aria-hidden="true"><svg viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice"><use href="#winterScene"></use></svg></div>
+ <div class="wrap winter-lore-wrap">
+  <a class="backlink" href="#winter-nemine">← Зима на nemine</a>
+  <h1>Видео истории</h1>
+  <article class="eventbody winter-film" id="winter-curse-video" aria-labelledby="winter-curse-video-title">
    <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
    <div class="wv-heading">
     <div class="kicker"><span class="wv-sigil" aria-hidden="true">❄</span>NEMINE / ВИДЕОТИЗЕР</div>
@@ -1912,9 +1930,48 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
     </video>
    </figure>
   </article>
-  <a class="btn outline" href="#events" style="justify-self:start">← Ко всем ивентам</a>
+  <article class="eventbody winter-film" id="winter-video-1" aria-labelledby="winter-video-1-title">
+   <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
+   <div class="wv-heading">
+    <div class="kicker"><span class="wv-sigil" aria-hidden="true">❄</span>NEMINE / ВИДЕО ИСТОРИИ</div>
+    <h2 id="winter-video-1-title">Проклятие зимы | Дополнительная глава I</h2>
+    <p>«Потерянный сигнал». Товальд и Норвин отправляются в путешествие по заснеженному Немайну.</p>
+   </div>
+   <figure class="wv-frame">
+    <video controls playsinline preload="none" poster="lost-signal.jpg" aria-labelledby="winter-video-1-title">
+     <source src="lost-signal.mp4" type="video/mp4">
+     <a href="lost-signal.mp4">Открыть видео «Проклятие зимы | Дополнительная глава I»</a>
+    </video>
+   </figure>
+  </article>
+  <article class="eventbody winter-film" id="winter-video-2" aria-labelledby="winter-video-2-title">
+   <div class="wv-snow" aria-hidden="true"><i style="--x:4%;--size:2px;--speed:7s;--delay:-0s"></i><i style="--x:33%;--size:3px;--speed:8s;--delay:-0.73s"></i><i style="--x:62%;--size:4px;--speed:9s;--delay:-1.46s"></i><i style="--x:91%;--size:2px;--speed:10s;--delay:-2.19s"></i><i style="--x:21%;--size:3px;--speed:7s;--delay:-2.92s"></i><i style="--x:50%;--size:4px;--speed:8s;--delay:-3.65s"></i><i style="--x:79%;--size:2px;--speed:9s;--delay:-4.38s"></i><i style="--x:9%;--size:3px;--speed:10s;--delay:-5.109999999999999s"></i><i style="--x:38%;--size:4px;--speed:7s;--delay:-5.84s"></i><i style="--x:67%;--size:2px;--speed:8s;--delay:-6.57s"></i><i style="--x:96%;--size:3px;--speed:9s;--delay:-7.3s"></i></div>
+   <div class="wv-heading">
+    <div class="kicker"><span class="wv-sigil" aria-hidden="true">❄</span>NEMINE / ВИДЕО ИСТОРИИ</div>
+    <h2 id="winter-video-2-title">Проклятие зимы | Дополнительная глава II</h2>
+    <p>Анонс - <time datetime="2026-12-20T18:00:00+03:00">20.12.26 в 18:00 (МСК)</time></p>
+    <p>Узнайте, что случилось с родителями Рудольфа и его деревней после нападения бандитов.</p>
+   </div>
+   <figure class="wv-frame">
+    <video controls playsinline preload="none" poster="rudolf.jpg" aria-labelledby="winter-video-2-title">
+     <source src="rudolf.mp4" type="video/mp4">
+     <a href="rudolf.mp4">Открыть видео «Проклятие зимы | Дополнительная глава II»</a>
+    </video>
+   </figure>
+  </article>
+  <a class="btn outline" href="#winter-nemine" style="margin-top:24px">← К зимнему обновлению</a>
  </div>
 </section>
+<script>
+{
+ const films=document.querySelectorAll('#winter-videos video');
+ function pauseOthers(current){
+   films.forEach(video=>{if(video!==current&&!video.paused)video.pause()});
+ }
+ films.forEach(video=>video.addEventListener('play',()=>pauseOthers(video)));
+ window.addEventListener('hashchange',()=>{if(location.hash!=='#winter-videos')pauseOthers()});
+}
+</script>
 
 <section class="page eventdetail winter" id="winter-mechanics">
  <div class="winter-lore-background" aria-hidden="true"><svg viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice"><use href="#winterScene"></use></svg></div>
@@ -2232,19 +2289,8 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
      <li>Место старта - <strong>Спавн</strong>.</li>
     </ul>
     <p><em>Товальда очень заинтересовал Норвин. Откуда этот странный человек знает так много? Вместе с Товальдом и Норвином вы отправитесь в небольшое путешествие. По пути Норвин понемногу расскажет вам о том, что ему известно.</em></p>
-    <figure class="wv-frame" style="margin:0;padding:3px;border-radius:15px;border:1px solid #9cebf776;background:#081720;box-shadow:0 0 19px #67c4de35;transition:border-color .25s ease,box-shadow .25s ease">
-     <video controls playsinline preload="none" poster="lost-signal.jpg" aria-labelledby="winter-lost-signal-title" style="display:block;width:100%;height:auto;aspect-ratio:848/480;border-radius:11px;background:#081720">
-      <source src="lost-signal.mp4" type="video/mp4">
-      <a href="lost-signal.mp4">Открыть видео «Потерянный сигнал»</a>
-     </video>
-    </figure>
    </div>
   </article>
-  <script>
-   window.addEventListener('hashchange',()=>{
-     if(location.hash!=='#winter-lore')document.querySelector('#winter-lost-signal video').pause();
-   });
-  </script>
   <hr style="width:80%;max-width:680px;height:2px;margin:32px auto;border:0;background:linear-gradient(90deg,transparent,#9de5ef,transparent)">
   <article class="winter-lore-chapter" id="winter-lore-extra-1" aria-labelledby="winter-lore-extra-1-title">
    <div class="winter-lore-chapter-head">
@@ -3011,7 +3057,7 @@ body[data-theme=newyear] header{background:#0b2631e8;border-color:#9de8eb5a}
 <canvas id="rupture" aria-hidden="true"></canvas>
 <div id="signal" aria-hidden="true">7F1X0A</div>
 </section></main><footer class="footer"><div class="wrap"><span>© 2026 NEMINE · Хроники миров</span><span>Истории, которые создают игроки.</span></div></footer><script>
-const pages=['home','void','chapters','chapter1','chapter2','events','newyear-gifts','winter-nemine','winter-lore','winter-mechanics','treasure-hunt','treasure-riddles','treasure-mechanics','dragon-egg','nekompani-war','pepebrawl','phantom-plague','materials','gacha','player-history','player-reygar','console','server-map','characters','character-jack','character-arthur','character-archons','character-slyder'];function route(){let id=location.hash.slice(1);id=({'chapter-pumpkin':'chapter1','event-pumpkin':'chapter1','event-pumpkin-ii':'chapter2'}[id]||id);if(!pages.includes(id))id='home';document.body.dataset.theme=id==='pepebrawl'?'pepe':id==='phantom-plague'?'plague':id==='newyear-gifts'?'newyear':(id==='winter-nemine'||id==='winter-lore'||id==='winter-mechanics')?'winter':(id==='treasure-hunt'||id==='treasure-riddles'||id==='treasure-mechanics')?'treasure':id==='dragon-egg'?'egg':id==='nekompani-war'?'war':id==='chapter1'?'prologue':id==='chapter2'?'return':id==='character-jack'?'jack':id==='character-arthur'?'arthur':id==='character-archons'?'archons':id==='character-slyder'?'slyder':'';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-nav]').forEach(a=>{let on=a.dataset.nav===(['chapter1','chapter2'].includes(id)?'chapters':(['newyear-gifts','winter-nemine','winter-lore','winter-mechanics','treasure-hunt','treasure-riddles','treasure-mechanics','dragon-egg','nekompani-war','pepebrawl','phantom-plague'].includes(id)?'events':(id.startsWith('character-')||['characters','player-history','player-reygar','console','server-map','materials','gacha'].includes(id))?'materials':id));a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}window.addEventListener('hashchange',route);route();document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.scroll||'story').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-ending]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.ending;document.querySelectorAll('[data-ending]').forEach(c=>{let selected=c===b;c.classList.toggle('selected',selected);c.setAttribute('aria-expanded',selected)});document.querySelectorAll('.ending').forEach(e=>e.classList.toggle('show',e.id===id));document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}));document.querySelectorAll('.embers').forEach(el=>{for(let i=0;i<28;i++){let e=document.createElement('i');e.className='ember';e.style.left=(35+Math.random()*65)+'%';e.style.top=(15+Math.random()*85)+'%';e.style.animationDelay=(-Math.random()*8)+'s';e.style.animationDuration=(5+Math.random()*8)+'s';el.append(e)}});
+const pages=['home','void','chapters','chapter1','chapter2','events','newyear-gifts','winter-nemine','winter-lore','winter-mechanics','winter-videos','treasure-hunt','treasure-riddles','treasure-mechanics','dragon-egg','nekompani-war','pepebrawl','phantom-plague','materials','gacha','player-history','player-reygar','console','server-map','characters','character-jack','character-arthur','character-archons','character-slyder'];function route(){let id=location.hash.slice(1);id=({'chapter-pumpkin':'chapter1','event-pumpkin':'chapter1','event-pumpkin-ii':'chapter2'}[id]||id);if(!pages.includes(id))id='home';document.body.dataset.theme=id==='pepebrawl'?'pepe':id==='phantom-plague'?'plague':id==='newyear-gifts'?'newyear':(id==='winter-nemine'||id==='winter-lore'||id==='winter-mechanics'||id==='winter-videos')?'winter':(id==='treasure-hunt'||id==='treasure-riddles'||id==='treasure-mechanics')?'treasure':id==='dragon-egg'?'egg':id==='nekompani-war'?'war':id==='chapter1'?'prologue':id==='chapter2'?'return':id==='character-jack'?'jack':id==='character-arthur'?'arthur':id==='character-archons'?'archons':id==='character-slyder'?'slyder':'';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-nav]').forEach(a=>{let on=a.dataset.nav===(['chapter1','chapter2'].includes(id)?'chapters':(['newyear-gifts','winter-nemine','winter-lore','winter-mechanics','winter-videos','treasure-hunt','treasure-riddles','treasure-mechanics','dragon-egg','nekompani-war','pepebrawl','phantom-plague'].includes(id)?'events':(id.startsWith('character-')||['characters','player-history','player-reygar','console','server-map','materials','gacha'].includes(id))?'materials':id));a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}window.addEventListener('hashchange',route);route();document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.scroll||'story').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-ending]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.ending;document.querySelectorAll('[data-ending]').forEach(c=>{let selected=c===b;c.classList.toggle('selected',selected);c.setAttribute('aria-expanded',selected)});document.querySelectorAll('.ending').forEach(e=>e.classList.toggle('show',e.id===id));document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}));document.querySelectorAll('.embers').forEach(el=>{for(let i=0;i<28;i++){let e=document.createElement('i');e.className='ember';e.style.left=(35+Math.random()*65)+'%';e.style.top=(15+Math.random()*85)+'%';e.style.animationDelay=(-Math.random()*8)+'s';e.style.animationDuration=(5+Math.random()*8)+'s';el.append(e)}});
 
 document.querySelectorAll('[data-event-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.eventScroll).querySelector('.eventcontent').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('[data-bio-scroll]').forEach(b=>b.addEventListener('click',()=>{let target=document.getElementById(b.dataset.bioScroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));</script>
 <script id="nemine-updates-script">
