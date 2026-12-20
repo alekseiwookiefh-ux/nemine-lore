@@ -11,11 +11,16 @@
  }
  const clues=['Он','Идет','Рядом','Невидимка','Смотрящий','Скованный','Высшие?','Знает?','Не обычный','Скоро?','Скоро'];
  const echoes=['Отголосок','Бездна','Забвение','Предатель','Заточение','Запечатанный','Пробудившийся','Восьмой','Единство','Раскол','Шепот','Освобождение','Отклонение','Начало'];
+ const winterClues=['Опустошение','Утрата','Сирота','Безмолвие','Сломленный','Запоздалый','Выжившая?','Пленница','Родная','Клетка','Ключи','Оковы','Послушание','Чужой голос','Марионетки','Кукловод','Ложь','Он слышит','Последний звон','Расплата'];
+ const whispers=['Кто отдаёт приказы?','Цепи станут громче.','Вера угасает.','Ещё одна жертва?','Конец зимы - лишь начало.','Ты опоздал','Она жива?','Он ещё не знает.','Белые волосы...','Зелёная кожа...'];
+ const whisperChance=0.005;
  const sequence=[...clues.slice(0,3)];
  words.forEach((old,i)=>{
    sequence.push(old,echoes[i]);
    if(i<clues.length-3)sequence.push(clues[i+3]);
  });
+ // Interleave winter clues without changing the order of earlier hints.
+ winterClues.forEach((word,i)=>sequence.splice(2+3*i,0,word));
  let cursor=0,timer,ticker;
  const visible=()=>location.hash==='#void'&&!document.hidden;
  function change(){
@@ -47,8 +52,9 @@
      }else cipher.textContent=clue;
      cipher.classList.add('word');
      if(visible()){
-       if(clue.length>10)signal.style.fontSize='min(5.5vw,109px)';
-       signal.dataset.echo=signal.textContent=clue;
+       const message=Math.random()<whisperChance?pick(whispers):clue;
+       if(message.length>10)signal.style.fontSize='min('+Math.min(5.5,110/message.length)+'vw,109px)';
+       signal.dataset.echo=signal.textContent=message;
        signal.classList.add('word');
        document.dispatchEvent(new Event('nemine:signal'));
      }
