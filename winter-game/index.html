@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemine · Проклятие зимы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f1b;color:#f9edd8;font:15px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(97vw,1580px,122vh)}header,footer,nav,label{display:flex;align-items:center;gap:8px}header,footer,label{justify-content:space-between}header,footer{padding:10px 0}b{color:#ffda8b;font:bold 22px Georgia;letter-spacing:4px}small,footer{color:#c6d6ee;font-size:14px}
+section{position:relative;border:2px solid #deb871;overflow:hidden}
+canvas{display:block;width:100%;height:min(81svh,64.5vw);touch-action:none;cursor:crosshair}
+button,dialog{border:1px solid #cca760;background:#101932;color:#ffe1a0;box-shadow:inset 0 0 0 3px #1e2940,0 3px #070d21;font:bold 15px system-ui;padding:10px 14px}button{cursor:pointer;min-width:42px;touch-action:manipulation}button:hover,button:focus-visible{background:#36476a;color:white}
+nav{position:absolute;top:14px;right:14px}#use{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.mark,#use{min-width:34px;width:34px;height:34px;padding:0;border-radius:6px;border:2px solid #ffdc8c;font:bold 19px monospace;color:#ffe9b6}
+.mark{position:absolute;transform:translate(-50%,-50%)}.mark:after,.person:after{content:'';position:absolute;inset:-6px}
+#use{height:46px;width:46px;bottom:15px}
+#notice{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#121728ef;border:1px solid #ecc477;color:#ffe7ac;padding:12px 15px;max-width:96%;width:max-content;pointer-events:none;text-align:center}
+select{font:inherit;background:#182641;color:#ffdf94;padding:6px}canvas{touch-action:manipulation}button{touch-action:manipulation}
+@media(pointer:coarse){#hint{font-size:0}#hint:after{content:'Коснись места, персонажа или F';font-size:12px}}
+dialog{width:min(92vw,410px);padding:22px;font-weight:400;max-height:85svh}dialog::backdrop{background:#03091999}h2{font:24px Georgia;margin:5px 0 20px}p{color:#edf4ff;line-height:1.55}input{accent-color:#ffc66e;width:100%;margin:12px 0 20px}input[type=checkbox]{width:auto;margin:10px}dialog button{width:100%;margin-top:5px}#list{display:grid;grid-template-columns:1fr 1fr;gap:4px}#list button{font-size:13px;padding:8px}
+@media(max-width:700px){canvas{height:min(74svh,145vw)}b{font-size:16px;letter-spacing:2px}small,footer{font-size:11px}button{font-size:13px;padding:10px 8px}nav{top:7px;right:7px}footer{flex-wrap:wrap}#sub{display:none}}
+#roads{position:absolute;left:8px;top:10px;display:flex;align-items:center;gap:4px;background:#0a1326dd;padding:4px;color:#ffe1a0}
+#district{padding:0 6px;font-weight:bold}
+#roads button{font-size:13px;padding:8px}
+@media(max-width:700px){#roads{top:6px;left:4px;font-size:12px}#roads button{font-size:12px;padding:8px 4px}#district{padding:0 2px}section nav{gap:3px}section nav button{min-width:30px}}
+#exits{position:absolute;left:10px;top:66px;display:flex;gap:4px;z-index:2}#exits button{padding:7px;font-size:12px}
+.person{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:#a6fb6a;background:#0e1426e6;font:bold 14px monospace;padding:4px 8px;border-color:#967344;box-shadow:0 2px #141326}
+#talk{position:fixed;inset:auto 0 9svh;margin:auto;width:min(94vw,610px);padding:0;background:transparent;box-shadow:none;border:0;overflow:auto}
+#talk::backdrop{background:#07081a40}
+#speech{background:#1b1725f5;border:4px double #f1c673;padding:12px 16px;box-shadow:inset 0 0 0 3px #100f19;font: bold 18px monospace}
+#speaker{color:#7aee69}#line{color:#fff;margin:6px 0;line-height:1.35;font-weight:400}
+#choices{margin:0 0 7px auto;width:90%}#choices button{font:16px monospace;background:#2c2319eb;color:#ffdd6b;text-align:left;border:2px solid #e6ba63;box-shadow:none;padding:6px 9px}#choices button:hover,#choices button:focus-visible{background:#705123}#choices button:last-child{color:#ddd3bf;font-size:13px}
+#list button:nth-child(-n+12){color:#aceda3}
+@media(max-width:700px){#exits{top:51px}#speech,#choices button{font-size:14px}.person{font-size:12px}#use{bottom:8px}}
+
+
+#hints{color:#ffdf8a}
+#reward{text-align:center;width:min(94vw,465px);background:radial-gradient(ellipse at top,#2b3456,#10162c 72%);border:4px double #f2c371;padding:25px 22px}
+#reward h2{font:bold 27px Georgia;color:#ffdd91;margin:12px 0}
+#reward strong{color:#ffde95}
+#reward small{font:bold 12px monospace;letter-spacing:3px}
+.loot{display:flex;gap:12px;margin:18px 0}
+.loot div{flex:1;background:#0e1426;border:1px solid #736144;display:grid;place-items:center;padding:14px 0;font-weight:bold}
+.loot img{image-rendering:pixelated;width:68px;height:68px;object-fit:contain;margin-bottom:10px}
+.loot #spin{width:53px;height:44px;margin:12px 0 22px;clip-path:polygon(19.512% 8.824%,39.024% 8.824%,39.024% 20.588%,58.537% 20.588%,58.537% 8.824%,78.049% 8.824%,78.049% 20.588%,87.805% 20.588%,87.805% 55.882%,78.049% 55.882%,78.049% 67.647%,68.293% 67.647%,68.293% 79.412%,58.537% 79.412%,58.537% 91.176%,39.024% 91.176%,39.024% 79.412%,29.268% 79.412%,29.268% 67.647%,19.512% 67.647%,19.512% 55.882%,9.756% 55.882%,9.756% 20.588%,19.512% 20.588%)}
+#reward button{background:#453623}
+@media(max-width:520px){header b{display:none}header button{padding:9px 6px;font-size:12px}#district{max-width:107px;line-height:1.15}}
+#badge{white-space:pre-line;font:bold clamp(11px,3vw,15px)/1.8 monospace;user-select:all;color:#ffe4a8;border:1px dashed #b18b52;background:#0e1426;padding:8px 0;overflow-wrap:anywhere}
+#proof{display:block;color:#a8e8d0;margin:5px 0}#reward button[hidden],#receipt[hidden]{display:none}
+#receipt{padding:5px 10px;font-size:12px}
+@media(max-width:500px){#reward{padding:12px}#reward p{font-size:14px}.loot{margin:8px 0}#reward h2{font-size:23px}}
+</style>
+<main><header><button id="hints">Подсказки</button><b><a href="../" style="color:inherit;text-decoration:none" title="Вернуться в архив">NEMINE</a></b><small id="sub">Игрок · Проклятие зимы</small><nav style="position:static"><button id="places">Места</button><button id="settings">⚙ Настройки</button></nav></header>
+<section><canvas></canvas><div id="exits"></div><div id="pins"></div><div id="roads"><button id="west"></button><span id="district"></span><button id="east"></button></div><nav><button id="minus" aria-label="Отдалить">−</button><button id="plus" aria-label="Приблизить">＋</button></nav><button id="use" hidden>F</button><div id="notice" role="status" hidden></div></section>
+<footer><button hidden id="receipt">Моя награда</button><span id="hint">Нажми на карту, чтобы начать прогулку со звуком</span><span id="quest"></span></footer></main>
+<dialog id="hintBox"><h2>Подсказки</h2><p>Найдите нужное место, чтобы получить наградки.</p><button onclick="this.parentNode.close()">Продолжить поиск</button></dialog>
+<dialog id="reward" aria-labelledby="awardTitle"><small>NEMINE · ПРОКЛЯТИЕ ЗИМЫ</small><h2 id="awardTitle">Награда собрана</h2>
+<div class="loot"><div><img id="spin" alt="">1 крутка</div><div><img id="glar" alt="">16 Глар</div></div>
+<div id="badge" aria-live="polite"></div><p id="sendText">Сделайте скриншот вашей награды и пришлите <strong>sqdwookie</strong> в дискорд, чтобы получить награды. Оставьте вкладку открытой. Ключ покажите только по запросу sqdwookie.</p>
+<button id="showPin" hidden>Показать ключ</button><output id="proof"></output><button onclick="this.parentNode.close()">Продолжить прогулку</button></dialog>
+<dialog id="prefs"><h2>Настройки</h2><div id="vol"></div><label>Время суток<select id="cycle"><option value="auto">Авто · 3 мин</option><option value="day">День</option><option value="dusk">Закат</option><option value="night">Ночь</option></select></label><label>Показывать снег<input type="checkbox" id="snow" checked></label><button onclick="this.parentNode.close()">Готово</button></dialog>
+<dialog id="menu"><h2>Куда пойдём?</h2><p>Коснись имени, чтобы подойти и заговорить.</p><div id="list"></div><button onclick="this.parentNode.close()">Закрыть</button></dialog>
+<dialog id="info"><h2 id="title"></h2><p id="desc"></p><button onclick="this.parentNode.close()">Продолжить прогулку</button></dialog>
+<dialog id="talk"><div id="choices"></div><div id="speech"><strong id="speaker"></strong><p id="line"></p></div></dialog><script src="audio.js"></script><script src="game.js"></script></html>
+
+
