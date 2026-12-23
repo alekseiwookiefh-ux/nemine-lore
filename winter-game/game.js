@@ -190,6 +190,170 @@ locations.push(
 $('hints').onclick=()=>$('hintBox').showModal()
 
 
+// Shore coordinates are in native map pixels.
+districts.push('Морской лес')
+grids.push(new Set())
+trail(9,35,505,1510,505,1465,570,1360,565,1315,535,1285,410,1210,390,1165,405,1110,460,1060,600,1010,735,985,825,940,850,890,838,830,790,800,700,780,530,755,455,715,445,670,475,630,550,600,680,570,735,540,750,485,710,450,655,430,550,400,525,360,515,310,515,195)
+trail(9,20,455,630,395,605,325,580,245,595)
+trail(9,25,800,950,740,945,700,920)
+const guards=[[540,1285],[585,1015],[790,800],[475,630],[705,450]].map(([x,y])=>({x,y,hp:5,cool:0}))
+const caches=[[700,920],[280,590]].map(([x,y],i)=>({x,y,id:60+i,zone:9,mx:x,my:y-62,name:'Сундук '+(i+1),loot:i+1}))
+
+locations.push(...caches)
+let hp=100,clock=0,target=null,swings=[],hits=[],lastHit=-1,frames
+const distance=(a,b=player)=>Math.hypot(a.x-b.x,a.y-b.y)
+function hud(){
+ $('life').textContent='♥ '+hp+' / 100'
+ $('life').style.setProperty('--hp',hp+'%')
+ $('lootCount').textContent=caches.filter(c=>c.secret).length*16+' / 32 Глар'
+}
+function stopWalk(){
+ route=[];goal=exit=null;keys.clear();player.walk=0
+}
+function damage(a,n){
+ hits.push({x:a.x,y:a.y-74,n,end:clock+.58})
+ if(ac)tone('fx',n===1?260:102,ac.currentTime,.14,.23,'triangle')
+}
+function strike(e){
+ if(!e.hp||clock-lastHit<.235)return
+ lastHit=clock
+ player.dir=e.x<player.x?1:2
+ swings.push({a:player,sign:player.dir===1?-1:1,dy:Math.sign(e.y-player.y),vertical:Math.abs(e.y-player.y)>Math.abs(e.x-player.x),start:clock})
+ e.hp--;damage(e,1)
+ if(!e.hp){e.wind=0;e.fell=clock}
+}
+function selectEnemy(e){
+ stopWalk()
+ if(distance(e)<=69){target=null;strike(e)}
+ else {go(e.x,e.y);target=e}
+}
+function fight(dt){
+ clock+=dt
+ hits=hits.filter(h=>h.end>clock);swings=swings.filter(s=>clock-s.start<.29)
+ if(target&&distance(target)<=62){stopWalk();strike(target);target=null}
+ for(const e of guards){
+  if(!e.hp)continue
+  let d=distance(e)
+  if(d<44){
+   const f=(44-d)/(d||1),x=player.x+(player.x-e.x)*f,y=player.y+(player.y-e.y)*f
+   if(free(x,y)){player.x=x;player.y=y}
+   if(route.length||target){stopWalk();target=null}
+  }
+  if(d>65){e.wind=0;continue}
+  if(!e.wind&&clock>=e.cool)e.wind=clock+.53
+  if(e.wind&&clock>=e.wind){
+   e.wind=0;e.cool=clock+.81
+   swings.push({a:e,sign:player.x<e.x?-1:1,dy:Math.sign(player.y-e.y),vertical:Math.abs(e.y-player.y)>Math.abs(e.x-player.x),start:clock})
+   if(d<=65){hp=Math.max(0,hp-2);damage(player,2);hud()}
+   if(!hp){stopWalk();target=null;$('defeat').showModal();break}
+  }
+ }
+}
+$('retry').onclick=()=>{
+ $('defeat').close();hp=100;hud();player.x=505;player.y=1475
+ for(const e of guards){e.wind=0;e.hp=5;e.cool=0}
+ hits=[];swings=[]
+}
+function coastClick(x,y){
+ const e=guards.find(e=>e.hp&&Math.abs(e.x-x)<=26&&y>e.y-78&&y<e.y+7)
+ if(e){selectEnemy(e);return true}
+ const c=caches.find(c=>Math.abs(x-c.x)<30&&y>=c.y-46&&y<c.y+5)
+ if(c){selectPlace(c);return true}
+ if(Math.abs(x-515)<50&&y<180){go(515,165);return true}
+ return false
+}
+// Six hand-keyed poses per fighter. Rasterise once, mirror for left-facing attacks.
+function makeSwings(){
+ return [0,1,2,3,4,5].map(kind=>[-2,-1.32,-.55,.18,.72,1.05].map((angle,i)=>{
+  const enemy=kind%2,vertical=kind>=2,dy=kind>=4?1:-1
+  if(vertical)angle=dy*(Math.PI/2+angle+.15)
+  const c=document.createElement('canvas');c.width=152;c.height=134
+  const g=c.getContext('2d');g.imageSmoothingEnabled=false
+  const thrust=[-3,0,6,9,6,2][i]
+  g.translate(76,99);g.rotate(thrust*.016)
+  if(enemy)g.drawImage(sprites.cast,288,192,96,96,-36,-69,72,72)
+  else g.drawImage(sprites.hero,96*(i<2?1:2),vertical?(dy<0?96:0):192,96,96,-36,-69,72,72)
+  g.translate(vertical?9:14+thrust,-25+(vertical?thrust*dy:Math.min(0,i-3)*3))
+  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+  if(i>=2&&i<=4){
+   for(let j=0;j<20;j++){
+    const a=angle-j*.069
+    g.globalAlpha=1-j/20
+    box(Math.round(42*cos(a)),Math.round(42*sin(a)),4,4,enemy?'#ff814c':'#76ecff')
+    box(Math.round(39*cos(a)),Math.round(39*sin(a)),3,3,'#fffada')
+   }g.globalAlpha=1
+  }
+  g.rotate(angle)
+  box(-9,-3,20,6,'#25162b');box(6,-5,32,10,'#16162b');box(38,-3,5,6,'#16162b')
+  box(9,-3,28,6,enemy?'#ce6552':'#5195cb');box(9,-3,31,3,'#fffbe1')
+  box(4,-10,6,20,'#382134');box(5,-9,3,18,'#ffc450')
+  box(-6,-6,10,12,'#201726');box(-5,-4,8,7,enemy?'#875142':'#eec096')
+  return c
+ }))
+}
+function pose(a){
+ const s=swings.find(s=>s.a===a)
+ if(!s)return false
+ ctx.save();ctx.translate(Math.round(a.x),Math.round(a.y));ctx.scale(s.sign,1)
+ ctx.drawImage(frames[+(a!==player)+(s.vertical?(s.dy<0?2:4):0)][Math.min(5,Math.floor((clock-s.start)*21))],-76,-99);ctx.restore()
+ return true
+}
+function chest(c,t){
+ const open=!!c.secret
+ shade(c.x,c.y,24)
+ ctx.save();ctx.translate(c.x,c.y);ctx.scale(2,2)
+ const box=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ const ink='#21192b',gold='#ffd77b'
+ box(-12,-14,24,14,ink);box(-11,-12,22,11,'#783527')
+ for(let y of [-8,-5]){box(-10,y,20,2,'#c46729');box(-9,y,16,1,'#ed9840')}
+ for(let x of [-10,7]){box(x,-10,3,9,'#354162');box(x,-9,2,7,'#8797ad');box(x,-3,1,1,'white')}
+ const y=open?-21:-16
+ box(-12,y,24,8,ink);box(-10,y-2,20,2,ink);box(-10,y-1,20,2,'#f3fbff')
+ box(-11,y+1,22,5,'#aa4d24');box(-10,y+1,20,2,'#f49b35')
+ for(let x of [-10,7]){box(x,y,3,7,'#526180');box(x,y,2,5,'#bccad8')}
+ if(open){box(-10,-13,20,4,'#291729');box(-9,-10,18,1,'#79442b')}
+ else{
+  box(-3,-11,6,7,ink);box(-2,-10,4,5,gold);box(-1,-9,2,3,ink)
+  halo(0,-10,23,'#ffb126',.22+.08*sin(t*4))
+  for(let i=0;i<4;i++){let a=(t*.5+i*.25)%1;ctx.globalAlpha=sin(a*pi);box(-10+i*7,-13-11*a,1,2,gold)}
+ }
+ ctx.restore()
+}
+function drawCoast(t){
+ ctx.drawImage(sprites.coast,0,0,1024,1536)
+ for(let i=0;i<10;i++)glints(135,445+i*104,125,48,t+i,24)
+ for(const c of caches)chest(c,t)
+}
+function enemies(){
+ for(const e of guards){
+  if(!e.hp&&clock-e.fell>.32)continue
+  ctx.save()
+  if(!e.hp)ctx.globalAlpha=Math.max(0,1-(clock-e.fell)/.32)
+  shade(e.x,e.y,18)
+  if(!pose(e)){
+   const lean=e.wind?Math.sign(e.x-player.x)*4:0
+   ctx.drawImage(sprites.cast,288,192,96,96,e.x-36+lean,e.y-69+Math.round(sin(clock*3+e.x)),72,72)
+  }
+  if(e.hp){
+   ctx.fillStyle='#160f20';ctx.fillRect(e.x-21,e.y-72,42,8)
+   ctx.fillStyle=e.wind?'#ffbf4a':'#fe5263'
+   for(let i=0;i<e.hp;i++)ctx.fillRect(e.x-19+i*8,e.y-70,6,4)
+   if(e.wind){ctx.fillStyle='#ffe169';ctx.fillRect(e.x-2,e.y-91,4,10);ctx.fillRect(e.x-2,e.y-79,4,4)}
+  }
+  ctx.restore()
+ }
+}
+function damageText(){
+ ctx.save();ctx.font='bold 15px monospace';ctx.lineWidth=3;ctx.strokeStyle='#21142b'
+ for(const h of hits){
+  let y=h.y-37*(.58-h.end+clock)
+  ctx.fillStyle=h.n===1?'#ffedab':'#ff7979'
+  ctx.strokeText('−'+h.n,h.x-10,y);ctx.fillText('−'+h.n,h.x-10,y)
+ }
+ ctx.restore()
+}
+
+
 let jumpStart=-2000
 
 
@@ -213,6 +377,8 @@ passage(0,5,540,220,0,-1,425,485,0,1)
 passage(1,6,1010,190,0,-1,370,480,0,1)
 passage(4,7,290,485,0,1,25,270,-1,0)
 passage(7,8,1510,280,1,0,25,300,-1,0)
+passage(8,9,580,210,0,-1,505,1510,0,1)
+
 function nextZone(to){
  let q=[[zone]],seen=new Set([zone])
  for(let path of q)for(let g of gates){
@@ -222,6 +388,9 @@ function nextZone(to){
  }
 }
 function updateZone(){
+ target=null;swings=[];hits=[]
+ $('combat').hidden=zone!==9;hud()
+ $('hint').textContent=zone===9?'Нажимай на бандита, чтобы ударить. При замахе отойди.':zone===8?'Лестница между домами ведёт к морю':'Нажми на карту, чтобы начать прогулку со звуком'
  $('district').textContent=districts[zone]
  $('west').hidden=zone===0;$('east').hidden=zone>=2
  $('west').textContent=zone>2?'← Назад':'← '+districts[zone-1]
@@ -259,6 +428,7 @@ $('west').onclick=()=>travel(zone>2?gates.find(g=>g.from===zone).to:zone-1)
 $('east').onclick=()=>travel(zone+1)
 updateZone()
 function go(x,y,place=null){
+ target=null
  keys.clear();exit=null
  if(place&&place.zone!==zone)return travel(nextZone(place.zone),place)
  if(!place){
@@ -291,11 +461,11 @@ function go(x,y,place=null){
 const barriers=[
  {zone:1,x:875,y:292,mx:875,my:252,dir:1,message:'Проход временно закрыт'},
  {zone:1,x:865,y:465,mx:865,my:345,dir:1,message:'Вам пока что туда не нужно'},
- {zone:8,x:580,y:210,mx:580,my:108,dir:-1,message:'Временно закрыто бандитами'}
+ {zone:9,x:515,y:165,mx:515,my:78,dir:-1,message:'Клан некомпани спит'}
 ]
 let activeBarrier=null
 function notifyPassage(){
- const b=barriers.find(b=>b.zone===zone&&Math.hypot(player.x-b.x,player.y-b.y)<(b===barriers[1]?43:34))
+ const b=barriers.find(b=>b.zone===zone&&(b.zone===9?player.y<=195:Math.hypot(player.x-b.x,player.y-b.y)<(b===barriers[1]?43:34)))
  if(activeBarrier!==b){
   activeBarrier=b
   $('notice').hidden=!b;$('notice').textContent=b?.message||''
@@ -312,11 +482,12 @@ for(const s of locations){
  pin.title=s.name;pin.setAttribute('aria-label',s.name)
  pin.textContent=s.npc!=null?s.name:'F';entry.textContent=s.name
  pin.onclick=entry.onclick=()=>selectPlace(s)
- $('pins').append(pin);if(s.zone!==8)$('list').append(entry)
+ $('pins').append(pin);if(s.zone<8)$('list').append(entry)
 }
 function interact(s){
  if(!s||document.querySelector('dialog[open]'))return
  goal=exit=null;route=[];keys.clear();player.walk=0;chime(s.id)
+ if(s.loot){showReward(s);return}
  if(s===memorial){showReward();return}
  if(s.npc!=null){talk(s);return}
  $('title').textContent=s.name;$('desc').textContent=s.text;$('info').showModal()
@@ -331,6 +502,8 @@ $('plus').onclick=()=>zoom=Math.min(4,zoom+.25)
 canvas.onclick=e=>{
  const b=canvas.getBoundingClientRect()
  const x=(e.clientX-b.left)/scale+camX,y=(e.clientY-b.top)/scale+camY
+ if(zone===9&&coastClick(x,y))return
+ if(zone===8&&Math.abs(x-580)<32&&y>95&&y<220)return travel(9)
  if(zone===8&&Math.abs(x-1370)<43&&y>250&&y<350)return selectPlace(memorial)
  const person=npcList.find(s=>s.zone===zone&&Math.abs(x-s.nx)<21&&y>s.ny-62&&y<s.ny+4)
  if(person)return selectPlace(person)
@@ -354,7 +527,7 @@ onkeydown=e=>{
  if(e.code==='Space'){e.preventDefault();if(!e.repeat&&performance.now()-jumpStart>850)jumpStart=performance.now()}
  if(e.code==='KeyF'&&!e.repeat)interact(near)
  if(e.code==='KeyE'&&!e.repeat)interact(near)
- if(dirs[e.code]){e.preventDefault();keys.add(e.code);route=[];goal=exit=null}
+ if(dirs[e.code]){target=null;e.preventDefault();keys.add(e.code);route=[];goal=exit=null}
 }
 onkeyup=e=>keys.delete(e.code)
 onblur=()=>keys.clear()
@@ -397,6 +570,7 @@ function move(dt){
   p.walk+=Math.hypot(a,b);stride+=Math.hypot(a,b)
   if(stride>=44){stride=0;step(p.y<620||p.x<410)}
  }else p.walk=0
+ if(zone===9)fight(dt)
  const crossing=keys.size?gates.find(g=>g.from===zone&&(g.dx*dx+g.dy*dy)>0&&Math.abs(g.x-p.x)<(g.dx?12:30)&&Math.abs(g.y-p.y)<(g.dy?12:30)):(!route.length&&exit)
  if(crossing)cross(crossing)
  else if(goal&&!route.length){
@@ -542,6 +716,7 @@ function glints(x,y,w,h,t,count){
  }
  ctx.globalAlpha=1
 }
+trees[7]=[[389,1424,40],[742,1258,47],[663,1169,44],[931,880,47],[547,515,38],[752,365,45]];lamps.push([[470,1170],[779,872],[514,672],[683,501],[611,355]])
 function livingMap(t){
  ctx.save()
  const z=terrain()
@@ -646,14 +821,15 @@ function draw(t){
  const p=player
  function camera(v,size,view){return view>size?(size-view)/2:Math.max(0,Math.min(size-view,v-view/2))}
  if(zone>=3)scale=Math.max(scale,W/768,H/512)
- const bounds=zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
+ const bounds=zone===9?[0,1024]:zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
  camX=bounds[0]+camera(p.x-bounds[0],bounds[1]-bounds[0],W/scale)
  camX=Math.max(0,Math.min(1536-W/scale,camX))
- camY=camera(p.y-40,zone>=3?512:1024,H/scale)
+ camY=camera(p.y-40,zone===9?1536:zone>=3?512:1024,H/scale)
  ctx.setTransform(scale*2,0,0,scale*2,-camX*scale*2,-camY*scale*2)
  ctx.clearRect(camX,camY,W/scale,H/scale)
  ctx.imageSmoothingEnabled=scale<1
- if(zone>=7)ctx.drawImage(sprites.road,0,(zone-7)*512,1536,512,0,0,1536,512)
+ if(zone===9)drawCoast(t)
+ else if(zone>=7)ctx.drawImage(sprites.road,0,(zone-7)*512,1536,512,0,0,1536,512)
  else if(zone>=3)ctx.drawImage(sprites.lands,((zone-3)%2)*768,zone>4?512:0,768,512,0,0,768,512)
  else{
  ctx.drawImage(sprites.map,0,0)
@@ -673,7 +849,7 @@ function draw(t){
   ctx.drawImage(sprites.church,1177,156,207,207)
   ctx.restore()
  }
- livingMap(t);light(t)
+ livingMap(t);light(t);if(zone===9)enemies()
  for(const b of barriers)if(b.zone===zone){
   ctx.save();ctx.translate(b.mx,b.my+3*sin(t*3));ctx.scale(1,b.dir)
   ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(6,-13);ctx.lineTo(6,0);ctx.lineTo(14,0);ctx.lineTo(0,14);ctx.lineTo(-14,0);ctx.lineTo(-6,0);ctx.closePath()
@@ -710,14 +886,16 @@ function draw(t){
  for(let s of locals)if(s.ny<=p.y)actor(s)
  const x=Math.round(p.x),y=Math.round(p.y),jump=Math.floor((t*1000-jumpStart)/70)
  shade(x,y,17)
- if(jump>=0&&jump<11)ctx.drawImage(sprites.jump,jump*96,0,96,128,x-36,y-93,72,96)
+ if(zone===9&&pose(player)){}
+ else if(jump>=0&&jump<11)ctx.drawImage(sprites.jump,jump*96,0,96,128,x-36,y-93,72,96)
  else if(p.walk)ctx.drawImage(sprites.hero,Math.floor(p.walk/16)%4*96,[0,3,2,1][p.dir]*96,96,96,x-36,y-69,72,72)
  else ctx.drawImage(sprites.still[p.dir],x-36,y-69,72,72)
  for(let s of locals)if(s.ny>p.y)actor(s)
  if(zone<3)drawStatues(false)
 
+ if(zone===9)damageText()
  if(prefs.snow)for(let [x,y,v] of flakes){
- ctx.fillStyle='#ffffffbd';ctx.fillRect((x+t*v*.38+12*Math.sin(t+x))%1536,(y+v*t)%1024,v>50?3:2,3)}
+ ctx.fillStyle='#ffffffbd';ctx.fillRect((x+t*v*.38+12*Math.sin(t+x))%1536,(y+v*t)%(zone===9?1536:1024),v>50?3:2,3)}
 }
 // Suppress the low-alpha matte once at load time, including in file:// builds.
 
@@ -732,8 +910,8 @@ function loop(ms){
  else move(Math.min(.05,(ms-last)/1000))
  last=ms;draw(ms/1000);requestAnimationFrame(loop)
 }
-Promise.all(['road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
-.then(()=>{sprites.still=idleFrames();$('spin').src=sprites.spin.src;$('glar').src=sprites.glar.src;ready=true;requestAnimationFrame(loop)})
+Promise.all(['coast','road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
+.then(()=>{sprites.still=idleFrames();frames=makeSwings();$('spin').src=sprites.spin.src;$('glar').src=sprites.glar.src;ready=true;requestAnimationFrame(loop)})
 .catch(()=>{$('hint').textContent='Ошибка загрузки карты'})
 
 
@@ -748,17 +926,22 @@ Promise.all(['road','church','spin','glar','hero','jump','cast','lands','map','g
 
 
 
-let rewardKey
-async function showReward(){
+let rewardKey,selectedReward
+async function showReward(item=memorial){
+ selectedReward=item
+ $('spin').parentElement.style.display=item.loot?'none':''
+ $('awardTitle').textContent=item.loot?item.name+' · Морской лес':'Награда собрана'
+ $('badge').textContent='…'
+ $('showPin').hidden=true
  $('reward').showModal()
  $('receipt').hidden=false
- rewardKey??=crypto.randomUUID().replaceAll('-','').slice(-16).toUpperCase()
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rewardKey))
+ rewardKey=item.secret??=crypto.randomUUID().replaceAll('-','').slice(-16).toUpperCase()
+ hud();const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rewardKey))
  const code=Array.from(new Uint8Array(digest,0,8),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()
  $('badge').textContent='Код  '+code
  $('showPin').hidden=false
 }
-$('receipt').onclick=showReward
+$('receipt').onclick=()=>showReward(selectedReward)
 $('showPin').onclick=()=>{
  $('proof').textContent='Ключ  '+rewardKey
  $('showPin').hidden=true
