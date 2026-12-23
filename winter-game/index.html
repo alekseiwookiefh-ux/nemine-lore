@@ -49,18 +49,20 @@ dialog{width:min(92vw,410px);padding:22px;font-weight:400;max-height:85svh}dialo
 #life{background:linear-gradient(90deg,#a22640 var(--hp),#351c35 var(--hp));padding:3px 12px;color:#fff;margin-bottom:4px}
 #combat[hidden]{display:none}canvas{touch-action:none}
 @media(max-width:700px){#combat{top:52px;font-size:11px}}
+#exits{flex-wrap:wrap;max-width:95%}#combat.woods{top:110px}
+@media(max-width:700px){#exits button{font-size:11px;padding:6px 4px}#combat.woods{top:92px}}
 </style>
 <main><header><button id="hints">Подсказки</button><b><a href="../" style="color:inherit;text-decoration:none" title="Вернуться в архив">NEMINE</a></b><small id="sub">Игрок · Проклятие зимы</small><nav style="position:static"><button id="places">Места</button><button id="settings">⚙ Настройки</button></nav></header>
 <section><canvas></canvas><div hidden id="combat"><div id="life"></div><span id="lootCount"></span></div><div id="exits"></div><div id="pins"></div><div id="roads"><button id="west"></button><span id="district"></span><button id="east"></button></div><nav><button id="minus" aria-label="Отдалить">−</button><button id="plus" aria-label="Приблизить">＋</button></nav><button id="use" hidden>F</button><div id="notice" role="status" hidden></div></section>
 <footer><button hidden id="receipt">Моя награда</button><span id="hint">Нажми на карту, чтобы начать прогулку со звуком</span><span id="quest"></span></footer></main>
-<dialog id="hintBox"><h2>Подсказки</h2><p>Найдите нужное место, чтобы получить наградки.</p><button onclick="this.parentNode.close()">Продолжить поиск</button></dialog>
-<dialog id="defeat"><h2>Вы ранены</h2><p>Отдохните у опушки. Ключи открытых сундуков останутся у вас до перезагрузки игры.</p><button id="retry">Вернуться к началу тропы</button></dialog><dialog id="reward" aria-labelledby="awardTitle"><small>NEMINE · ПРОКЛЯТИЕ ЗИМЫ</small><h2 id="awardTitle">Награда собрана</h2>
-<div class="loot"><div><img id="spin" alt="">1 крутка</div><div><img id="glar" alt="">16 Глар</div></div>
+<dialog id="hintBox"><h2>Подсказки</h2><p>На площади поднимись к воротам над порталом. В лесу осмотри поляны до и после моста. Дальше тропа приведёт к Деду Морозу.</p><button onclick="this.parentNode.close()">Продолжить поиск</button></dialog>
+<dialog id="defeat"><h2>Вы ранены</h2><p>Переведите дух в безопасном месте. Ключи открытых сундуков останутся у вас до перезагрузки игры.</p><button id="retry">Попробовать снова</button></dialog><dialog id="reward" aria-labelledby="awardTitle"><small>NEMINE · ПРОКЛЯТИЕ ЗИМЫ</small><h2 id="awardTitle">Награда собрана</h2>
+<div class="loot"><div><img id="spin" alt="">1 крутка</div><div><img id="glar" alt=""><span id="amount">16 Глар</span></div></div>
 <div id="badge" aria-live="polite"></div><p id="sendText">Сделайте скриншот вашей награды и пришлите <strong>sqdwookie</strong> в дискорд, чтобы получить награды. Оставьте вкладку открытой. Ключ покажите только по запросу sqdwookie.</p>
 <button id="showPin" hidden>Показать ключ</button><output id="proof"></output><button onclick="this.parentNode.close()">Продолжить прогулку</button></dialog>
 <dialog id="prefs"><h2>Настройки</h2><div id="vol"></div><label>Время суток<select id="cycle"><option value="auto">Авто · 3 мин</option><option value="day">День</option><option value="dusk">Закат</option><option value="night">Ночь</option></select></label><label>Показывать снег<input type="checkbox" id="snow" checked></label><button onclick="this.parentNode.close()">Готово</button></dialog>
 <dialog id="menu"><h2>Куда пойдём?</h2><p>Коснись имени, чтобы подойти и заговорить.</p><div id="list"></div><button onclick="this.parentNode.close()">Закрыть</button></dialog>
 <dialog id="info"><h2 id="title"></h2><p id="desc"></p><button onclick="this.parentNode.close()">Продолжить прогулку</button></dialog>
-<dialog id="talk"><div id="choices"></div><div id="speech"><strong id="speaker"></strong><p id="line"></p></div></dialog><script src="audio.js"></script><script src="game.js?v=coast1"></script></html>
+<dialog id="talk"><div id="choices"></div><div id="speech"><strong id="speaker"></strong><p id="line"></p></div></dialog><script src="audio.js"></script><script src="game.js?v=north100"></script></html>
 
 

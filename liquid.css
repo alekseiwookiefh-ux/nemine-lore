@@ -1,0 +1,29 @@
+html[data-skin=glass] body header nav,html[data-skin=glass] #home .home-modes{
+ background:linear-gradient(115deg,#ffffff1c,transparent 52%,#85cfff0d),#100f1b85;
+ -webkit-backdrop-filter:blur(25px) saturate(185%);backdrop-filter:blur(25px) saturate(185%);
+ box-shadow:inset 0 1px 1px #fff8,inset 0 -1px 1px #cedfff42,inset 1px 0 2px #fff3,0 12px 35px #02011142}
+.liquid-track{position:relative;isolation:isolate}
+.liquid-drop{display:none}
+[data-skin=glass] .liquid-track{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+[data-skin=glass] .liquid-track a{-webkit-user-drag:none}
+html[data-skin=glass] body:has(#home) header nav .navlinks.liquid-track a.active,html[data-skin=glass] #home .home-modes.liquid-track button[aria-pressed=true]{background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:white!important}
+[data-skin=glass] .liquid-drop:not([hidden]){
+ display:block;position:absolute;top:0;left:0;z-index:5;pointer-events:none;border-radius:999px;
+ background:radial-gradient(ellipse at 28% -8%,#ffffff4d,transparent 54%),linear-gradient(150deg,#afefff19,#72cff30e 47%,#6fe8ff2b);
+ box-shadow:inset 1px 1px 1px #fff9,inset -1px -1px 1px #ddffff88,inset 0 -3px 6px #a0deff32,inset 0 2px 6px #e1fbff26,0 3px 9px #0005,0 0 12px #9bddff18;
+ -webkit-backdrop-filter:saturate(170%);backdrop-filter:saturate(170%);
+ transition:transform .35s cubic-bezier(.2,1.3,.35,1),width .33s,height .28s,scale .25s,box-shadow .3s}
+[data-skin=glass] .liquid-drop:after{content:"";position:absolute;inset:2px 10%;border-radius:100%;background:radial-gradient(ellipse 32% 5% at 32% 0%,white,transparent),radial-gradient(ellipse 26% 5% at 66% 100%,#b4ffff,transparent)}
+[data-skin=glass] .squeezed .liquid-drop{scale:1 1.06;box-shadow:inset 1px 2px 2px #fffd,inset -2px -2px 3px #abedffb0,inset 6px 0 11px #d2f7ff44,inset -5px 0 13px #72ccff66,0 3px 15px #65d8ff47}
+[data-skin=glass] .sliding .liquid-drop{transition:border-radius .1s;border-radius:calc(26% + var(--tilt)) calc(26% - var(--tilt)) calc(26% - var(--tilt)) calc(26% + var(--tilt)) / 50%}
+@media(prefers-reduced-motion:reduce){[data-skin=glass] .liquid-track .liquid-drop:not([hidden]){transition:none;scale:1}}
+#updates-panel .north-news .updates-latest-icon{font-size:23px}
+#updates-panel .north-news .updates-link{display:inline-block;border:1px solid #90ffda5c;border-radius:24px;padding:8px 15px;background:#67ffd41a}
+#updates-panel .north-news:hover .updates-link{background:#67ffd437}
+#treasure-hunt .treasure-hero-tag,.eventtile.treasure .eventmeta span:first-child{color:#a7f4df}
+[data-skin=glass] .squeezed .liquid-drop::before{content:"";position:absolute;inset:1px;border-radius:inherit;backdrop-filter:url(#nemine-refraction);mask-image:linear-gradient(90deg,black,transparent 23%,transparent 77%,black)}
+html body #updates-panel .north-news,html body #updates-toast.coast-news{
+ background:radial-gradient(ellipse at 93% 5%,#14b4974d,transparent 68%),linear-gradient(126deg,#122b4bee,#094040e6)!important;
+ border-color:#79ffdc70!important;box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 1px #9eeaff55,0 6px 24px #062e4638!important}
+html body #updates-panel .north-news .updates-latest-icon{line-height:1;padding:0;display:grid;place-items:center}
+

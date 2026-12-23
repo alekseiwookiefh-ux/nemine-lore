@@ -2,7 +2,7 @@
  const root=document.documentElement, dialog=document.querySelector('#appearance');
  const glass=()=>root.dataset.skin==='glass';
  const panels='.card,.eventtile,.mat-card,.updates-entry';
- const selector=panels+',.navlinks a,.btn,.updates-trigger,#preferences,.backlink,.mat-characters-back,.choice,.mat-words-toggle,.mat-word,.newyear-copy-command,.updates-done';
+ const selector=panels+',.btn,.updates-trigger,#preferences,.backlink,.mat-characters-back,.choice,.mat-words-toggle,.mat-word,.newyear-copy-command,.updates-done';
  let hold,block;
  function stop(e){
    if(!hold || (e?.pointerId!=null && hold.id!==e.pointerId))return;

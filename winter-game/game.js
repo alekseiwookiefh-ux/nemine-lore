@@ -205,7 +205,7 @@ const distance=(a,b=player)=>Math.hypot(a.x-b.x,a.y-b.y)
 function hud(){
  $('life').textContent='♥ '+hp+' / 100'
  $('life').style.setProperty('--hp',hp+'%')
- $('lootCount').textContent=caches.filter(c=>c.secret).length*16+' / 32 Глар'
+ $('lootCount').textContent=zone===10?northernLoot.slice(0,2).filter(c=>c.secret).length*16+' / 32 Глар':zone===11?(vault.secret?'1 крутка · 16 Глар':sealed()?'Вардены '+wardens.filter(w=>!w.hp).length+' / 2':'Печать снята'):caches.filter(c=>c.secret).length*16+' / 32 Глар'
 }
 function stopWalk(){
  route=[];goal=exit=null;keys.clear();player.walk=0
@@ -220,7 +220,11 @@ function strike(e){
  player.dir=e.x<player.x?1:2
  swings.push({a:player,sign:player.dir===1?-1:1,dy:Math.sign(e.y-player.y),vertical:Math.abs(e.y-player.y)>Math.abs(e.x-player.x),start:clock})
  e.hp--;damage(e,1)
- if(!e.hp){e.wind=0;e.fell=clock}
+ if(!e.hp){
+  e.wind=0;e.fell=clock
+  if(zone===11&&!sealed()){trail(11,20,510,165,510,55);chime(1)}
+  hud()
+ }
 }
 function selectEnemy(e){
  stopWalk()
@@ -250,7 +254,13 @@ function fight(dt){
  }
 }
 $('retry').onclick=()=>{
- $('defeat').close();hp=100;hud();player.x=505;player.y=1475
+ $('defeat').close();hp=100
+ if(zone===11){
+  Object.assign(player,{x:510,y:905})
+  for(const w of wardens)Object.assign(w,{x:510+w.side*100,y:370,hp:wardenMaxHP,cool:0,wind:0})
+  hits=[];swings=[];hud();return
+ }
+ hud();player.x=505;player.y=1475
  for(const e of guards){e.wind=0;e.hp=5;e.cool=0}
  hits=[];swings=[]
 }
@@ -379,6 +389,137 @@ passage(4,7,290,485,0,1,25,270,-1,0)
 passage(7,8,1510,280,1,0,25,300,-1,0)
 passage(8,9,580,210,0,-1,505,1510,0,1)
 
+districts.push('Тёмный лес','Остров Деда Мороза')
+grids.push(new Set(),new Set())
+passage(1,10,875,275,0,-1,515,1505,0,1)
+passage(10,11,505,30,0,-1,510,1505,0,1)
+trail(10,20,515,1510,495,1470,415,1410,400,1370,415,1325,460,1280,610,1230,660,1190,660,1140,620,1105,565,1090,425,1070,365,1030,330,980,365,930,475,870,485,835,485,725,460,695,415,660,435,605,500,565,590,520,615,485,610,440,575,410,395,355,350,310,370,255,425,215,565,155,585,110,555,80,505,45,505,25)
+trail(10,25,620,1105,680,1060,750,1050)
+trail(10,25,350,310,250,325)
+trail(11,35,510,1500,505,1260,545,1070,510,885)
+trail(11,20,510,890,510,540)
+trail(11,25,480,1240,335,1240)
+trail(11,30,530,1215,785,1235,855,1235)
+trail(11,25,540,1070,670,1055,740,1040)
+for(let x=130;x<=880;x+=5)for(let y=145;y<=580;y+=5)
+ if(((x-505)/375)**2+((y-360)/222)**2<=1)grids[11].add(key(x,y))
+const northernLoot=[[740,1050,10,'Сундук у опушки'],[240,325,10,'Сундук в чаще'],[510,65,11,'Сундук варденов']].map(([x,y,zone,name],i)=>({id:70+i,x,y,zone,name,mx:i===2?558:x,my:i===2?60:y-65,north:true,loot:i!==2}))
+const vault=northernLoot[2]
+const signs=[
+ [320,1080,330,1240,'Дом Деда Мороза','Этот дом для Деда Мороза построили игроки. На косяке остались зарубки. По одной за каждый день, когда вся деревня приходила на стройку.'],
+ [800,1090,800,1235,'Санямобиль','«Санямобиль» смастерили для Деда Мороза игроки. На панели две кнопки. Под первой написано «Взлететь», под второй — «Не забыть подарки».'],
+ [670,930,670,1055,'Праздничная ель','Игроки украсили ёлку перед первым вылетом. Дед Мороз попросил оставить звезду гореть, чтобы найти дорогу домой сквозь метель.'],
+ [510,815,510,875,'Записка на мосту','За мостом два вардена. Когда их сердца вспыхнут, отступи. Печать на северном мысу исчезнет, только когда падут оба.']
+].map(([mx,my,x,y,name,text],i)=>({mx,my,x,y,name,text,id:75+i,zone:11}))
+locations.push(...northernLoot,...signs)
+const wardenMaxHP=100
+const wardens=[-1,1].map(side=>({side,hp:wardenMaxHP,x:510+side*100,y:370,wind:0,cool:0,walk:0}))
+const sealed=()=>wardens.some(e=>e.hp)
+function northClick(x,y){
+ if(zone===11){
+  const e=wardens.filter(w=>w.hp&&Math.abs(w.x-x)<39&&y>=w.y-103&&y<=w.y+6).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0]
+  if(e){selectEnemy(e);return true}
+  for(const s of signs)if(Math.abs(s.mx-x)<(s.id===78?32:75)&&Math.abs(s.my-y)<65){selectPlace(s);return true}
+ }
+ const item=northernLoot.find(a=>a.zone===zone&&Math.abs(x-a.x)<35&&y>a.y-50&&y<a.y+6)
+ if(!item)return false
+ if(item===vault&&sealed()){go(510,170);return true}
+ selectPlace(item);return true
+}
+function northTick(dt){
+ if(zone===10){
+  $('district').textContent=player.y>850?'Северный лес':'Тёмный лес'
+  return
+ }
+ clock+=dt
+ hits=hits.filter(h=>h.end>clock);swings=swings.filter(s=>clock-s.start<.29)
+ if(target){
+  if(distance(target)<=66){stopWalk();strike(target);target=null}
+  else if(!route.length||Math.hypot(route[0][0]-target.x,route[0][1]-target.y)>24){
+   const e=target;go(e.x,e.y);target=e
+  }
+ }
+ for(const e of wardens){
+  if(!e.hp)continue
+  const d=distance(e),alert=player.y<600
+  const tx=alert?player.x:510+e.side*(115+64*Math.sin(clock*.85))
+  const ty=alert?player.y:375+70*Math.cos(clock*.85+e.side)
+  const len=Math.hypot(tx-e.x,ty-e.y)||1
+  const speed=Math.min(len,(alert?67:44)*dt)
+  if(!e.wind&&(!alert||d>52)){
+   let dx=(tx-e.x)/len,dy=(ty-e.y)/len
+   const other=wardens.find(w=>w!==e&&w.hp)
+   if(other&&distance(other,e)<70){dx+=(e.x-other.x)/52;dy+=(e.y-other.y)/52}
+   const x=e.x+dx*speed,y=e.y+dy*speed
+   if(free(x,y)&&y<=575&&y>=145){e.x=x;e.y=y;e.walk+=speed}
+  }
+  if(!alert||d>75){e.wind=0;continue}
+  if(!e.wind&&clock>=e.cool)e.wind=clock+.52
+  if(e.wind&&clock>=e.wind){
+   e.wind=0;e.cool=clock+.85;e.slam=clock
+   if(d<=72){hp=Math.max(0,hp-2);damage(player,2);hud()}
+   if(!hp){stopWalk();target=null;$('defeat').showModal();break}
+  }
+ }
+}
+function drawWarden(e){
+ if(!e.hp)return
+ ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y))
+ shade(0,0,31)
+ const hit=clock-(e.slam??-5),glow=e.wind?'#ff8569':'#63ffeb'
+ if(hit<.3||e.wind){
+  ctx.strokeStyle='#ff5948';ctx.lineWidth=2;ctx.beginPath()
+  ctx.ellipse(0,0,hit<.3?72*hit/.3:72,hit<.3?40*hit/.3:40,0,0,7);ctx.stroke()
+ }
+ ctx.scale(3,3)
+ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ const ink='#0b102b',edge='#3c7796',rock='#203b59'
+ for(let i of [-1,1]){
+  ctx.save();ctx.scale(i,1)
+  const step=Math.round(i*2*Math.sin(e.walk/10))
+  rect(1,-9+step,6,9,ink);rect(2,-7+step,4,4,rock);rect(2,-3+step,5,1,edge)
+  ctx.translate(0,e.wind?-6:hit<.22?3:step)
+  rect(6,-21,6,15,ink);rect(7,-20,4,9,rock);rect(7,-20,4,2,edge)
+  rect(7,-10,5,1,glow);rect(7,-8,2,3,rock);rect(10,-8,2,3,rock)
+  ctx.restore()
+ }
+ ctx.translate(0,e.wind?-1:hit<.22?2:0)
+ rect(-7,-22,14,15,ink);rect(-6,-21,12,12,rock)
+ for(let i of [-1,1]){
+  ctx.save();ctx.scale(i,1)
+  rect(4,-27,6,3,ink);rect(8,-31,3,6,ink);rect(9,-33,2,4,glow)
+  rect(6,-27,4,1,glow);rect(8,-29,2,2,edge)
+  for(let k=0;k<3;k++)rect(3,-17+k*3,3,1,edge)
+  ctx.restore()
+ }
+ rect(-6,-28,12,10,ink);rect(-5,-27,10,3,edge);rect(-4,-23,8,2,glow)
+ rect(-2,-24,4,4,ink);rect(-3,-16,6,4,ink);rect(-2,-15,4,2,glow);rect(-1,-16,2,5,glow)
+ rect(-12,-39,24,5,ink);rect(-11,-38,22*e.hp/wardenMaxHP,3,e.wind?'#ffc654':'#ea4960')
+ ctx.scale(1/3,1/3);ctx.font='bold 11px monospace';ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(e.hp+' / '+wardenMaxHP,0,-106)
+ ctx.restore()
+}
+function drawNorth(t){
+ ctx.drawImage(zone===10?sprites.forest:sprites.island,0,0,1024,1536)
+ if(zone===10){
+  for(const [x,y] of [[333,124],[788,265],[350,495],[893,644],[197,825],[155,561]]){
+   halo(x,y,47,'#27dee5',.25+.14*sin(x+t*2));glints(x,y-8,20,26,t,6)
+  }
+  for(let i=0;i<13;i++)halo(440+320*sin(i*3+t*.18),i*67,170,'#99b2ce',.095)
+ }else{
+  for(const x of [180,790])glints(x,715,175,60,t,55)
+  glints(675,943,52,75,t,23)
+  if(sealed()){
+   for(let x=395;x<=625;x+=15){
+    halo(x,129,19,'#3692ff',.7)
+    ctx.fillStyle='#beffff';ctx.fillRect(x,126+4*sin(t*3+x),3,5)
+   }
+  }
+ }
+ for(const c of northernLoot)if(c.zone===zone)chest(c,t)
+}
+
+
+
 function nextZone(to){
  let q=[[zone]],seen=new Set([zone])
  for(let path of q)for(let g of gates){
@@ -389,8 +530,11 @@ function nextZone(to){
 }
 function updateZone(){
  target=null;swings=[];hits=[]
- $('combat').hidden=zone!==9;hud()
- $('hint').textContent=zone===9?'Нажимай на бандита, чтобы ударить. При замахе отойди.':zone===8?'Лестница между домами ведёт к морю':'Нажми на карту, чтобы начать прогулку со звуком'
+ $('combat').hidden=zone<9;hud()
+ $('combat').classList.toggle('woods',zone===10)
+ $('life').hidden=zone===10
+ if(zone===11)for(const e of wardens)e.wind=0
+ $('hint').textContent=zone===11?'Нажимай на варденов. Красное кольцо — пора отойти.':zone===10?'Ищи сундуки на полянах по обе стороны реки.':zone===9?'Нажимай на бандита, чтобы ударить. При замахе отойди.':zone===8?'Лестница между домами ведёт к морю':'Нажми на карту, чтобы начать прогулку со звуком'
  $('district').textContent=districts[zone]
  $('west').hidden=zone===0;$('east').hidden=zone>=2
  $('west').textContent=zone>2?'← Назад':'← '+districts[zone-1]
@@ -418,7 +562,7 @@ function cross(g){
  let destination=goal
  zone=g.to;tiles=grids[zone]
  ;[player.x,player.y]=g.land
- player.dir=g.to>g.from?2:1
+ player.dir=g.dy?g.dy<0?3:0:g.to>g.from?2:1
  route=[];goal=exit=null
  updateZone()
  canvas.animate([{opacity:.3},{opacity:1}],{duration:280})
@@ -459,13 +603,13 @@ function go(x,y,place=null){
  }
 }
 const barriers=[
- {zone:1,x:875,y:292,mx:875,my:252,dir:1,message:'Проход временно закрыт'},
+ {zone:11,x:510,y:165,message:'Сначала победите обоих варденов'},
  {zone:1,x:865,y:465,mx:865,my:345,dir:1,message:'Вам пока что туда не нужно'},
  {zone:9,x:515,y:165,mx:515,my:78,dir:-1,message:'Клан некомпани спит'}
 ]
 let activeBarrier=null
 function notifyPassage(){
- const b=barriers.find(b=>b.zone===zone&&(b.zone===9?player.y<=195:Math.hypot(player.x-b.x,player.y-b.y)<(b===barriers[1]?43:34)))
+ const b=barriers.find(b=>b.zone===zone&&(b.zone===11?sealed()&&player.y<200:b.zone===9?player.y<=195:Math.hypot(player.x-b.x,player.y-b.y)<(b===barriers[1]?43:34)))
  if(activeBarrier!==b){
   activeBarrier=b
   $('notice').hidden=!b;$('notice').textContent=b?.message||''
@@ -473,6 +617,7 @@ function notifyPassage(){
 }
 function selectPlace(s){
  $('menu').close()
+ if(s===vault&&sealed())return
  if(near===s){interact(s);return}
  go(s.x,s.y,s)
 }
@@ -487,7 +632,7 @@ for(const s of locations){
 function interact(s){
  if(!s||document.querySelector('dialog[open]'))return
  goal=exit=null;route=[];keys.clear();player.walk=0;chime(s.id)
- if(s.loot){showReward(s);return}
+ if(s.north||s.loot){showReward(s);return}
  if(s===memorial){showReward();return}
  if(s.npc!=null){talk(s);return}
  $('title').textContent=s.name;$('desc').textContent=s.text;$('info').showModal()
@@ -502,6 +647,8 @@ $('plus').onclick=()=>zoom=Math.min(4,zoom+.25)
 canvas.onclick=e=>{
  const b=canvas.getBoundingClientRect()
  const x=(e.clientX-b.left)/scale+camX,y=(e.clientY-b.top)/scale+camY
+ if(zone===1&&Math.abs(x-875)<28&&y>223&&y<286)return travel(10)
+ if(zone>=10&&northClick(x,y))return
  if(zone===9&&coastClick(x,y))return
  if(zone===8&&Math.abs(x-580)<32&&y>95&&y<220)return travel(9)
  if(zone===8&&Math.abs(x-1370)<43&&y>250&&y<350)return selectPlace(memorial)
@@ -570,6 +717,7 @@ function move(dt){
   p.walk+=Math.hypot(a,b);stride+=Math.hypot(a,b)
   if(stride>=44){stride=0;step(p.y<620||p.x<410)}
  }else p.walk=0
+ if(zone>=10)northTick(dt)
  if(zone===9)fight(dt)
  const crossing=keys.size?gates.find(g=>g.from===zone&&(g.dx*dx+g.dy*dy)>0&&Math.abs(g.x-p.x)<(g.dx?12:30)&&Math.abs(g.y-p.y)<(g.dy?12:30)):(!route.length&&exit)
  if(crossing)cross(crossing)
@@ -579,7 +727,7 @@ function move(dt){
  }
  notifyPassage()
  let closest,best=31
- for(const s of locations)if(s.zone===zone){
+ for(const s of locations)if(s.zone===zone&&!(s===vault&&sealed())){
   let d=Math.hypot(p.x-s.x,p.y-s.y)
   if(s.npc!=null)d=Math.min(d,Math.hypot(p.x-s.nx,p.y-s.ny)*.8)
   if(d<best){best=d;closest=s}
@@ -717,6 +865,8 @@ function glints(x,y,w,h,t,count){
  ctx.globalAlpha=1
 }
 trees[7]=[[389,1424,40],[742,1258,47],[663,1169,44],[931,880,47],[547,515,38],[752,365,45]];lamps.push([[470,1170],[779,872],[514,672],[683,501],[611,355]])
+trees[8]=[];trees[9]=[]
+lamps[8]=[];lamps[9]=[[458,632],[563,632],[454,828],[566,826],[674,827],[470,959],[578,957],[275,1136],[370,1131],[954,1073],[430,1264],[578,1263],[423,1443],[599,1443]]
 function livingMap(t){
  ctx.save()
  const z=terrain()
@@ -821,14 +971,15 @@ function draw(t){
  const p=player
  function camera(v,size,view){return view>size?(size-view)/2:Math.max(0,Math.min(size-view,v-view/2))}
  if(zone>=3)scale=Math.max(scale,W/768,H/512)
- const bounds=zone===9?[0,1024]:zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
+ const bounds=zone>=9?[0,1024]:zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
  camX=bounds[0]+camera(p.x-bounds[0],bounds[1]-bounds[0],W/scale)
  camX=Math.max(0,Math.min(1536-W/scale,camX))
- camY=camera(p.y-40,zone===9?1536:zone>=3?512:1024,H/scale)
+ camY=camera(p.y-40,zone>=9?1536:zone>=3?512:1024,H/scale)
  ctx.setTransform(scale*2,0,0,scale*2,-camX*scale*2,-camY*scale*2)
  ctx.clearRect(camX,camY,W/scale,H/scale)
  ctx.imageSmoothingEnabled=scale<1
- if(zone===9)drawCoast(t)
+ if(zone>=10)drawNorth(t)
+ else if(zone===9)drawCoast(t)
  else if(zone>=7)ctx.drawImage(sprites.road,0,(zone-7)*512,1536,512,0,0,1536,512)
  else if(zone>=3)ctx.drawImage(sprites.lands,((zone-3)%2)*768,zone>4?512:0,768,512,0,0,768,512)
  else{
@@ -849,8 +1000,8 @@ function draw(t){
   ctx.drawImage(sprites.church,1177,156,207,207)
   ctx.restore()
  }
- livingMap(t);light(t);if(zone===9)enemies()
- for(const b of barriers)if(b.zone===zone){
+ livingMap(t);light(t);if(zone===9)enemies();if(zone===11)wardens.forEach(drawWarden)
+ for(const b of barriers)if(b.zone===zone&&b.mx!=null){
   ctx.save();ctx.translate(b.mx,b.my+3*sin(t*3));ctx.scale(1,b.dir)
   ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(6,-13);ctx.lineTo(6,0);ctx.lineTo(14,0);ctx.lineTo(0,14);ctx.lineTo(-14,0);ctx.lineTo(-6,0);ctx.closePath()
   ctx.strokeStyle='#171329';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#ffdc78';ctx.fill();ctx.restore()
@@ -864,7 +1015,7 @@ function draw(t){
  }
  for(let s of locations){
   let x=(s.mx-camX)*scale,y=(s.my-camY)*scale
-  s.pin.hidden=s.zone!==zone||x<22||x>W-22||y<22||y>H-22
+  s.pin.hidden=s.zone!==zone||(s===vault&&sealed())||x<22||x>W-22||y<22||y>H-22
   if(!s.pin.hidden){s.pin.style.left=x+'px';s.pin.style.top=y+'px'}
  }
  if(route.length){
@@ -886,16 +1037,16 @@ function draw(t){
  for(let s of locals)if(s.ny<=p.y)actor(s)
  const x=Math.round(p.x),y=Math.round(p.y),jump=Math.floor((t*1000-jumpStart)/70)
  shade(x,y,17)
- if(zone===9&&pose(player)){}
+ if(zone>=9&&pose(player)){}
  else if(jump>=0&&jump<11)ctx.drawImage(sprites.jump,jump*96,0,96,128,x-36,y-93,72,96)
  else if(p.walk)ctx.drawImage(sprites.hero,Math.floor(p.walk/16)%4*96,[0,3,2,1][p.dir]*96,96,96,x-36,y-69,72,72)
  else ctx.drawImage(sprites.still[p.dir],x-36,y-69,72,72)
  for(let s of locals)if(s.ny>p.y)actor(s)
  if(zone<3)drawStatues(false)
 
- if(zone===9)damageText()
+ if(zone>=9)damageText()
  if(prefs.snow)for(let [x,y,v] of flakes){
- ctx.fillStyle='#ffffffbd';ctx.fillRect((x+t*v*.38+12*Math.sin(t+x))%1536,(y+v*t)%(zone===9?1536:1024),v>50?3:2,3)}
+ ctx.fillStyle='#ffffffbd';ctx.fillRect((x+t*v*.38+12*Math.sin(t+x))%1536,(y+v*t)%(zone>=9?1536:1024),v>50?3:2,3)}
 }
 // Suppress the low-alpha matte once at load time, including in file:// builds.
 
@@ -904,13 +1055,14 @@ function load(name,path){
  im.src=path+'.png'
  return im.decode()
 }
+$('defeat').oncancel=e=>e.preventDefault()
 let last=0
 function loop(ms){
  if(document.querySelector('dialog[open]')){keys.clear();player.walk=0}
  else move(Math.min(.05,(ms-last)/1000))
  last=ms;draw(ms/1000);requestAnimationFrame(loop)
 }
-Promise.all(['coast','road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
+Promise.all(['forest','island','coast','road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
 .then(()=>{sprites.still=idleFrames();frames=makeSwings();$('spin').src=sprites.spin.src;$('glar').src=sprites.glar.src;ready=true;requestAnimationFrame(loop)})
 .catch(()=>{$('hint').textContent='Ошибка загрузки карты'})
 
@@ -928,9 +1080,10 @@ Promise.all(['coast','road','church','spin','glar','hero','jump','cast','lands',
 
 let rewardKey,selectedReward
 async function showReward(item=memorial){
+ if(item===vault&&sealed())return
  selectedReward=item
  $('spin').parentElement.style.display=item.loot?'none':''
- $('awardTitle').textContent=item.loot?item.name+' · Морской лес':'Награда собрана'
+ $('awardTitle').textContent=item.north?item.name:item.loot?item.name+' · Морской лес':'Награда собрана'
  $('badge').textContent='…'
  $('showPin').hidden=true
  $('reward').showModal()
