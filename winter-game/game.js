@@ -205,7 +205,7 @@ const distance=(a,b=player)=>Math.hypot(a.x-b.x,a.y-b.y)
 function hud(){
  $('life').textContent='♥ '+hp+' / 100'
  $('life').style.setProperty('--hp',hp+'%')
- $('lootCount').textContent=zone===10?northernLoot.slice(0,2).filter(c=>c.secret).length*16+' / 32 Глар':zone===11?(vault.secret?'1 крутка · 16 Глар':sealed()?'Вардены '+wardens.filter(w=>!w.hp).length+' / 2':'Печать снята'):caches.filter(c=>c.secret).length*16+' / 32 Глар'
+ $('lootCount').textContent=zone===12?'':zone===10?northernLoot.slice(0,2).filter(c=>c.secret).length*16+' / 32 Глар':zone===11?(vault.secret?'1 крутка · 16 Глар':sealed()?'Вардены '+wardens.filter(w=>!w.hp).length+' / 2':'Печать снята'):caches.filter(c=>c.secret).length*16+' / 32 Глар'
 }
 function stopWalk(){
  route=[];goal=exit=null;keys.clear();player.walk=0
@@ -254,7 +254,7 @@ function fight(dt){
  }
 }
 $('retry').onclick=()=>{
- $('defeat').close();hp=100
+ $('defeat').close();hp=100;if(zone===12){Object.assign(player,{x:770,y:680,dir:3});startArena();return}
  if(zone===11){
   Object.assign(player,{x:510,y:905})
   for(const w of wardens)Object.assign(w,{x:510+w.side*100,y:370,hp:wardenMaxHP,cool:0,wind:0})
@@ -269,7 +269,7 @@ function coastClick(x,y){
  if(e){selectEnemy(e);return true}
  const c=caches.find(c=>Math.abs(x-c.x)<30&&y>=c.y-46&&y<c.y+5)
  if(c){selectPlace(c);return true}
- if(Math.abs(x-515)<50&&y<180){go(515,165);return true}
+ if(Math.abs(x-515)<50&&y<180){travel(12);return true}
  return false
 }
 // Six hand-keyed poses per fighter. Rasterise once, mirror for left-facing attacks.
@@ -520,6 +520,99 @@ function drawNorth(t){
 
 
 
+districts.push('Некомпани')
+grids.push(new Set())
+for(let x=140;x<=1395;x+=5)for(let y=245;y<=905;y+=5)grids[12].add(key(x,y))
+trail(12,40,770,900,770,990)
+passage(9,12,515,165,0,-1,770,990,0,1)
+const boss={},krampusPrize={north:true,name:'Крампус повержен'}
+const krampusAttack={damage:5,windup:2.8,cooldown:5.7}
+
+function startArena(){
+ hp=100;stopWalk();target=null;hits=[];swings=[]
+ Object.assign(boss,{x:770,y:545,hp:krampusPrize.secret?0:200,active:false,cast:null,burst:null,warp:null,next:5,blink:11,time:0})
+ hud()
+}
+function engage(){
+ if(!boss.hp||zone!==12)return
+ boss.active=true
+ go(boss.x,boss.y);target=boss
+}
+$('hunt').onclick=engage
+function bossTick(dt){
+ clock+=dt
+ hits=hits.filter(h=>h.end>clock);swings=swings.filter(s=>clock-s.start<.29)
+ const b=boss
+ if(!b.hp)return
+ if(target===b&&distance(b)<=73){
+  stopWalk();strike(b)
+  if(!b.hp){
+   target=null;b.cast=b.warp=null;chime(1);showReward(krampusPrize);return
+  }
+ }
+ if(distance(b)<195)b.active=true
+ if(b.active)b.time+=dt
+ const now=b.time
+ if(now>=b.next&&!b.warp&&!b.cast)b.cast={x:player.x,y:player.y,start:now,end:now+krampusAttack.windup}
+ if(b.cast&&now>=b.cast.end){
+  const c=b.cast;b.cast=null;b.next=now+krampusAttack.cooldown;b.burst={...c,end:now+.55}
+  if(distance(c)<=112){
+   hp=Math.max(0,hp-krampusAttack.damage);damage(player,krampusAttack.damage);hud()
+   if(!hp){stopWalk();target=null;$('defeat').showModal();return}
+  }
+ }
+ if(now>=b.blink&&!b.cast&&!b.warp){
+  const angle=Math.random()*2*pi
+  const x=Math.min(1320,Math.max(215,player.x+310*cos(angle)))
+  const y=Math.min(840,Math.max(330,player.y+310*sin(angle)))
+  b.warp={x:Math.round(x/5)*5,y:Math.round(y/5)*5,end:now+1.6}
+  if(distance(b.warp)<180)b.warp.x+=player.x<770?315:-315
+ }
+ if(b.warp&&now>=b.warp.end){
+  b.x=b.warp.x;b.y=b.warp.y;b.warp=null;b.blink=now+12
+  if(target===b){stopWalk();target=null}
+ }
+ $('warning').textContent=b.cast?'Отойди от круга · '+(b.cast.end-now).toFixed(1)+' с':b.warp?'Телепортация':''
+ const label=target===b?'Серия ударов':'Атаковать'
+ if($('hunt').textContent!==label)$('hunt').textContent=label
+ if($('bossHP').value!==b.hp){$('bossHP').value=b.hp;$('bossN').textContent=b.hp+' / 200'}
+}
+function drawBoss(t){
+ const b=boss
+ if(!b.hp)return
+ $('bossPanel').classList.toggle('high',player.y>810)
+ ctx.save()
+ function circle(c,r,color,fill){
+  ctx.beginPath();ctx.arc(c.x,c.y,r,0,2*pi)
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
+  ctx.fillStyle=fill;ctx.fill()
+ }
+ if(b.cast){
+  circle(b.cast,112,'#ffded3','#bc103c50')
+  // Measure from the start so the first frame always has a zero radius.
+  const {start,end}=b.cast
+  const progress=Math.max(0,Math.min(1,(b.time-start)/(end-start)))
+  circle(b.cast,112*progress,'#ff3746','#e31d3444')
+ }
+ if(b.burst&&b.burst.end>b.time){
+  const c=b.burst,f=(c.end-b.time)/.55
+  halo(c.x,c.y,165,'#ff4612',f)
+  ctx.fillStyle='#ffac44'
+  for(let i=0;i<32;i++)ctx.fillRect(c.x+105*cos(i*2.4),c.y+105*sin(i*2.4)-65*(1-f),4,22*f)
+ }
+ if(b.warp)for(const c of [b,b.warp]){
+  ctx.globalAlpha=1;circle(c,55,'#b7fcff','#6933aa72')
+  ctx.fillStyle='#bcfcff'
+  for(let i=0;i<32;i++)ctx.fillRect(c.x+48*sin(i*2.4+t*4),c.y-160*((i/32+t)%1),3,6)
+ }
+ halo(b.x,b.y-58,121,b.cast?'#ff3e16':'#731942',.65)
+ ctx.globalAlpha=1
+ shade(b.x,b.y,48)
+ const h=152,w=h*sprites.krampus.width/sprites.krampus.height
+ ctx.drawImage(sprites.krampus,b.x-w/2,b.y-h+3*sin(t*2),w,h)
+ ctx.restore()
+}
+
 function nextZone(to){
  let q=[[zone]],seen=new Set([zone])
  for(let path of q)for(let g of gates){
@@ -529,12 +622,14 @@ function nextZone(to){
  }
 }
 function updateZone(){
+ if(zone===12)startArena()
+ $('bossPanel').hidden=zone!==12||!boss.hp
  target=null;swings=[];hits=[]
  $('combat').hidden=zone<9;hud()
- $('combat').classList.toggle('woods',zone===10)
+ $('combat').classList.toggle('woods',zone===9||zone===10)
  $('life').hidden=zone===10
  if(zone===11)for(const e of wardens)e.wind=0
- $('hint').textContent=zone===11?'Нажимай на варденов. Красное кольцо — пора отойти.':zone===10?'Ищи сундуки на полянах по обе стороны реки.':zone===9?'Нажимай на бандита, чтобы ударить. При замахе отойди.':zone===8?'Лестница между домами ведёт к морю':'Нажми на карту, чтобы начать прогулку со звуком'
+ $('hint').textContent=zone===12?'Нажми на Крампуса для серии ударов. Двигайся, чтобы уклониться.':zone===11?'Нажимай на варденов. Красное кольцо — пора отойти.':zone===10?'Ищи сундуки на полянах по обе стороны реки.':zone===9?'Нажимай на бандита, чтобы ударить. При замахе отойди.':zone===8?'Лестница между домами ведёт к морю':'Нажми на карту, чтобы начать прогулку со звуком'
  $('district').textContent=districts[zone]
  $('west').hidden=zone===0;$('east').hidden=zone>=2
  $('west').textContent=zone>2?'← Назад':'← '+districts[zone-1]
@@ -605,7 +700,7 @@ function go(x,y,place=null){
 const barriers=[
  {zone:11,x:510,y:165,message:'Сначала победите обоих варденов'},
  {zone:1,x:865,y:465,mx:865,my:345,dir:1,message:'Вам пока что туда не нужно'},
- {zone:9,x:515,y:165,mx:515,my:78,dir:-1,message:'Клан некомпани спит'}
+
 ]
 let activeBarrier=null
 function notifyPassage(){
@@ -648,7 +743,8 @@ canvas.onclick=e=>{
  const b=canvas.getBoundingClientRect()
  const x=(e.clientX-b.left)/scale+camX,y=(e.clientY-b.top)/scale+camY
  if(zone===1&&Math.abs(x-875)<28&&y>223&&y<286)return travel(10)
- if(zone>=10&&northClick(x,y))return
+ if(zone===12&&boss.hp&&Math.abs(x-boss.x)<68&&y>boss.y-153&&y<boss.y+5)return engage()
+ if((zone===10||zone===11)&&northClick(x,y))return
  if(zone===9&&coastClick(x,y))return
  if(zone===8&&Math.abs(x-580)<32&&y>95&&y<220)return travel(9)
  if(zone===8&&Math.abs(x-1370)<43&&y>250&&y<350)return selectPlace(memorial)
@@ -717,7 +813,7 @@ function move(dt){
   p.walk+=Math.hypot(a,b);stride+=Math.hypot(a,b)
   if(stride>=44){stride=0;step(p.y<620||p.x<410)}
  }else p.walk=0
- if(zone>=10)northTick(dt)
+ if(zone===12)bossTick(dt);else if(zone>=10)northTick(dt)
  if(zone===9)fight(dt)
  const crossing=keys.size?gates.find(g=>g.from===zone&&(g.dx*dx+g.dy*dy)>0&&Math.abs(g.x-p.x)<(g.dx?12:30)&&Math.abs(g.y-p.y)<(g.dy?12:30)):(!route.length&&exit)
  if(crossing)cross(crossing)
@@ -867,6 +963,7 @@ function glints(x,y,w,h,t,count){
 trees[7]=[[389,1424,40],[742,1258,47],[663,1169,44],[931,880,47],[547,515,38],[752,365,45]];lamps.push([[470,1170],[779,872],[514,672],[683,501],[611,355]])
 trees[8]=[];trees[9]=[]
 lamps[8]=[];lamps[9]=[[458,632],[563,632],[454,828],[566,826],[674,827],[470,959],[578,957],[275,1136],[370,1131],[954,1073],[430,1264],[578,1263],[423,1443],[599,1443]]
+trees[10]=[];lamps[10]=[[106,305],[1427,305],[95,780],[1442,780],[550,930],[982,930],[250,132],[1280,132],[383,195],[1135,196]]
 function livingMap(t){
  ctx.save()
  const z=terrain()
@@ -970,15 +1067,15 @@ function draw(t){
  scale=(W/H>1.1?Math.min(W/1536,H/1024):H/1024)*zoom
  const p=player
  function camera(v,size,view){return view>size?(size-view)/2:Math.max(0,Math.min(size-view,v-view/2))}
- if(zone>=3)scale=Math.max(scale,W/768,H/512)
- const bounds=zone>=9?[0,1024]:zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
+ if(zone===12)scale=Math.max(W/1050,H/760,Math.min(W/1000,H/700)*zoom/2.1);else if(zone>=3)scale=Math.max(scale,W/768,H/512)
+ const bounds=zone===12?[0,1536]:zone>=9?[0,1024]:zone>=7?[0,1536]:zone>=3?[0,768]:[[0,715],[515,1175],[930,1536]][zone]
  camX=bounds[0]+camera(p.x-bounds[0],bounds[1]-bounds[0],W/scale)
  camX=Math.max(0,Math.min(1536-W/scale,camX))
- camY=camera(p.y-40,zone>=9?1536:zone>=3?512:1024,H/scale)
+ camY=camera(p.y-40,zone===12?1024:zone>=9?1536:zone>=3?512:1024,H/scale)
  ctx.setTransform(scale*2,0,0,scale*2,-camX*scale*2,-camY*scale*2)
  ctx.clearRect(camX,camY,W/scale,H/scale)
  ctx.imageSmoothingEnabled=scale<1
- if(zone>=10)drawNorth(t)
+ if(zone===12)ctx.drawImage(sprites.arena,0,0,1536,1024);else if(zone>=10)drawNorth(t)
  else if(zone===9)drawCoast(t)
  else if(zone>=7)ctx.drawImage(sprites.road,0,(zone-7)*512,1536,512,0,0,1536,512)
  else if(zone>=3)ctx.drawImage(sprites.lands,((zone-3)%2)*768,zone>4?512:0,768,512,0,0,768,512)
@@ -1000,7 +1097,7 @@ function draw(t){
   ctx.drawImage(sprites.church,1177,156,207,207)
   ctx.restore()
  }
- livingMap(t);light(t);if(zone===9)enemies();if(zone===11)wardens.forEach(drawWarden)
+ livingMap(t);light(t);if(zone===12)drawBoss(t);if(zone===9)enemies();if(zone===11)wardens.forEach(drawWarden)
  for(const b of barriers)if(b.zone===zone&&b.mx!=null){
   ctx.save();ctx.translate(b.mx,b.my+3*sin(t*3));ctx.scale(1,b.dir)
   ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-6,-13);ctx.lineTo(6,-13);ctx.lineTo(6,0);ctx.lineTo(14,0);ctx.lineTo(0,14);ctx.lineTo(-14,0);ctx.lineTo(-6,0);ctx.closePath()
@@ -1052,7 +1149,7 @@ function draw(t){
 
 function load(name,path){
  let im=sprites[name]=new Image()
- im.src=path+'.png'
+ im.src=path+(['arena','krampus'].includes(name)?'.webp':'.png')
  return im.decode()
 }
 $('defeat').oncancel=e=>e.preventDefault()
@@ -1062,7 +1159,7 @@ function loop(ms){
  else move(Math.min(.05,(ms-last)/1000))
  last=ms;draw(ms/1000);requestAnimationFrame(loop)
 }
-Promise.all(['forest','island','coast','road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
+Promise.all(['arena','krampus','forest','island','coast','road','church','spin','glar','hero','jump','cast','lands','map','garden','spruce','statues'].map(k=>load(k,k)))
 .then(()=>{sprites.still=idleFrames();frames=makeSwings();$('spin').src=sprites.spin.src;$('glar').src=sprites.glar.src;ready=true;requestAnimationFrame(loop)})
 .catch(()=>{$('hint').textContent='Ошибка загрузки карты'})
 
@@ -1081,7 +1178,12 @@ Promise.all(['forest','island','coast','road','church','spin','glar','hero','jum
 let rewardKey,selectedReward
 async function showReward(item=memorial){
  if(item===vault&&sealed())return
+ if(item===krampusPrize&&boss.hp)return
  selectedReward=item
+ const won=item===krampusPrize
+ $('spins').textContent=won?'3 крутки':'1 крутка'
+ $('amount').textContent=won?'64 Глара':'16 Глар'
+ if(won)$('bossPanel').hidden=true
  $('spin').parentElement.style.display=item.loot?'none':''
  $('awardTitle').textContent=item.north?item.name:item.loot?item.name+' · Морской лес':'Награда собрана'
  $('badge').textContent='…'
