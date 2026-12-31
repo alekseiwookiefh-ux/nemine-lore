@@ -33,6 +33,10 @@
 .p-cover:focus-visible,.paradise-book:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #chapter2 .next .btn{margin-inline:4px}
 
+/* A direct fragment link can scroll again after route() on first load.
+   Keep the cover below the sticky navigation, including its mobile rows. */
+main > .page {scroll-margin-top:240px}
+
 /* Широкие обложки в каталоге и на страницах глав и ивентов */
 .page .p-cover{background:var(--dark);isolation:isolate;position:relative;overflow:hidden}
 .page .p-cover>.paradise-art{
