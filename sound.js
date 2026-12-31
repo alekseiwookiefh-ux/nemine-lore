@@ -94,7 +94,7 @@
  }
  // Each route visit gets one roll, independent of playback and tab visibility.
  const secrets={
-   chapter1:1,chapter2:2,void:1,'character-arthur':2,'character-archons':3,
+   chapter1:1,chapter2:2,'character-arthur':2,'character-archons':3,
    'character-slyder':3,'character-jack':4,'winter-lore':5,'winter-nemine':5
  };
  let visited='',rare=0;
@@ -524,44 +524,43 @@
      },2.5);
      repeat(s,t=>{bell(s,t,196,.054,7);bell(s,t+.46,197,.022,6);return random(17,27)},5);
    },
-   void(s){
-     hiss(track(s,'wind'),ctx.currentTime,3400,1.6,.052,0,.13);
-     repeat(s,t=>{
-       note(s,t,42,6,.12,.45,76);
-       note(s,t+.3,163,3,.04,.18,39,'triangle');
-       for(let i=0;i<5;i++)hiss(s,t+random(.3,2),random(800,4700),1,.12,.09);
-       return random(4,7);
-     });
-     const breath=track(s,'speech'),space=track(s,'wind');
-     repeat(s,t=>{voice(breath,t,true);return random(6,11)},1.7);
-     // A close inhalation and an uneven exhale pass across the headphones.
-     repeat(s,t=>{
-       hiss(breath,t,920,1.3,.15,1.5,0,.72);
-       hiss(breath,t+.19,2710,1.8,.065,1.18,0,.58);
-       hiss(breath,t+1.65,510,.9,.16,2.1,0,.35);
-       return random(9,15);
-     },4);
-     // Uneven footsteps alternate with a metallic scrape and a distant echo.
-     let steps=true;
-     repeat(s,t=>{
-       if(steps){
-         [0,.62,1.39,1.94].forEach((dt,i)=>{
-           note(space,t+dt,108,.32,.045+.022*i,.009,36);
-           hiss(space,t+dt,290,1.4,.15,.3);
-           hiss(space,t+dt+.09,1450,1,.047,.22);
-         });
-       }else{
-         const pitch=random(430,590);
-         hiss(space,t,1700,3,.077,1.6,0,.43);
-         for(const [delay,gain] of [[0,.032],[.68,.012],[1.27,.005]]){
-           note(space,t+delay,pitch,2,gain,.38,pitch*.45,'triangle');
-           note(space,t+delay,pitch*1.03,1.7,gain*.6,.36,pitch*.42);
-           bell(space,t+delay+1.2,318,gain,2.4);
-         }
-       }
-       steps=!steps;
-       return random(6,10);
-     },2.6);
+   async void(s){
+     // Both 32 s stems include their own crossfades and wrap-around tails.
+     // Start on the same audio frame to avoid drift between music and effects.
+     async function decode(name){
+       const response=await fetch('assets/void-'+name+'.mp3');
+       if(!response.ok)throw new Error('Missing audio: '+name);
+       return ctx.decodeAudioData(await response.arrayBuffer());
+     }
+     const [box,metal]=await Promise.allSettled([decode('lullaby'),decode('scrape')]);
+     if(scene!==s||document.hidden||!toggle.checked||ctx.state!=='running')return;
+     const at=ctx.currentTime+.05;
+     function loop(buffer,bus,level){
+       const clip=ctx.createBufferSource();
+       clip.buffer=buffer;
+       clip.loop=true;
+       clip.loopEnd=Math.min(32,buffer.duration);
+       const out=makeGain(bus,0);
+       out.gain.setValueAtTime(0,at);
+       out.gain.linearRampToValueAtTime(level,at+.8);
+       source(s,clip,out,at);
+       return out;
+     }
+     if(box.status==='fulfilled')loop(box.value,s.routes.music,.60);
+     if(metal.status==='fulfilled'){
+       const scrape=loop(metal.value,s.routes.ambient,.46);
+       const echo=ctx.createDelay(1);
+       echo.delayTime.value=.43;
+       scrape.connect(echo);
+       echo.connect(makeGain(s.routes.wind,.24));
+     }else{
+       // Maintain the eerie room tone if the effects file is unavailable.
+       repeat(s,t=>{
+         hiss(track(s,'wind'),t,1370,4,.09,4,0,1.3);
+         note(s,t,85,5,.06,1.4,42,'triangle');
+         return 8;
+       });
+     }
    },
    console(s){
      for(const [hz,volume] of [[55,.047],[110.4,.022],[221,.007]]){
@@ -570,13 +569,6 @@
      }
    }
  };
- document.addEventListener('nemine:signal',()=>{
-   if(scene?.name!=='void'||!toggle.checked||document.hidden||ctx.state!=='running')return;
-   const t=ctx.currentTime+.01;
-   note(scene,t,84,.75,.115,.014,32);
-   hiss(scene,t,1850,1.4,.08,.105);
-   if(Math.random()<.45)note(scene,t+.24,68,.49,.07,.02,35);
- });
  function stop(seconds=2.5){
    if(!scene)return;
    const old=scene;scene=null;

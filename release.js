@@ -1,101 +1,35 @@
+// Keep the black screen clear except when the visitor asks for controls.
 (()=>{
- const cipher=document.querySelector('#cipher'),signal=document.querySelector('#signal');
- const canvas=document.querySelector('#rupture'),ctx=canvas.getContext('2d');
- const low=matchMedia('(prefers-reduced-motion: reduce)');
- const words=['ДЖЕК','КРАМПУС','ТРИ ПЕТЛИ','ЦЕПИ','ИЗГНАННИК','НОРВИН','ТЫКВА II','ХРАНИТЕЛЬ','ЖЕРТВА','ГРЕЙТОН','АРХОНТЫ','РАЗЛОМ','РИТУАЛ','ДЕД МОРОЗ'];
- const pick=s=>s[Math.floor(Math.random()*s.length)];
- function code(n){
-   const chars=Array.from({length:n},(_,i)=>pick(i%2?'0145789236':'ZKJTXRMEFAWQ'));
-   for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[chars[i],chars[j]]=[chars[j],chars[i]]}
-   return chars.join('');
+ const page=document.getElementById('void');
+ const back=document.getElementById('void-back');
+ const preferences=document.getElementById('appearance');
+ let lastPage='home',hide;
+ function routeChanged(){
+   clearTimeout(hide);
+   page.classList.remove('show-controls');
+   const id=document.querySelector('.page.active')?.id;
+   if(id==='void')back.hash=lastPage;
+   else if(id)lastPage=id;
  }
- const clues=['Он','Идет','Рядом','Невидимка','Смотрящий','Скованный','Высшие?','Знает?','Не обычный','Скоро?','Скоро'];
- const echoes=['Отголосок','Бездна','Забвение','Предатель','Заточение','Запечатанный','Пробудившийся','Восьмой','Единство','Раскол','Шепот','Освобождение','Отклонение','Начало'];
- const winterClues=['Опустошение','Утрата','Сирота','Безмолвие','Сломленный','Запоздалый','Выжившая?','Пленница','Родная','Клетка','Ключи','Оковы','Послушание','Чужой голос','Марионетки','Кукловод','Ложь','Он слышит','Последний звон','Расплата'];
- const whispers=['Кто отдаёт приказы?','Цепи станут громче.','Вера угасает.','Ещё одна жертва?','Конец зимы - лишь начало.','Ты опоздал','Она жива?','Он ещё не знает.','Белые волосы...','Зелёная кожа...'];
- const whisperChance=0.005;
- const sequence=[...clues.slice(0,3)];
- words.forEach((old,i)=>{
-   sequence.push(old,echoes[i]);
-   if(i<clues.length-3)sequence.push(clues[i+3]);
+ function reveal(){
+   page.classList.add('show-controls');
+   clearTimeout(hide);
+   hide=setTimeout(()=>page.classList.remove('show-controls'),2600);
+ }
+ page.addEventListener('pointermove',reveal);
+ page.addEventListener('pointerdown',reveal);
+ document.getElementById('void-mixer').onclick=()=>{
+   preferences.showModal();
+   document.getElementById('sound-enabled').focus();
+ };
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!e.defaultPrevented&&page.classList.contains('active')&&!document.querySelector('dialog[open]')){
+     e.preventDefault();
+     back.click();
+   }
  });
- // Interleave winter clues without changing the order of earlier hints.
- winterClues.forEach((word,i)=>sequence.splice(2+3*i,0,word));
- let cursor=0,timer,ticker;
- const visible=()=>location.hash==='#void'&&!document.hidden;
- function change(){
-   clearTimeout(ticker);
-   if(document.hidden)return;
-   const until=performance.now()+1200+Math.random()*800;
-   cipher.classList.remove('word');
-   signal.classList.remove('word');
-   signal.style.fontSize='';
-   function scramble(){
-     if(document.hidden)return;
-     const remaining=until-performance.now();
-     if(remaining>0){
-       cipher.textContent=code(5);
-       if(visible())signal.dataset.echo=signal.textContent=code(7);
-       ticker=setTimeout(scramble,Math.min(remaining,low.matches?1000:60));
-       return;
-     }
-     const clue=sequence[cursor++%sequence.length];
-     if(clue.length>10){
-       // Fit long words inside the existing 10ch slot without moving the navigation.
-       const label=document.createElement('span');
-       label.textContent=clue;
-       label.style.display='inline-block';
-       label.style.width=clue.length+'ch';
-       label.style.transformOrigin='left center';
-       label.style.transform='scaleX('+(10/clue.length)+')';
-       cipher.replaceChildren(label);
-     }else cipher.textContent=clue;
-     cipher.classList.add('word');
-     if(visible()){
-       const message=Math.random()<whisperChance?pick(whispers):clue;
-       if(message.length>10)signal.style.fontSize='min('+Math.min(5.5,110/message.length)+'vw,109px)';
-       signal.dataset.echo=signal.textContent=message;
-       signal.classList.add('word');
-       document.dispatchEvent(new Event('nemine:signal'));
-     }
-     ticker=setTimeout(change,1800);
-   }
-   scramble();
- }
- const motes=Array.from({length:520},()=>[Math.random(),Math.random(),Math.random()]);
- function draw(){
-   if(!visible()||!ctx)return;
-   const w=canvas.width,h=canvas.height,t=performance.now()/1400,r=Math.min(w*.4,h*.33);
-   ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);
-   ctx.globalCompositeOperation='lighter';
-   const glow=ctx.createRadialGradient(0,0,0,0,0,r*1.7);
-   for(const [off,col] of [[0,'#10000000'],[.43,'#4b000428'],[.59,'#aa00054d'],[1,'#10000000']])glow.addColorStop(off,col);
-   ctx.fillStyle=glow;ctx.fillRect(-w/2,-h/2,w,h);
-   for(let k=0;k<58;k++){
-     ctx.beginPath();
-     for(let i=0;i<=280;i++){
-       const a=i*Math.PI/140,b=k*.11;
-       const d=r*(.94+.002*k+.064*Math.sin(a*3+t+b)+.04*Math.sin(7*a-t*.6+b*.4)+.015*Math.sin(27*a+t*2+b)+.007*Math.sin(i*4+b));
-       ctx.lineTo(d*Math.cos(a),d*Math.sin(a));
-     }
-     ctx.strokeStyle=k%17===0?'#ff1a2447':'#e306150d';ctx.stroke();
-   }
-   for(const [x,y,z] of motes){
-     ctx.fillStyle='rgba(236,21,37,'+(.1+z*.65)+')';
-     ctx.fillRect((x-.5)*w+14*Math.sin(t+y*17),h*(.5-(y+t*(.005+.02*z))%1),1+z*1.5,1+z*2);
-   }
-   ctx.restore();
- }
- function reset(){
-   clearInterval(timer);if(!visible())return;
-   const ratio=Math.min(1.5,1800/innerWidth,devicePixelRatio);
-   canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;draw();
-   if(!low.matches)timer=setInterval(draw,50);
- }
- function enter(){change();reset()}
- window.addEventListener('resize',reset);low.addEventListener('change',enter);
- window.addEventListener('hashchange',enter);document.addEventListener('visibilitychange',enter);
- enter();
+ window.addEventListener('hashchange',routeChanged);
+ routeChanged();
 })();
 
 // The first journal card is the publication source for both themes.

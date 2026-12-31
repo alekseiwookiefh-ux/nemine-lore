@@ -53,7 +53,9 @@ html[data-skin=glass]{
 [data-skin=glass] .lg-panel.lg-held>.lg-light{background:radial-gradient(ellipse 36% 84% at var(--x) var(--y),#fff6,#ffc09c29 42%,transparent 80%),linear-gradient(var(--a),#84eeff33,transparent 42%,#ffa8bc29 62%,#ffe48e24)}
 .nemine-heart{object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 8px #e018284d)}
 header nav .edition{display:none}
-header nav a[data-nav=void] #cipher{display:inline-block;width:10ch;text-align:center;white-space:nowrap;letter-spacing:.08em;font:bold .9em/1 monospace;color:#ff6673;text-shadow:0 0 12px #ff002b96}
+header nav a[data-nav=void]{display:grid;place-items:center;min-width:40px}
+.void-eye{color:#ed6572;filter:drop-shadow(0 0 6px #ca253788);pointer-events:none}
+a:is(:hover,:focus-visible) .void-eye{color:#ffd4d6}
 #appearance .post-option{margin-top:20px;padding-top:17px;border-top:1px solid #fff2}
 #post-toggle{font:700 16px Manrope,sans-serif;padding:6px 0;background:none;cursor:pointer;color:inherit;border:0;width:100%;display:flex;justify-content:space-between;align-items:center}
 #post-toggle span{width:46px;padding:3px;border-radius:16px;background:#ffffff30;box-shadow:inset 0 1px 2px #fff4}
@@ -72,22 +74,37 @@ html body #updates-toast.crimson{position:fixed}
 #updates-panel .crimson .updates-launch-status,#updates-toast.crimson #updates-toast-open,#updates-toast.crimson .updates-icon{background:#98142b!important;border-color:#ef3d5a!important;color:#fff!important}
 #updates-panel .crimson h3{color:#fff2ef!important}
 #updates-panel .crimson p{color:#f3cfd3!important;margin:.65em 0}
-header nav a[data-nav=void] #cipher.word{letter-spacing:0;color:#ffd8cf;text-shadow:0 0 7px #fe2336,0 0 15px #f00021}
-body:has(#void.active){background:#020001;--gold:#ff5969;overflow:hidden}
-body:has(#void.active) :is(footer,#updates-toast){display:none!important}
-body:has(#void.active) header{background:transparent!important;border:0}
-#void.active{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#290005,#060002 54%,#000 80%)}
-#rupture,#void:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#void:after{content:"";background:repeating-linear-gradient(transparent 0 2px,#0003 3px 4px),radial-gradient(ellipse,#0000 28%,#0005 75%,#000b)}
-#signal{position:relative;font:700 clamp(23px,6.3vw,109px)/1.2 'Courier New',monospace;letter-spacing:.14em;text-align:center;color:#fff2ea;text-shadow:0 0 7px #fe2336,0 0 35px #f00021,0 0 84px #f00;white-space:nowrap}
-#signal:before,#signal:after{content:attr(data-echo);position:absolute;inset:0;color:#ff062d;clip-path:inset(16% 0 66%);transform:translateX(-.06em);animation:splitSignal 2.7s steps(1) infinite}
-#signal:after{animation-delay:-1.6s;clip-path:inset(69% 0 15%);color:#ff9a97}
-@keyframes splitSignal{0%,85%{opacity:0}86%,94%{opacity:.95;transform:translateX(.1em)}89%,97%{transform:translateX(-.14em);opacity:.72}}
-#signal.word{font-family:'Cormorant Garamond',Georgia,serif;color:#ffd8cf;animation:resolveWord 1.8s both}
-@keyframes resolveWord{from{opacity:.15;filter:blur(6px)}20%,80%{opacity:1;filter:none}to{opacity:.2;filter:blur(3px)}}
+/* The secret page has no backdrop effects, even in the glass theme. */
+html:has(#void.active),body:has(#void.active){background:#000;overflow:hidden}
+body:has(#void.active) :is(header,footer,#updates-toast,#news-live){display:none!important}
+#void.active{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000;animation:none}
+#signal{
+ margin:0;padding:0 6vw;max-width:100%;text-align:center;text-wrap:balance;
+ font:500 clamp(20px,2.4vw,36px)/1.5 'Cormorant Garamond',Georgia,serif;
+ letter-spacing:.045em;color:#e5e1df;opacity:0;pointer-events:none;user-select:none
+}
+#void.active #signal{animation:quietQuestion 32s ease-in-out infinite}
+@keyframes quietQuestion{
+ 0%,32%,53%,100%{opacity:0}
+ 41%,44%{opacity:.21}
+}
+.void-controls{
+ position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));
+ display:flex;justify-content:space-between;pointer-events:none;
+ opacity:0;transition:opacity .55s
+}
+#void.show-controls .void-controls,.void-controls:has(:focus-visible){opacity:1;transition-duration:.2s}
+.void-controls :is(a,button){
+ display:grid;place-items:center;width:48px;height:48px;padding:0;
+ background:none;color:#868688;border:0;border-radius:50%
+}
+#void.show-controls .void-controls :is(a,button){pointer-events:auto}
+.void-controls :is(a,button):is(:hover,:focus-visible){color:#fff}
+.void-controls svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.void-controls{transition:none!important}}
 @media(max-width:1000px){header nav .updates-label{display:none}[data-skin=glass] header .navlinks a{padding-inline:10px}}
 @media(max-width:820px){header nav .navlinks,[data-skin=glass] header .navlinks{gap:0;justify-content:space-between}header nav .navlinks a,[data-skin=glass] header .navlinks a{font-size:clamp(10px,3vw,14px);padding-inline:2px;text-align:center}}
-@media(prefers-reduced-motion:reduce){#signal.word,#signal:before,#signal:after,.crimson:before{animation:none!important}#signal:before,#signal:after{display:none}}
+@media(prefers-reduced-motion:reduce){.crimson:before{animation:none!important}}
 
 #news-live{cursor:pointer;position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);padding:16px 22px;border-radius:20px;background:#360710;color:white;border:1px solid #f54150;z-index:1050;font:600 15px Manrope,sans-serif}
 #updates-panel .crimson{position:relative}
