@@ -1,7 +1,7 @@
 /* Paradise — обложки хроник */
 [data-front="lore"] #home .hero .paradise-hero {
   inset:0 0 0 auto; width:76%; height:100%; object-position:52% 32%;
-  pointer-events:none; mask-image:linear-gradient(to right,transparent,#000 38%);
+  pointer-events:none; animation:none; mask-image:linear-gradient(to right,transparent,#000 38%);
 }
 [data-front="lore"] #home .hero::after {
   background:linear-gradient(90deg,#100d10 3%,#100d10e0 25%,#100d1059 55%,transparent 80%),linear-gradient(0deg,#100d10,transparent 31%);
@@ -87,9 +87,33 @@
 .copper{--accent:#ffd2a5;--glow:#f29c75;--dark:#21121c;--paper:#2c1b26}
 .page.winter-profile{--gold:var(--accent);background:var(--dark)}
 .page .eventtile.p-cover.cast-art{min-height:clamp(275px,26vw,320px)}
-.page .eventscene.p-cover.cast-art{min-height:clamp(395px,28vw,560px)}
-.page .eventscene.cast-art .scene-copy{padding-block:clamp(26px,3vw,50px)}
+.page .eventscene.p-cover.cast-art{min-height:320px}
+.page .eventscene.cast-art .scene-copy{padding-block:20px}
 .page .p-cover.cast-art .paradise-art{width:100%;object-position:73% 10%}
+@media(min-width:761px){
+  /* The portrait panoramas measure 1172 × 320. Keep the subject aligned with
+     the copy while the surrounding colour fills wider screens. */
+  .page .eventscene.cast-art .backlink{margin-bottom:14px}
+  .page .eventscene.cast-art .eventjump{margin-top:18px}
+  .page .eventscene.p-cover.cast-art .character-sub{margin:8px 0 0;font-size:clamp(16px,1.35vw,19px)}
+  .page .eventscene.cast-art .paradise-art{
+    max-width:1172px;max-height:320px;right:max(0px,50% - 800px);
+    top:0;bottom:0;margin-block:auto;
+    --edge:clamp(0px,150vw - 2250px,150px);
+    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 calc(100% - var(--edge)),transparent);
+  }
+  .page .eventtile.cast-art .paradise-art{max-width:1172px;max-height:320px}
+  .page .eventtile.cast-art{max-width:1174px;width:100%;justify-self:center}
+}
+@media(min-width:2200px){
+  /* Bound the large landscape covers to their native resolution as well. */
+  .page .eventscene.p-cover:not(.cast-art)>.paradise-art,
+  [data-front="lore"] #home .hero .paradise-hero{
+    max-width:1672px;right:max(0px,50% - 1140px);
+    mask-image:linear-gradient(90deg,transparent,#000 23%,#000 calc(100% - clamp(0px,200vw - 4400px,220px)),transparent);
+  }
+}
+.winter-backdrop{max-width:1672px;margin-inline:auto;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 .page .p-cover.cast-art::after{
   background:linear-gradient(90deg,var(--dark),color-mix(in srgb,var(--dark) 77%,transparent) 27%,transparent 65%),
     linear-gradient(0deg,color-mix(in srgb,var(--dark) 51%,transparent),transparent 27%);
@@ -97,7 +121,7 @@
 .page .p-cover.cast-art .tile-copy{width:60%;padding-block:28px}
 .page .p-cover.cast-art h2{margin-bottom:12px}
 .page .p-cover.cast-art .character-sub{margin:10px 0 0;color:#f5eafa;font-size:clamp(17px,1.7vw,22px)}
-.page .p-cover.cast-art .scene-copy h1{font-size:clamp(52px,6vw,86px);margin:14px 0}
+.page .p-cover.cast-art .scene-copy h1{font-size:clamp(42px,5vw,68px);margin:8px 0}
 .winter-profile .bio-facts>div:last-child{grid-column:1/-1}
 .winter-profile .bio-facts dd{overflow-wrap:anywhere}
 .winter-profile .bio p{color:#e2dbe1}
@@ -107,8 +131,6 @@
 .winter-profile .bio a.btn:not(.outline){background:var(--gold);color:var(--dark)}
 .winter-profile .bio a.btn.outline{color:var(--accent);border-color:var(--accent)}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
-  .paradise-art,.book-art{transition:transform .85s cubic-bezier(.2,.7,.2,1)}
-  .eventtile.p-cover:is(:hover,:focus-visible) .paradise-art,.paradise-book:is(:hover,:focus-visible) .book-art{transform:scale(1.035)}
   #home .paradise-book:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--accent)}
 }
 
@@ -162,6 +184,12 @@
  .book-copy{padding:13px 20px 24px}
  .page .p-cover.eventscene .backlink{font-size:13px}
 }
+
+/* Don't enlarge small gameplay screenshots to the full article width. */
+#gacha .gacha-media figure{max-width:480px}
+#winter-mechanics .winter-recipes img[width="345"]{max-width:345px;margin-inline:auto}
+#winter-mechanics .winter-recipes img[width="704"]{max-width:704px;margin-inline:auto}
+#winter-santa-shop-quests .santa-shop-shot img{image-rendering:pixelated}
 
 /* Публикация Paradise */
 #updates-panel .paradise-news,#updates-toast.paradise-news{
