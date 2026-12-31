@@ -1,0 +1,199 @@
+/* Paradise — обложки хроник */
+[data-front="lore"] #home .hero .paradise-hero {
+  inset:0 0 0 auto; width:76%; height:100%; object-position:52% 32%;
+  pointer-events:none; mask-image:linear-gradient(to right,transparent,#000 38%);
+}
+[data-front="lore"] #home .hero::after {
+  background:linear-gradient(90deg,#100d10 3%,#100d10e0 25%,#100d1059 55%,transparent 80%),linear-gradient(0deg,#100d10,transparent 31%);
+}
+[data-front="lore"] #home .hero .copy{max-width:56%;text-shadow:0 2px 14px #120916}
+#home .paradise-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.paradise-shelf .lore-card{grid-column:1/-1}
+.paradise-shelf .lore-card p{max-width:72ch}
+.paradise-book.prologue,.p-cover.prologue {--accent:#ffb391;--dark:#1e0f1b;--glow:#bd4165}
+.paradise-book.return,.p-cover.return {--accent:#ffbd83;--dark:#190f23;--glow:#b45edd}
+.paradise-book.winter {--accent:#a8eaff;--dark:#0b1c2a;--glow:#75c8ff}
+#home .paradise-book {
+  display:flex;flex-direction:column;padding:0;min-width:0;
+  background:linear-gradient(0deg,var(--dark),color-mix(in srgb,var(--dark),var(--glow) 15%));
+  border-color:color-mix(in srgb,var(--accent) 32%,transparent);
+  transition:transform .35s ease,border-color .35s ease;
+}
+.book-cover{position:relative;overflow:hidden;aspect-ratio:1672/941;flex:none}
+.book-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--dark),transparent 30%)}
+.book-art,.winter-backdrop{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.book-copy{padding:18px clamp(18px,2vw,28px) 25px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.book-copy .num{font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+.book-copy h3{margin:12px 0 0;font-size:clamp(31px,3vw,40px);text-wrap:balance;color:#fff4ec}
+#home .book-copy p{font-size:15px;line-height:1.55;margin:14px 0 22px;color:#ddd2d8}
+#home .book-copy .tile-cta{margin-top:auto;font-size:14px}
+#home .book-copy .tile-cta span{margin-left:7px}
+#chapters .next{margin-top:0}
+#chapters .kicker,#home .paradise-shelf .num{line-height:1.55}
+.p-cover:focus-visible,.paradise-book:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#chapter2 .next .btn{margin-inline:4px}
+
+/* Широкие обложки в каталоге и на страницах глав и ивентов */
+.page .p-cover{background:var(--dark);isolation:isolate;position:relative;overflow:hidden}
+.page .p-cover>.paradise-art{
+  position:absolute;z-index:-2;top:0;right:0;width:74%;height:100%;
+  object-fit:cover;object-position:var(--focus,50% 34%);pointer-events:none;
+}
+.page .p-cover::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--dark) 26%,color-mix(in srgb,var(--dark) 85%,transparent) 36%,transparent 68%),
+    linear-gradient(0deg,color-mix(in srgb,var(--dark) 82%,transparent),transparent 33%);
+}
+.page .eventtile.p-cover{display:flex;align-items:center;min-height:clamp(335px,34vw,414px)}
+.page .p-cover .tile-copy{width:56%;padding:clamp(28px,3.8vw,48px)}
+.page .p-cover .kicker{letter-spacing:2.7px;line-height:1.6}
+.page .p-cover .tile-copy h2{font-size:clamp(38px,4.7vw,62px);text-wrap:balance;color:#fff8f1;margin:13px 0 16px}
+.page .p-cover p{max-width:44ch;line-height:1.6;color:#f4edf1;text-wrap:pretty}
+.page .p-cover :is(.tile-copy,.scene-copy){text-shadow:0 2px 10px #050512a6}
+.page .p-cover :is(.tile-cta,.btn,.backlink){text-shadow:none}
+.page .p-cover .scene-copy h1{max-width:57%;font-size:clamp(56px,6.6vw,96px);color:#fff8f2;text-wrap:balance;letter-spacing:-.025em;text-shadow:0 3px 25px #0e051799}
+.page .p-cover .scene-copy p,.page .p-cover .scene-copy .eventmeta{max-width:min(53%,550px)}
+.page .p-cover .eventmeta span{background:#0b091480;color:#faf2ef}
+.page .p-cover .winter-tagline{line-height:1.15;color:#d5ffff}
+#chapter1 .eventscene.prologue .eventjump{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+.page .eventscene.p-cover .eventjump{color:var(--dark)}
+.page .p-cover.return{--focus:50% 10%}
+.page .p-cover.newyear{--focus:48% 16%}
+.page .p-cover.treasure{--focus:39% 20%}
+.page .p-cover.prologue{--focus:54% 17%}
+.page .p-cover.winter{--focus:50% 37%}
+.page .p-cover.war{--focus:50% 60%}
+.page .p-cover.pepe{--focus:68% 22%}
+.page .p-cover.egg{--focus:36% 45%}
+.page .p-cover.plague{--focus:42% 33%}
+#winter-nemine .p-cover .winter-lore-actions{max-width:660px}
+.winter-backdrop{object-position:center 38%}
+@media(min-width:761px){
+ .page .p-cover.winter::after,.page .p-cover.treasure::after,.page .p-cover.egg::after{
+  background:linear-gradient(90deg,var(--dark) 26%,color-mix(in srgb,var(--dark) 82%,transparent) 34%,transparent 59%),linear-gradient(0deg,var(--dark) 0%,transparent 56%);
+ }
+ .page .p-cover.winter .scene-copy h1,.page .p-cover.winter .tile-copy h2{max-width:9ch}
+ .page .p-cover.treasure>.paradise-art,.page .p-cover.egg>.paradise-art{width:68%;mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+ .page .eventscene.p-cover:not(.cast-art){min-height:clamp(545px,44vw,720px)}
+}
+
+/* Персонажи */
+.cast-jump{margin-top:18px}
+.cast-heading{margin-top:26px;scroll-margin-top:155px}
+.cast-heading .kicker{margin-bottom:10px;color:#95ddfa}
+.cast-heading h2{color:#e5f6ff}
+.frost{--accent:#aae6ff;--glow:#6abfe6;--dark:#0a1525;--paper:#131f30}
+.violet{--accent:#dcc1ff;--glow:#b08cff;--dark:#151129;--paper:#201b37}
+.copper{--accent:#ffd2a5;--glow:#f29c75;--dark:#21121c;--paper:#2c1b26}
+.page.winter-profile{--gold:var(--accent);background:var(--dark)}
+.page .eventtile.p-cover.cast-art{min-height:clamp(275px,26vw,320px)}
+.page .eventscene.p-cover.cast-art{min-height:clamp(395px,28vw,560px)}
+.page .eventscene.cast-art .scene-copy{padding-block:clamp(26px,3vw,50px)}
+.page .p-cover.cast-art .paradise-art{width:100%;object-position:73% 10%}
+.page .p-cover.cast-art::after{
+  background:linear-gradient(90deg,var(--dark),color-mix(in srgb,var(--dark) 77%,transparent) 27%,transparent 65%),
+    linear-gradient(0deg,color-mix(in srgb,var(--dark) 51%,transparent),transparent 27%);
+}
+.page .p-cover.cast-art .tile-copy{width:60%;padding-block:28px}
+.page .p-cover.cast-art h2{margin-bottom:12px}
+.page .p-cover.cast-art .character-sub{margin:10px 0 0;color:#f5eafa;font-size:clamp(17px,1.7vw,22px)}
+.page .p-cover.cast-art .scene-copy h1{font-size:clamp(52px,6vw,86px);margin:14px 0}
+.winter-profile .bio-facts>div:last-child{grid-column:1/-1}
+.winter-profile .bio-facts dd{overflow-wrap:anywhere}
+.winter-profile .bio p{color:#e2dbe1}
+.winter-profile :is(.eventcontent,.bio h3){scroll-margin-top:165px}
+.winter-profile .bio h2{font-size:clamp(34px,4.6vw,59px);text-wrap:balance}
+.winter-profile .bio a.btn{margin:12px 8px 0 0}
+.winter-profile .bio a.btn:not(.outline){background:var(--gold);color:var(--dark)}
+.winter-profile .bio a.btn.outline{color:var(--accent);border-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .paradise-art,.book-art{transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+  .eventtile.p-cover:is(:hover,:focus-visible) .paradise-art,.paradise-book:is(:hover,:focus-visible) .book-art{transform:scale(1.035)}
+  #home .paradise-book:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--accent)}
+}
+
+@media(max-width:980px){
+  #home .paradise-shelf{grid-template-columns:1fr}
+  #home .paradise-book{display:grid;grid-template-columns:46% 1fr}
+  #home .paradise-book .book-cover{height:100%;aspect-ratio:auto}
+  #home .paradise-book .book-cover::after{background:linear-gradient(270deg,var(--dark),transparent 24%)}
+  .book-copy{padding:24px}
+}
+@media(min-width:761px) and (max-width:980px){
+ .page .p-cover .tile-copy{width:63%;padding:25px}
+ .page .p-cover .kicker{letter-spacing:1.75px}
+ .page .p-cover .tile-copy h2{font-size:clamp(34px,4.3vw,44px)}
+ .page .p-cover .scene-copy h1{font-size:clamp(47px,6.2vw,60px)}
+ .page .p-cover .scene-copy{padding-block:46px}
+ #winter-nemine .p-cover .winter-lore-actions{max-width:490px}
+}
+@media(max-width:760px){
+ [data-front="lore"] #home .hero .copy{max-width:100%;padding:160px 0 46px}
+ [data-front="lore"] #home .hero .paradise-hero{width:100%;height:64%;mask-image:none;object-position:55% top}
+ [data-front="lore"] #home .hero::after{background:linear-gradient(0deg,#100d10 36%,#100d10a6 56%,transparent 90%)}
+ [data-front="lore"] #home .hero h1{font-size:clamp(51px,12vw,76px)}
+ .page .p-cover.eventtile,.page .p-cover.eventscene{display:block;min-height:0}
+ .page .p-cover>.paradise-art{display:block;position:relative;width:100%;height:auto;aspect-ratio:1672/941;mask-image:linear-gradient(0deg,transparent 0,#000 27%)}
+ .page .p-cover.cast-art>.paradise-art{aspect-ratio:2.35;object-position:78% 15%}
+ .page .p-cover::after{display:none}
+ .page .p-cover.cast-art .tile-copy,.page .p-cover .tile-copy,.page .p-cover .scene-copy,.page .p-cover.cast-art .scene-copy{
+   width:100%;max-width:none;padding:0 clamp(20px,5vw,36px) 28px;
+ }
+ .page .p-cover.eventscene .scene-copy{padding-bottom:38px}
+ .page .p-cover .scene-copy p,.page .p-cover .scene-copy .eventmeta{max-width:100%}
+ .page .p-cover .tile-copy h2{font-size:clamp(34px,8.5vw,50px);margin:9px 0 10px}
+ .page .p-cover .scene-copy h1,.page .p-cover.cast-art .scene-copy h1{font-size:clamp(40px,10.5vw,66px);max-width:none;line-height:1.03}
+ .page .p-cover .kicker{font-size:10px;letter-spacing:1.9px}
+ .page .p-cover .tile-copy .tile-cta{margin-top:12px}
+ .page .p-cover .backlink{margin:0 0 20px}
+ .page .p-cover .scene-copy .eventjump{margin-top:18px}
+ .page .p-cover .eventmeta{gap:6px}
+ .page .p-cover .eventmeta span{letter-spacing:0;padding:5px 9px}
+ .page .p-cover :is(.newyear-flag,.treasure-new-label){right:12px;top:12px}
+ #winter-nemine .p-cover .winter-lore-actions .btn{margin:0}
+ .winter-profile .bio a.btn{margin-right:0}
+ .winter-profile .bio-facts{grid-template-columns:1fr}
+ .cast-heading{margin-top:14px}
+}
+@media(max-width:610px){
+ #home .paradise-book{display:flex}
+ #home .paradise-book .book-cover{aspect-ratio:1672/941;height:auto}
+ #home .paradise-book .book-cover::after{background:linear-gradient(0deg,var(--dark),transparent 30%)}
+ .book-copy{padding:13px 20px 24px}
+ .page .p-cover.eventscene .backlink{font-size:13px}
+}
+
+/* Публикация Paradise */
+#updates-panel .paradise-news,#updates-toast.paradise-news{
+ --notice-accent:#ffe4ae;--notice-rgb:255,222,159;
+ border-color:#ffdd9980;
+ background:linear-gradient(110deg,#100e27 1%,#24183aee 56%,#132748dc),url(norvin.webp) center 30% / cover;
+}
+#updates-panel .paradise-news .updates-latest-head h3{font-size:clamp(22px,5vw,29px);line-height:1.12;text-wrap:balance;color:#fff4d8}
+#updates-panel .paradise-news .updates-latest-head{margin:13px 0}
+#updates-panel .paradise-news p{color:#ece5ff;margin:8px 0}
+#updates-panel .paradise-news .updates-link{color:#ffe8b7}
+#updates-toast.paradise-news{overflow:hidden;isolation:isolate;box-shadow:0 14px 54px #05061dbd,0 0 25px #c28cff3d}
+#updates-toast.paradise-news strong{letter-spacing:2px;color:#ffe4af}
+#updates-toast.paradise-news small{color:#f6eeff;line-height:1.4;font-size:12px;max-width:28ch;margin-top:3px}
+#updates-toast.paradise-news #updates-toast-open{background:linear-gradient(110deg,#ffdfb6,#ffeac6 48%,#ecc5ff);color:#24152f}
+#updates-toast.paradise-news #updates-toast-dismiss{color:#eadffc}
+html[data-skin=glass] #updates-toast.paradise-news{background:linear-gradient(125deg,#4c316bbd,#11152fec 62%,#122943cf)!important}
+#updates-toast.paradise-news .toast-exclamation,#updates-panel .paradise-news .updates-latest-icon{color:#ffe8b8;border:1px solid #ffdfa877;background:#b8a2ff1f;flex-shrink:0;display:grid;place-items:center}
+#updates-panel .paradise-news::before,#updates-toast.paradise-news::before{
+ content:"";position:absolute;inset:-40% -18%;opacity:.88;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 30% 20%,#fff5ce 0 1px,transparent 1.8px) 0 0 / 113px 97px,
+ radial-gradient(circle at 74% 69%,#d1e8ffb0 0 1px,transparent 1.7px) 0 0 / 83px 133px,
+ radial-gradient(ellipse at 68% 0%,#a580ee63,transparent 62%);
+}
+@media(prefers-reduced-motion:no-preference){
+ #updates-panel.is-open .paradise-news::before,#updates-toast.paradise-news:not([hidden])::before{animation:paradiseSky 11s ease-in-out infinite alternate}
+ #updates-panel.is-open .paradise-news .updates-latest-icon svg,#updates-toast.paradise-news:not([hidden]) .toast-exclamation svg{animation:paradiseStar 4.8s ease-in-out infinite}
+}
+@keyframes paradiseSky{to{transform:translate(6%,-15%);opacity:.48}}
+@keyframes paradiseStar{0%,100%{transform:rotate(0) scale(.86)}50%{transform:rotate(90deg) scale(1.05);filter:drop-shadow(0 0 5px #ffe4a3)}100%{transform:rotate(180deg) scale(.86)}}
+@media(max-width:410px){
+ #updates-toast.paradise-news:not([hidden]){display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px}
+ #updates-toast.paradise-news #updates-toast-dismiss{grid-column:3;grid-row:1}
+ #updates-toast.paradise-news #updates-toast-open{grid-column:2;grid-row:2;justify-self:start}
+}
