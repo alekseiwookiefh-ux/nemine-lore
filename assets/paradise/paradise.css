@@ -86,6 +86,9 @@ main > .page {scroll-margin-top:240px}
 .cast-heading{margin-top:26px;scroll-margin-top:155px}
 .cast-heading .kicker{margin-bottom:10px;color:#95ddfa}
 .cast-heading h2{color:#e5f6ff}
+.cast-heading.pumpkin-cast{margin-top:0}
+.pumpkin-cast .kicker{color:#ffbd83}
+.pumpkin-cast h2{color:#fff1df}
 .frost{--accent:#aae6ff;--glow:#6abfe6;--dark:#0a1525;--paper:#131f30}
 .violet{--accent:#dcc1ff;--glow:#b08cff;--dark:#151129;--paper:#201b37}
 .copper{--accent:#ffd2a5;--glow:#f29c75;--dark:#21121c;--paper:#2c1b26}
