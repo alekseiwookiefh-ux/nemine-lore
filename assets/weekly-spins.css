@@ -1,32 +1,20 @@
-/* The poster carries its own title. Always show the full illustration. */
 .spins-tile, #weekly-spins {
   --accent:#ffda99;
   --glow:#ffa267;
-  --dark:#08172e;
+  --dark:#071b29;
   color:#fff6e6;
 }
-.eventtile.spins-tile, .spins-feature {
-  display:grid;
-  align-items:center;
-  grid-template-columns:41% 59%;
-  min-height:0;
-  background:radial-gradient(ellipse at 38% 100%,#1d5274,transparent 58%),linear-gradient(130deg,#17152c,#08172e 64%);
+/* Share the New Year cover gradients. Fade the lettering printed on the
+   poster behind the HTML title only when the two would overlap. */
+@media(min-width:761px) {
+  .page .spins-tile.p-cover > .spins-poster {
+    --focus:70% 16%;
+    mask-image:linear-gradient(90deg,transparent 39%,#000 52%),
+               linear-gradient(180deg,transparent 44%,#000 68%);
+  }
 }
-.spins-tile::after {display:none}
-.spins-poster {display:block;width:100%;height:auto}
-.spins-tile .spins-poster {mask-image:linear-gradient(90deg,transparent,#000 6%)}
-.spins-tile .tile-copy {padding:clamp(22px,3vw,38px) 6% clamp(22px,3vw,38px) 9%}
-.spins-tile .kicker, #spins-title .kicker {letter-spacing:2.6px;line-height:1.55}
-.spins-tile h2, #spins-title {
-  color:#fff6e6;
-  font-size:clamp(38px,4.7vw,60px);
-  letter-spacing:-.02em;
-  text-wrap:balance;
-}
-.spins-tile h2 {margin:12px 0}
-.spins-tile p, .spins-copy p {margin:0;color:#e0ecff;line-height:1.6;text-wrap:pretty}
 .spins-tile .eventmeta {margin:18px 0 0;gap:6px}
-.spins-tile .eventmeta span {color:#ebf3ff;background:#03122569;padding:5px 10px}
+.spins-tile .eventmeta span {padding:5px 10px}
 .spins-tile .tile-cta {margin-top:16px}
 .spins-tile:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 
@@ -36,14 +24,39 @@
 }
 #weekly-spins .backlink {margin:0 0 26px}
 .spins-feature {
+  display:grid;
+  align-items:center;
   grid-template-columns:59% 41%;
+  background:radial-gradient(ellipse at 38% 100%,#1d5274,transparent 58%),linear-gradient(130deg,#17152c,#08172e 64%);
   border-radius:22px;
   overflow:hidden;
   border:1px solid #ffd3914f;
   box-shadow:0 24px 70px #0005;
 }
-.spins-copy {padding:clamp(24px,3vw,40px)}
-#spins-title {margin:0 0 18px;font-size:clamp(38px,4.4vw,58px)}
+/* A soft copy fills the margins. Only the rim of the sharp image fades. */
+.spins-feature::before, .spins-feature .spins-poster {
+  grid-area:1/1;
+  width:100%;
+  aspect-ratio:1672/941;
+  pointer-events:none;
+}
+.spins-feature::before {
+  content:"";
+  background:url("weekly-spins.webp") center/cover no-repeat;
+  filter:blur(clamp(9px,1.4vw,18px));
+  opacity:.75;
+}
+.spins-feature .spins-poster {
+  height:auto;
+  position:relative;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 var(--sharp-x,79%),transparent),
+             linear-gradient(180deg,transparent,#000 11%,#000 var(--sharp-y,86%),transparent);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.spins-copy {position:relative;padding:clamp(24px,3vw,40px)}
+.spins-copy p {margin:0;color:#e0ecff;line-height:1.6;text-wrap:pretty}
+#spins-title {margin:0 0 18px;font-size:clamp(38px,4.4vw,58px);letter-spacing:-.02em;text-wrap:balance}
 #spins-title .kicker {display:block;font:800 11px/1.6 Manrope,Arial,sans-serif;color:var(--accent);margin-bottom:13px}
 .spins-dates {margin-top:22px}
 .spins-dates div {border-top:1px solid #ffe0aa40;padding:10px 0;display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:14px}
@@ -53,11 +66,10 @@
 [data-skin=glass] .spins-feature {border-color:#fff4;box-shadow:var(--rim);border-radius:26px}
 
 @media(max-width:850px) {
-  .eventtile.spins-tile, .spins-feature {grid-template-columns:100%}
-  .spins-tile .spins-poster {grid-row:1;mask-image:none}
-  .spins-tile .tile-copy, .spins-copy {padding:clamp(18px,5vw,32px)}
-  .spins-tile h2, #spins-title {font-size:clamp(30px,8.5vw,48px)}
-  .spins-tile .kicker, #spins-title .kicker {font-size:10px;letter-spacing:2px}
+  .spins-feature {grid-template-columns:100%;--sharp-x:94%;--sharp-y:76%}
+  .spins-copy {padding:clamp(18px,5vw,32px)}
+  #spins-title {font-size:clamp(30px,8.5vw,48px)}
+  #spins-title .kicker {font-size:10px;letter-spacing:2px}
   .spins-dates div {font-size:13px}
 }
 
