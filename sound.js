@@ -180,6 +180,32 @@
    }
    if(delay)schedule(delay);else step();
  }
+ // Play each available recording once per shuffle, even across a scene restart.
+ const playedVoidLines=new Set();
+ let lastVoidLine=0;
+ function voidVoices(s,decode){
+   const lines=[];
+   for(const id of [1,2,3,4]){
+     decode('voice-'+id).then(buffer=>{
+       if(scene===s)lines.push({id,buffer});
+     }).catch(()=>{ /* One missing voice must not silence the other tracks. */ });
+   }
+   repeat(s,at=>{
+     if(!document.hidden&&toggle.checked&&ctx.state==='running'&&lines.length){
+       if(lines.every(line=>playedVoidLines.has(line.id)))playedVoidLines.clear();
+       const choices=lines.filter(line=>!playedVoidLines.has(line.id)&&line.id!==lastVoidLine);
+       if(choices.length){
+         const {id,buffer}=choices[Math.floor(Math.random()*choices.length)];
+         const clip=ctx.createBufferSource();
+         clip.buffer=buffer;
+         source(s,clip,s.routes.speech,at);
+         playedVoidLines.add(id);
+         lastVoidLine=id;
+       }
+     }
+     return 60;
+   },60);
+ }
  function bell(s,t,hz,amp,len){
    [1,2.01,2.73,4.08].forEach((ratio,i)=>note(s,t,hz*ratio,len/(1+i*.32),amp/(1+i*1.6)));
  }
@@ -532,6 +558,7 @@
        if(!response.ok)throw new Error('Missing audio: '+name);
        return ctx.decodeAudioData(await response.arrayBuffer());
      }
+     voidVoices(s,decode);
      const [box,metal]=await Promise.allSettled([decode('lullaby'),decode('scrape')]);
      if(scene!==s||document.hidden||!toggle.checked||ctx.state!=='running')return;
      const at=ctx.currentTime+.05;

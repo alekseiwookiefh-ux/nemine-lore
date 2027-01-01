@@ -3,12 +3,10 @@
  const page=document.getElementById('void');
  const back=document.getElementById('void-back');
  const preferences=document.getElementById('appearance');
- const question=page.querySelector('#signal');
- question.dataset.echo=question.textContent;
  let lastPage='home',hide,eyeSession;
  async function startEye(signal){
    try{
-     const {mountEye}=await import('./assets/void-eye.js?v=1');
+     const {mountEye}=await import('./assets/void-eye.js?v=2');
      if(!signal.aborted)await mountEye(page,signal);
    }catch(error){
      if(!signal.aborted)console.error('Не удалось показать Наблюдателя',error);

@@ -28,12 +28,9 @@ export async function mountEye(page,signal){
   let units=1, pixels=1,centerX,centerY;
   function size(){
     const width=page.clientWidth, height=page.clientHeight;
-    // Оставляем место под веками для редкого сигнала.
     units=min(width/548,height/496);
     centerX=width/2;
-    centerY=height*.46;
-    screen.style.top=centerY+'px';
-    page.style.setProperty('--signal-top',(centerY+186*units+min(18,height*.02))+'px');
+    centerY=height/2;
     pixels=max(0.5,min(3,units*(window.devicePixelRatio || 1)));
     screen.width=Math.round(W*pixels);
     screen.height=Math.round(H*pixels);
@@ -412,7 +409,7 @@ export async function mountEye(page,signal){
     }
     if(e.code==='KeyP'){paused=!paused;syncFrame();}
   },{signal});
-  if(page.clientWidth!==centerX*2||page.clientHeight*.46!==centerY)size();
+  if(page.clientWidth!==centerX*2||page.clientHeight!==centerY*2)size();
   animate(0);
   screen.classList.add('ready');
   resume();
