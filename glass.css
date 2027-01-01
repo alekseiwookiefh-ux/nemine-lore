@@ -77,16 +77,57 @@ html body #updates-toast.crimson{position:fixed}
 /* The secret page has no backdrop effects, even in the glass theme. */
 html:has(#void.active),body:has(#void.active){background:#000;overflow:hidden}
 body:has(#void.active) :is(header,footer,#updates-toast,#news-live){display:none!important}
-#void.active{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000;animation:none}
-#signal{
+#void.active{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000;animation:none;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#void-eye{
+ display:block;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+ pointer-events:none;max-width:none;opacity:0;transition:opacity .55s ease-out;
+ -webkit-mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 100%);
+ mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 100%)
+}
+#void-eye.ready{opacity:1}
+#void #signal{
+ position:absolute;top:var(--signal-top,73%);left:0;right:0;
  margin:0;padding:0 6vw;max-width:100%;text-align:center;text-wrap:balance;
- font:500 clamp(20px,2.4vw,36px)/1.5 'Cormorant Garamond',Georgia,serif;
- letter-spacing:.045em;color:#e5e1df;opacity:0;pointer-events:none;user-select:none
+ font:600 clamp(21px,2.4vw,36px)/1.32 'Cormorant Garamond',Georgia,serif;
+ font-family:'Cormorant Garamond',Georgia,serif!important;
+ letter-spacing:.055em;color:#e71c29;opacity:0;pointer-events:none;user-select:none;
+ text-shadow:0 2px 1px #5d000a,0 0 9px #bd0019b3,0 0 27px #94000899
 }
 #void.active #signal{animation:quietQuestion 32s ease-in-out infinite}
+/* The same question, broken into short horizontal strips of interference. */
+#void.active #signal::before,#void.active #signal::after{
+ content:attr(data-echo);content:attr(data-echo) / "";
+ position:absolute;inset:0;padding:inherit;text-wrap:balance;
+ color:#ff4952;text-shadow:1px 0 #f50020,-2px 0 #52000a;
+ animation:signalTear 2.9s steps(1,end) infinite
+}
+#void.active #signal::after{
+ color:#85000a;text-shadow:1px 1px #fa1227;
+ animation-duration:2.1s;animation-direction:reverse;animation-delay:-.43s
+}
 @keyframes quietQuestion{
  0%,32%,53%,100%{opacity:0}
- 41%,44%{opacity:.21}
+ 37%{opacity:.34}
+ 37.5%{opacity:.13}
+ 41%,44%{opacity:.88}
+ 45%{opacity:.51}
+ 46%{opacity:.68}
+}
+@keyframes signalTear{
+ 0%,14%,52%,80%,100%{clip-path:inset(50% 0);transform:none}
+ 4%{clip-path:inset(23% 0 69%);transform:translateX(-.23em)}
+ 8%{clip-path:inset(62% 0 32%);transform:translateX(.14em)}
+ 11%{clip-path:inset(38% 0 58%);transform:translateX(-.07em)}
+ 43%{clip-path:inset(47% 0 43%);transform:translateX(.27em)}
+ 47%{clip-path:inset(71% 0 25%);transform:translateX(-.15em)}
+ 73%{clip-path:inset(32% 0 62%);transform:translateX(.1em)}
+ 77%{clip-path:inset(53% 0 44%);transform:translateX(-.29em)}
+}
+@media(max-height:480px){#void #signal{font-size:clamp(15px,4.4vh,20px);padding:0 3vw}}
+@media(prefers-reduced-motion:reduce){
+ #void-eye{transition:none}
+ #void.active #signal{opacity:.72;animation:none}
+ #void.active #signal::before,#void.active #signal::after{content:none}
 }
 .void-controls{
  position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));

@@ -1,15 +1,34 @@
-// Keep the black screen clear except when the visitor asks for controls.
+// Load the observer only on the secret page. Keep the controls out of its hit area.
 (()=>{
  const page=document.getElementById('void');
  const back=document.getElementById('void-back');
  const preferences=document.getElementById('appearance');
- let lastPage='home',hide;
+ const question=page.querySelector('#signal');
+ question.dataset.echo=question.textContent;
+ let lastPage='home',hide,eyeSession;
+ async function startEye(signal){
+   try{
+     const {mountEye}=await import('./assets/void-eye.js?v=1');
+     if(!signal.aborted)await mountEye(page,signal);
+   }catch(error){
+     if(!signal.aborted)console.error('Не удалось показать Наблюдателя',error);
+   }
+ }
  function routeChanged(){
    clearTimeout(hide);
    page.classList.remove('show-controls');
    const id=document.querySelector('.page.active')?.id;
-   if(id==='void')back.hash=lastPage;
-   else if(id)lastPage=id;
+   if(id==='void'){
+     back.hash=lastPage;
+     if(!eyeSession){
+       eyeSession=new AbortController();
+       startEye(eyeSession.signal);
+     }
+   }else{
+     eyeSession?.abort();
+     eyeSession=null;
+     if(id)lastPage=id;
+   }
  }
  function reveal(){
    page.classList.add('show-controls');
