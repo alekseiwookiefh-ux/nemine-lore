@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" >
+<defs><g id="earth">
+ <path fill="#915235" d="M-42 0 0 20V64L-42 44Z"/><path fill="#b46b43" d="m-42 7 11 5v8l-11-5zm17 19 13 6v11l-13-6zm15 23 10 5v10l-10-5z"/>
+ <path fill="#663736" d="m-30 20 9 4v7l-9-4zm-12 11 8 4v10l-8-4zm25 13 8 4v9l-8-4z"/>
+ <path fill="#553048" d="M42 0 0 20V64L42 44Z"/><path fill="#734043" d="M0 39l14-7v9L0 48zm25-19 17-8v10l-17 8zm-5 25 9-4v8l-9 4z"/>
+ <path fill="#382442" d="m30 30 12-6v10l-12 6zM0 52l9-4v12l-9 4z"/>
+</g>
+<g id="grass">
+ <use href="#earth"/>
+ <path fill="#4a992e" d="M-42 0 0 20v16l-8-4v-5l-9-4v12l-8-4V21l-10-5v7l-7-3Z"/>
+ <path fill="#347135" d="M42 0 0 20v16l10-5v-6l6-3v5l11-5v-9l7-3v10l8-4Z"/>
+ <path fill="#78bf39" d="M-42 0 0-20 42 0 0 20Z"/>
+ <path fill="#9ad53d" d="M-42 0-23-9-11-3-30 6ZM-20 10-10 5 0 10 20 0 30 5 0 20Z"/>
+ <path fill="#54a339" d="m-15-9 12-6 10 5-12 6zM4 0l11-5 9 4-11 5Z"/>
+ <path fill="none" stroke="#ccef66" stroke-width="2" d="M-41 0 0 19 41 0"/>
+</g>
+<g id="rock">
+ <path fill="#495173" d="M-42 0 0 20V64L-42 44Z"/><path fill="#272942" d="M42 0 0 20V64L42 44Z"/>
+ <path fill="#343a5c" d="m-42 0 21 10v11l-21-10zm3 23 7 3v9l-7-3zm16 4 14 7v7l-14-6zm7 19 16 8v10l-16-8zM0 26l13-6v9L0 35zm24 3 18-9v11l-18 9z"/>
+ <path fill="#626580" d="m-29 17 10 5v9l-10-5zm18 4 11 5v6l-11-5zm-31 16 11 5v7l-11-5z"/>
+ <path fill="#161d37" d="m8 42 18-9v7L8 49zm19-34 15-7v9l-15 7zM0 58l33-16v6L0 64Z"/>
+ <path fill="#848ca6" d="M-42 0 0-20 42 0 0 20Z"/><path fill="#707395" d="m-40 0 14-7 11 5-14 7zm24 8 36-17 10 5-36 17z"/>
+</g>
+<g id="ore"><use href="#rock"/><path fill="#2aded4" d="m-35 15 10 5v10l-10-5zm16 26 9 4v8l-9-4zm5-20 6 3v7l-6-3z"/><path fill="#216b92" d="M7 22l8-4v6l-8 4zm8 10 11-5v10l-11 5zm16 6 7-3v8l-7 3z"/><path fill="#b6ffff" d="m-35 15 7 3v4l-7-3zm16 26 6 3v3l-6-3z"/></g>
+<g id="leaves">
+ <path fill="#1e7840" d="M-42 0 0 20V56L-42 36Z"/><path fill="#105039" d="M42 0 0 20V56L42 36Z"/>
+ <path fill="#55aa3b" d="M-42 0 0-20 42 0 0 20Z"/><path fill="#378c3a" d="M-42 0-26-8-10 0-26 8zm24 11L4 0 19 7-3 18ZM-42 3l14 7v10l-14-7zm18 15 12 6v13l-12-6z"/>
+ <path fill="#96d84c" d="M-24-9-2-19 10-13-12-3Z"/><path fill="#163934" d="m5 39 11-5v11L5 50zm20-21 17-8v8l-17 8z"/>
+</g>
+<g id="tree"><path fill="#252042" opacity=".4" d="M-45 0 0-19 59 0 13 21Z"/><path fill="#754031" d="M-11 0V-85h22V0L0 6Z"/><path fill="#452533" d="M0 6V-80h11V0Z"/>
+ <use href="#leaves" transform="translate(-36 -101) scale(1.09)"/><use href="#leaves" transform="translate(36 -101) scale(1.09)"/><use href="#leaves" transform="translate(0 -85) scale(1.12)"/>
+ <use href="#leaves" transform="translate(0 -135) scale(1.38)"/><use href="#leaves" transform="translate(-5 -164) scale(.9)"/>
+</g>
+<g id="flower"><path fill="#366c2e" d="M-2 0v-17h4V0z"/><path fill="#7cf045" d="M0-5h-8v-6h8z"/><path fill="currentColor" d="M-4-26h8v4h5v8h-18v-8h5Z"/><path fill="#ffe571" d="M-3-21h6v5h-6Z"/></g>
+<radialGradient id="warm"><stop stop-color="#ffbf35" stop-opacity=".85"/><stop offset="1" stop-color="#ff6725" stop-opacity="0"/></radialGradient>
+<g id="torch"><path fill="#532632" d="M-5-3v-39h10v39L0 0Z"/><path fill="#de7735" d="M-5-42h5v36h-5z"/><circle fill="url(#warm)" cy="-50" r="52"/><path fill="#ff6a13" d="M-8-36v-21h8v-9h5v14h5v16Z"/><path fill="#fff492" d="M-5-40v-10h4v-7h4v11h3v6Z"/></g><linearGradient id="river" x2="0" y2="1"><stop stop-color="#45e7ff"/><stop offset=".45" stop-color="#388de3" stop-opacity=".85"/><stop offset="1" stop-color="#308deb" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(278 248)"><use href="#grass"/></g>
+<g transform="translate(362 248)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(236 268)"><use href="#ore" y="44"/><use href="#grass"/></g>
+<g transform="translate(320 268)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(404 268)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(194 288)"><use href="#rock" y="44"/><use href="#grass"/><use href="#tree" transform="scale(.68)"/></g>
+<g transform="translate(278 288)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(362 288)"><use href="#ore" y="44"/><use href="#grass"/></g>
+<g transform="translate(446 288)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(152 308)"><use href="#grass"/></g>
+<g transform="translate(236 308)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(320 308)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(404 308)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(488 308)"><use href="#grass"/></g>
+<g transform="translate(110 328)"><use href="#grass"/></g>
+<g transform="translate(194 328)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(278 328)"><use href="#rock" y="88"/><use href="#ore" y="44"/><use href="#grass"/></g>
+<g transform="translate(362 328)"><use href="#ore" y="88"/><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(446 328)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(530 328)"><use href="#grass"/></g>
+<g transform="translate(152 348)"><use href="#rock" y="44"/><use href="#grass"/><use href="#tree"/><use href="#flower" x="-4" color="#fffbc6"/></g>
+<g transform="translate(236 348)"><use href="#rock" y="88"/><use href="#rock" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(320 348)"><use href="#rock" y="132"/><use href="#rock" y="88"/><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(404 348)"><use href="#ore" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(488 348)"><use href="#grass"/><use href="#tree" transform="scale(.72)"/><use href="#flower" x="-4" color="#fffbc6"/></g>
+<g transform="translate(110 368)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(194 368)"><use href="#rock" y="88"/><use href="#ore" y="44"/><use href="#grass"/></g>
+<g transform="translate(278 368)"><use href="#rock" y="132"/><use href="#ore" y="88"/><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(362 368)"><use href="#ore" y="132"/><use href="#rock" y="88"/><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(446 368)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(530 368)"><use href="#grass"/></g>
+<g transform="translate(152 388)"><use href="#rock" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(236 388)"><use href="#rock" y="88"/><use href="#rock" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#fffbc6"/></g>
+<g transform="translate(320 388)"><use href="#rock" y="88"/><use href="#ore" y="44"/><use href="#grass"/></g>
+<g transform="translate(404 388)"><use href="#ore" y="88"/><use href="#rock" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#fffbc6"/></g>
+<g transform="translate(488 388)"><use href="#rock" y="44"/><use href="#grass"/><use href="#rock" y="-44"/><use href="#grass" y="-88"/><use href="#flower" y="-88" color="#ff404a"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(194 408)"><use href="#rock" y="44"/><use href="#grass"/><use href="#torch"/></g>
+<g transform="translate(278 408)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(362 408)"><use href="#rock" y="44"/><use href="#grass"/></g>
+<g transform="translate(446 408)"><use href="#rock" y="88"/><use href="#ore" y="44"/><use href="#grass"/><use href="#torch"/></g>
+<g transform="translate(236 428)"><use href="#grass"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(320 428)"><use href="#grass"/></g>
+<g transform="translate(404 428)"><use href="#rock" y="44"/><use href="#grass"/><use href="#flower" x="-4" color="#ff3d5d"/></g>
+<g transform="translate(278 448)"><use href="#grass"/><path fill="#26badd" d="M-42 0-16-12 26 8 0 20Z"/><path fill="url(#river)" d="M-42 0 0 20V123L-42 103Z"/><path fill="#aeffff" d="M-40 1l8 4v36l-8-4zm25 11 6 3v22l-6-3zM-22 60h6v14h-6z"/></g>
+<g transform="translate(362 448)"><use href="#grass"/></g>
+</svg>

@@ -1,0 +1,355 @@
+/* Self-hosted Nemine pixel type. Downloaded only when this theme is selected. */
+@font-face {
+ font-family:"Nemine Blocks"; src:url("blocks.woff") format("woff"); font-weight:100 500; font-display:swap;
+}
+@font-face {
+ font-family:"Nemine Blocks"; src:url("blocks-bold.woff") format("woff"); font-weight:600 900; font-display:swap;
+}
+
+/* The swatch is also visible from the other two themes. */
+#appearance .mine-sample {
+ background:url("cube.svg") center/36px 36px no-repeat, linear-gradient(#1b3353,#534774);
+ box-shadow:inset 0 2px #ffffff38,inset 0 -3px #0005;
+}
+#appearance .mine-sample::after {display:none}
+
+html[data-skin=mine] {
+ --pixel:"Nemine Blocks",monospace;
+ --stone:#191f29 url("stone.svg") 0 0/112px 112px repeat;
+ --bevel:inset 3px 3px #ffffff47,inset -3px -4px #090f1f66,0 3px #070d18;
+ --frame:inset 0 0 0 3px #ffffff26,0 0 0 3px #090e17,0 6px #060e19a8;
+ --green:#baff76;
+ --rail:#121724;--handle:#68a446;--edge:#baff7c;--tip:#3c702a;
+ --gold:#ffe28d;--ink:#f2f6fd;--muted:#c5cfdf;
+ scrollbar-color:var(--handle) var(--rail);
+}
+html[data-skin=mine]::-webkit-scrollbar-thumb {border-radius:0;box-shadow:var(--bevel)}
+html[data-skin=mine] body {
+ background:var(--stone);
+ font:18px/1.6 var(--pixel);
+ color:var(--ink);
+}
+html[data-skin=mine] :where(h1,h2,h3,h4,h5,h6,blockquote,summary,a,button,label,input,output,code,pre,td,th,legend,time,small,strike,em,strong,span,p,li,div,dialog) {
+ font-family:var(--pixel)!important;
+ font-synthesis:none;
+}
+html[data-skin=mine] :is(h1,h2,h3,h4) {
+ text-shadow:0 .085em #0009;
+ line-height:1.24!important;
+ letter-spacing:0!important;
+ text-wrap:balance;
+ overflow-wrap:anywhere;
+}
+html[data-skin=mine] .page :is(h1,h2,h3,p,a,button,li,blockquote) {overflow-wrap:anywhere}
+html[data-skin=mine] .page h1 {font-size:clamp(31px,5.6vw,74px)!important}
+html[data-skin=mine] .page h2 {font-size:clamp(25px,3.8vw,48px)!important}
+html[data-skin=mine] .page h3 {font-size:clamp(20px,2.4vw,31px)!important}
+html[data-skin=mine] :is(.kicker,.mat-kicker,.book-copy .num,.updates-kicker,.updates-latest-heading) {
+ font-size:14px!important;letter-spacing:1px!important;line-height:1.55;
+}
+html[data-skin=mine] :is(.page,.updates-window) :is(p,li) {line-height:1.65}
+html[data-skin=mine] :is(.page,.updates-window) :is(a,button,summary):focus-visible,
+html[data-skin=mine] :is(header,#appearance,#updates-toast) :focus-visible {
+ outline:3px solid #fff9ab!important;outline-offset:3px;
+}
+
+/* Stone inventory slots and raised controls. Preserve the artwork behind them. */
+html[data-skin=mine] body :is(.btn,.tile-cta,.mat-card-link,.backlink,.mat-characters-back,
+ .mat-words-toggle,.mat-word,.choice,.bio-toc button,.newyear-copy-command,.updates-done,
+ #sound-settings,#updates-toast-open,#updates-done,#news-live,#page-up,#updates-close,#appearance form button,
+ .home-modes button,header .navlinks a,#updates-trigger,#preferences) {
+ border:2px solid #080e16!important;
+ border-radius:0!important;
+ background:linear-gradient(#ffffff0b,#00000008),var(--block-face,#485364)!important;
+ box-shadow:var(--bevel)!important;
+ color:#f7fbff!important;
+ text-shadow:2px 2px #0f182abb!important;
+ letter-spacing:0!important;
+ transition:transform .1s steps(2),filter .1s,box-shadow .1s;
+}
+html[data-skin=mine] body :is(.btn,.mat-card-link,.tile-cta,.backlink,.mat-characters-back,.choice,.mat-words-toggle,.newyear-copy-command,.updates-done) {
+ font-size:16px!important;
+ line-height:1.42!important;
+ max-width:100%;
+ padding:12px 18px!important;
+}
+html[data-skin=mine] body :is(.btn:not(.outline),.tile-cta,.mat-card-link,.updates-done,#updates-done,#updates-toast-open) {
+ --block-face:#407f31;
+}
+html[data-skin=mine] body .tile-cta {display:inline-flex;align-items:center;gap:8px;align-self:start;width:fit-content;margin-top:18px}
+html[data-skin=mine] body :is(.btn,.backlink,.mat-characters-back,.mat-words-toggle,.choice,.bio-toc button,
+ .newyear-copy-command,.updates-done,#sound-settings,#updates-toast-open,#page-up,#updates-close,
+ #appearance form button,.home-modes button,header .navlinks a,#updates-trigger,#preferences):is(:hover,:focus-visible),
+html[data-skin=mine] :is(.mat-card,.eventtile,.card):is(:hover,:focus-visible) :is(.tile-cta,.mat-card-link) {
+ filter:brightness(1.21);outline:2px solid #e5ffd5;outline-offset:-3px;
+ transform:translateY(-2px);
+}
+html[data-skin=mine] body :is(.btn,.backlink,.mat-characters-back,.choice,.updates-done,.mat-card,.eventtile,
+ #page-up,.home-modes button,header .navlinks a,#updates-trigger,#preferences):active {
+ transform:translateY(2px);--bevel:inset 3px 4px #09152878,inset -2px -2px #ffffff40;
+}
+
+/* Header, including the temporary event and the eye. */
+html[data-skin=mine] body header {
+ background:var(--stone)!important;
+ border:0;border-bottom:3px solid #080e19!important;
+ box-shadow:inset 0 -3px #ffffff18,0 4px #060a153d;
+ backdrop-filter:none;
+}
+html[data-skin=mine] body header nav {max-width:1280px;gap:9px;padding:13px 22px 16px}
+html[data-skin=mine] header .brand {color:#fff3d3;font-size:21px;letter-spacing:1px;gap:8px;margin-right:auto;text-shadow:2px 3px #100f19}
+html[data-skin=mine] header .brand img {filter:none;width:32px;height:32px}
+html[data-skin=mine] body header nav .navlinks {gap:4px;align-items:stretch;margin-right:auto}
+html[data-skin=mine] body header nav .navlinks a, html[data-skin=mine] header #updates-trigger {
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ padding:8px 13px;
+ min-height:44px;
+ font-size:16px;line-height:1.25;font-weight:400;
+ white-space:nowrap;
+}
+html[data-skin=mine] body header nav .navlinks a[data-nav]:not([data-nav=void])::before {
+ content:"";width:22px;height:22px;flex:none;
+ background:url("items.svg") var(--slot,0) center/400% 100% no-repeat;
+ image-rendering:pixelated;
+}
+html[data-skin=mine] [data-nav=chapters] {--slot:33.333%}
+html[data-skin=mine] [data-nav=events] {--slot:66.666%}
+html[data-skin=mine] [data-nav=materials] {--slot:100%}
+html[data-skin=mine] body:has(#home.active) header .navlinks a.active,
+html[data-skin=mine] header nav .navlinks a.active,html[data-skin=mine] #home .home-modes button[aria-pressed=true] {
+ --block-face:#437e32;--bevel:inset 3px 3px #a5e26f99,inset -3px -4px #1c4128,0 3px #090e15;
+}
+html[data-skin=mine][data-front=nemine] body:has(#home.active) header nav :is(.navlinks a.active,#updates-trigger,#preferences) {
+ background:var(--block-face,#485364)!important;border-color:#080e16!important;
+}
+html[data-skin=mine] body header nav .navlinks a[data-nav=void] {--block-face:#492338;padding:4px 8px}
+html[data-skin=mine] body header nav .navlinks #winter-entry {--block-face:#24516b;display:grid;gap:0;padding:4px 10px 6px;font-size:14px}
+html[data-skin=mine] #winter-entry small {font-size:11px;letter-spacing:0}
+html[data-skin=mine] body header #preferences {width:44px;height:44px}
+html[data-skin=mine] body header #updates-trigger {height:44px;font-size:14px;min-width:44px}
+html[data-skin=mine] body header .updates-icon {border:0;border-radius:0;color:#ffe29b!important;font-size:20px;width:16px}
+html[data-skin=mine] .updates-unread-dot {border-radius:0;background:#ff455d}
+
+@media(max-width:1210px) {
+ html[data-skin=mine] body header nav .navlinks a {padding-inline:9px}
+ html[data-skin=mine] header #updates-trigger .updates-label {display:none}
+}
+@media(min-width:671px) and (max-width:1130px) {
+ html[data-skin=mine] body header nav .navlinks a {flex:1;padding-inline:5px;font-size:15px}
+ html[data-skin=mine] body header nav .navlinks a[data-nav=void] {flex:0 0 48px}
+}
+@media(max-width:820px) {
+ html[data-skin=mine] body header nav {padding:8px 11px 12px;gap:8px}
+ html[data-skin=mine] body header nav .navlinks a[data-nav]:not([data-nav=void])::before {display:none}
+ html[data-skin=mine] body header nav .navlinks a {font-size:clamp(12px,3.35vw,15px);padding:7px 1px;min-height:37px}
+ html[data-skin=mine] body header nav .navlinks {row-gap:6px}
+ html[data-skin=mine] body header nav .navlinks #winter-entry {padding:4px 0 5px;font-size:13px}
+ html[data-skin=mine] #winter-entry small {font-size:10px}
+}
+@media(max-width:380px) {
+ html[data-skin=mine] body header nav .navlinks a[data-nav=materials] {font-size:11px}
+}
+
+/* Home. Keep the two home views and their links independent of the theme. */
+html[data-skin=mine] #home {position:relative}
+html[data-skin=mine] #home .home-modes {
+ position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:3;
+ border:0;border-radius:0;background:#101826;padding:4px 4px 7px;margin:0;
+ box-shadow:0 0 0 2px #ffffff35,0 5px #090f2177;
+}
+html[data-skin=mine] #home .home-modes button {font-size:17px;padding:9px 24px;min-width:122px}
+html[data-skin=mine] #home .hero {border-bottom:4px solid #060d1b}
+html[data-skin=mine] #home .hero .copy {padding:104px 0 64px}
+html[data-skin=mine] #home .hero h1 {
+ font-size:clamp(42px,5.55vw,76px)!important;
+ color:#fff9e7;line-height:1.13!important;
+ text-shadow:0 .07em #777392,0 .135em #17182b,.055em .13em #17182b;
+}
+html[data-skin=mine] #home .hero h1 span {color:#ffd86f!important;text-shadow:0 .07em #a85b25,0 .13em #381d31}
+html[data-skin=mine] #home .hero p {
+ color:#f2f6ff;font-size:clamp(18px,1.65vw,22px);line-height:1.55;
+ max-width:490px;text-shadow:2px 2px #0e162a;margin-block:30px 28px;
+}
+html[data-skin=mine] #home .hero .btn {padding:15px 25px!important;font-size:20px!important}
+html[data-skin=mine][data-front=nemine] body:has(#home.active) {background:#0c1a31;--gold:#ffdf80}
+html[data-skin=mine][data-front=nemine] #home .hero {
+ background:linear-gradient(90deg,#081228c9 0%,#09112780 36%,transparent 72%),url("sky.svg") center bottom/cover no-repeat,#101e34;
+ min-height:clamp(600px,calc(100svh - 154px),960px);
+}
+html[data-skin=mine][data-front=nemine] #home .hero .copy {max-width:50%}
+html[data-skin=mine][data-front=nemine] #home .hero h1 span {color:#ff5261!important;text-shadow:0 .075em #ad223b,0 .135em #49152b}
+html[data-skin=mine][data-front=nemine] #home .hero .btn {
+ --block-face:#407f31;
+ background:var(--block-face)!important;border:2px solid #101820!important;box-shadow:var(--bevel)!important;
+}
+html[data-skin=mine][data-front=nemine] #home #code-heart {display:none}
+html[data-skin=mine][data-front=nemine] #home .mine-world {
+ display:block;position:absolute;top:51%;left:calc(50% + min(22vw,272px));
+ transform:translate(-50%,-50%);width:min(53vw,670px,83svh);aspect-ratio:640/580;
+ isolation:isolate;
+}
+.mine-world .mine-island {
+ position:absolute;inset:0;background:url("island.svg") center/contain no-repeat;
+ filter:drop-shadow(0 25px 20px #08082980);
+}
+.mine-world::before {
+ content:"";position:absolute;top:52%;left:39%;width:22%;height:7%;
+ background:#15213363;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);z-index:1;
+}
+.mine-world .mine-life {
+ position:absolute;top:9%;left:32%;width:36%;aspect-ratio:18/16;
+ z-index:2;image-rendering:pixelated;
+ background:url("heart.svg") center/contain no-repeat;
+ filter:drop-shadow(0 10px 0 #430e2888) drop-shadow(0 0 24px #ff15478c);
+}
+.mine-world i {position:absolute;width:10%;aspect-ratio:1;left:0;top:57%;background:url("cube.svg") center/contain no-repeat;filter:drop-shadow(0 8px 9px #11142788)}
+.mine-world i:nth-of-type(2) {top:18%;left:81%;width:8%;animation-delay:-1.6s;filter:hue-rotate(95deg)}
+.mine-world i:nth-of-type(3) {top:75%;left:88%;width:12%;animation-delay:-3.2s}
+@media(prefers-reduced-motion:no-preference) {
+ .mine-world .mine-life {animation:mineFloat 4.8s ease-in-out infinite,minePulse 1.698s ease-in-out infinite;transition:translate .25s ease-out,filter .25s}
+ .mine-world .mine-life:hover {translate:0 -8%;filter:drop-shadow(0 12px 0 #430e28) drop-shadow(0 0 36px #ff6c73)}
+ .mine-world i {animation:mineFloat 5.3s ease-in-out infinite}
+ .mine-world::before {animation:mineShadow 4.8s ease-in-out infinite}
+}
+@keyframes mineFloat {50%{transform:translateY(-8%)}}
+@keyframes minePulse {0%,30%,100%{scale:1}10%,22%{scale:1.042}16%{scale:1.014}}
+@keyframes mineShadow {50%{opacity:.52;scale:.76}}
+@media(max-width:750px) {
+ html[data-skin=mine] #home .home-modes {top:15px}
+ html[data-skin=mine] #home .home-modes button {padding:8px 16px;min-width:106px;font-size:16px}
+ html[data-skin=mine] #home .hero h1 {font-size:clamp(34px,11vw,57px)!important}
+ html[data-skin=mine][data-front=nemine] #home .hero {
+  min-height:0;
+  background:linear-gradient(#0a142abc,transparent 71%),url("sky.svg") 60% bottom/cover no-repeat,#0c1a31;
+ }
+ html[data-skin=mine][data-front=nemine] #home .hero .copy {max-width:none;padding:92px 0 0}
+ html[data-skin=mine] #home .hero p {margin-block:20px;font-size:18px}
+ html[data-skin=mine] #home .hero .btn {font-size:18px!important;padding:12px 20px!important}
+ html[data-skin=mine][data-front=nemine] #home .mine-world {position:relative;order:2;width:min(94vw,420px);transform:none;left:auto;top:auto;margin:8px auto 22px}
+ html[data-skin=mine][data-front=lore] #home .hero .copy {max-width:100%;padding:185px 0 48px}
+}
+
+/* Archives and reading pages. Keep the individual event palettes and art. */
+html[data-skin=mine] body :is(#chapters,#materials,#events,#characters,#player-history,#home>.wrap.section) {
+ --gold:#ffe18d;--muted:#c5cfdf;color:#f7f9ff;
+}
+html[data-skin=mine] :is(#chapters,#materials,#events,#characters,#player-history) {background:var(--stone)}
+html[data-skin=mine] .page .eventhero {
+ padding-block:62px 52px;
+ background:linear-gradient(90deg,#0d172cec 5%,#111b36c4 46%,#13112f20),url("sky.svg") center 66%/cover;
+ border-bottom:4px solid #080f1c;
+}
+html[data-skin=mine] .page .eventhero p {color:#ebf3ff;text-shadow:2px 2px #121524;max-width:640px}
+html[data-skin=mine] :is(.mat-index-wrap,.eventhero .wrap,#chapters>.wrap) {position:relative}
+@media(min-width:861px) {
+ html[data-skin=mine] :is(.mat-index-wrap,.eventhero .wrap,#chapters>.wrap)::after {
+  content:"";position:absolute;right:9%;top:6px;pointer-events:none;
+  width:clamp(94px,11vw,136px);aspect-ratio:1;
+  background:url("cube.svg") center/contain no-repeat;filter:drop-shadow(0 10px 0 #070f243d);
+ }
+ html[data-skin=mine] :is(.mat-index-wrap,#chapters>.wrap)::after {top:55px}
+ html[data-skin=mine] :is(.mat-index-wrap,#chapters>.wrap,.eventhero .wrap)>p {max-width:min(70%,700px)}
+}
+html[data-skin=mine] .page .wrap.section {padding-inline:clamp(16px,3vw,28px)}
+html[data-skin=mine] .page :is(.line,.mat-rule) {height:4px;background:linear-gradient(#070d18 50%,#ffffff24 50%)}
+html[data-skin=mine] .page :is(.eventtile,.card,.spins-feature,.mat-card,.gacha-panel,.mat-words-panel,.story,.bio-toc,.eventbody,
+ .winter-lore-chapter,.winter-lore-intro,.treasure-riddles-empty,.tm-record,.ending,.winter-feature,.mat-terminal,.newyear-day) {
+ border-radius:0!important;
+ border:3px solid #5b6270!important;
+ box-shadow:var(--frame)!important;
+}
+html[data-skin=mine] .page :is(.eventtile,.card,.mat-card):is(:hover,:focus-visible) {
+ border-color:#bbfa7c!important;transform:translateY(-3px);
+}
+html[data-skin=mine] .page :is(.mat-card,.card,.eventtile) {transition:transform .13s steps(2),border-color .13s}
+html[data-skin=mine] .page :is(.newyear-flag,.treasure-new-label,.eventmeta span,.bio-facts>div,.gacha-panel,.winter-video,.winter-video-card,.winter-lore-chapter-head,video,.quote,.mat-words-inner,.mat-screen,.mat-console-wrap) {border-radius:0!important}
+html[data-skin=mine] .page .eventmeta span {font-size:15px;line-height:1.55;border-width:2px}
+html[data-skin=mine] .page :is(.eventtile .tile-copy,.scene-copy,.book-copy,.mat-card-copy) p {font-size:18px!important;line-height:1.55;color:#e4e9f4}
+html[data-skin=mine] .page .tile-copy h2 {font-size:clamp(27px,3.8vw,46px)!important}
+html[data-skin=mine] .page :is(.cast-art,.north) .tile-copy h2 {font-size:clamp(22px,3.15vw,36px)!important}
+html[data-skin=mine] .page .scene-copy h1 {font-size:clamp(31px,5vw,62px)!important}
+html[data-skin=mine] .page .cast-art .scene-copy h1 {font-size:clamp(26px,3.7vw,46px)!important}
+html[data-skin=mine] .page :is(.mat-card,.eventbody,.story,.winter-lore-body,.book-copy,.tm-record,.treasure-riddles-empty,.winter-lore-chapter) h2 {font-size:clamp(21px,2.7vw,33px)!important}
+html[data-skin=mine] .page .mat-card h2 {font-size:clamp(22px,2.46vw,30px)!important}
+html[data-skin=mine] .page .book-copy h3 {font-size:clamp(22px,2.4vw,27px)!important}
+html[data-skin=mine] .page .story {padding:clamp(18px,4vw,40px);background:#121822}
+html[data-skin=mine] .page :is(.story,.bio,.eventbody,.winter-lore-body,.treasure-riddles-empty,.tm-record,.gacha-panel) :is(p,li) {font-size:19px;line-height:1.72}
+html[data-skin=mine] .page .story p {color:#e2e4ec}
+html[data-skin=mine] .page .bio-toc button {padding:8px 14px;font-size:16px}
+html[data-skin=mine] .page .mat-card-copy {max-width:86%}
+html[data-skin=mine] #weekly-spins .spins-dates div {font-size:17px}
+html[data-skin=mine] #weekly-spins #spins-title {font-size:clamp(23px,3vw,38px)!important}
+html[data-skin=mine] #home .sectionhead {gap:12px;flex-wrap:wrap}
+html[data-skin=mine] .footer {background:#0d1421;color:#b5c3d6;border-top:3px solid #090f19;font-size:15px}
+html[data-skin=mine] body:has(#void.active) {background:#000}
+@media(max-width:980px) {
+ html[data-skin=mine] .page .mat-card-copy {padding:20px;max-width:96%}
+ html[data-skin=mine] .page .eventhero {padding-block:40px 32px}
+ html[data-skin=mine] .page :is(.eventtile .tile-copy,.scene-copy,.book-copy,.mat-card-copy) p {font-size:17px!important}
+}
+@media(max-width:600px) {
+ html[data-skin=mine] .page .eventhero h1,html[data-skin=mine] .page .mat-index-wrap h1 {font-size:clamp(26px,7vw,36px)!important}
+ html[data-skin=mine] .page :is(.scene-copy,.tile-copy,.eventbody,.story,.winter-lore-body,.treasure-riddles-empty) {padding-inline:16px!important}
+ html[data-skin=mine] .page .tile-copy h2 {font-size:clamp(22px,6.6vw,32px)!important}
+ html[data-skin=mine] .page .scene-copy h1 {font-size:clamp(26px,7.5vw,36px)!important}
+ html[data-skin=mine] .page :is(.story,.bio,.eventbody,.winter-lore-body,.treasure-riddles-empty,.tm-record,.gacha-panel) :is(p,li) {font-size:17px}
+ html[data-skin=mine] .page :is(.btn,.tile-cta,.mat-card-link,.backlink,.mat-characters-back) {font-size:15px!important;padding:10px 12px!important}
+ html[data-skin=mine] .page .eventmeta span {font-size:14px}
+}
+
+/* Inventory-style settings and notification journal */
+html[data-skin=mine] :is(#appearance,#updates-panel .updates-window) {
+ background:var(--stone)!important;
+ border-radius:0;border:4px solid #87909b;
+ box-shadow:inset 4px 4px #ffffff42,inset -4px -4px #070d18,0 0 0 4px #070d18,0 14px 0 #0005;
+ scrollbar-color:#91bf58 #0e1621;
+ color:#f4f4f4;
+}
+html[data-skin=mine] #appearance {padding:22px;width:min(438px,93vw);font-size:18px}
+html[data-skin=mine] #appearance::backdrop {background:#070e20a8;backdrop-filter:none}
+html[data-skin=mine] #appearance h2 {font-size:clamp(23px,6vw,31px);color:#fff3bf;margin:3px 0 22px}
+html[data-skin=mine] #appearance legend {font-size:17px;color:#ffe9a4}
+html[data-skin=mine] #appearance fieldset:not(#sound-mixer) label {
+ padding:7px 12px;gap:12px;border-radius:0;border:2px solid #090f1a;
+ background:#364251;color:#f9f9ff;box-shadow:var(--bevel);text-shadow:2px 2px #0f1726;
+}
+html[data-skin=mine] #appearance fieldset:not(#sound-mixer) label:has(:checked) {background:#355d2d;border-color:#bcfc83}
+html[data-skin=mine] #appearance label .sample {border-radius:0;height:40px;width:50px;flex-shrink:0}
+html[data-skin=mine] #appearance label:has([name=skin]):hover {outline:2px solid #f1ffe6}
+html[data-skin=mine] #appearance [name=skin] {
+ appearance:none;box-sizing:border-box;cursor:pointer;width:20px;height:20px;flex:none;
+ border-radius:0;border:2px solid #92a1ae;background:#0d1620;box-shadow:inset 2px 2px #0006;
+}
+html[data-skin=mine] #appearance [name=skin]:checked {border-color:#dcffb1;background:#a4f15b;box-shadow:inset 0 0 0 3px #162c10}
+html[data-skin=mine] #appearance fieldset+p {display:none}
+html[data-skin=mine] #appearance :is(.sound-control,#post-toggle) {color:white;font-size:17px}
+html[data-skin=mine] #appearance :is(#sound-enabled,#post-toggle span) {border-radius:0;background:#0c1320;box-shadow:inset 0 0 0 2px #0008}
+html[data-skin=mine] #appearance :is(#sound-enabled:checked,#post-toggle[aria-checked=true] span) {background:#4a8d39}
+html[data-skin=mine] #appearance :is(#sound-enabled,#post-toggle span)::before {border-radius:0;box-shadow:inset -3px -3px #a9b5b7}
+html[data-skin=mine] #appearance #sound-mixer label {font-size:16px;line-height:1.35}
+html[data-skin=mine] #appearance #sound-mixer output {color:var(--green)}
+html[data-skin=mine] #sound-mixer input::-webkit-slider-runnable-track {border-radius:0;height:8px;background:linear-gradient(to right,#71ad47 var(--level),#090e1b var(--level))}
+html[data-skin=mine] #sound-mixer input::-webkit-slider-thumb {width:15px;height:18px;margin-top:-5px;border-radius:0;background:#e8eccc;box-shadow:inset -3px -3px #919d8c,0 0 0 2px #142114}
+html[data-skin=mine] #sound-mixer input::-moz-range-track {height:7px;background:linear-gradient(to right,#71ad47 var(--level),#090e1b var(--level))}
+html[data-skin=mine] #sound-mixer input::-moz-range-thumb {border-radius:0;background:#e8eccc}
+html[data-skin=mine] #post-info {font-size:16px;color:#c5cfdf}
+html[data-skin=mine] #updates-panel .updates-window h2 {font-size:clamp(22px,5vw,36px);color:#fff3bf}
+html[data-skin=mine] :is(#updates-panel .updates-entry,#updates-toast,#updates-toast button,.updates-launch-status,.updates-latest-icon,.updates-link,.toast-exclamation) {border-radius:0!important}
+html[data-skin=mine] #updates-panel .updates-entry {margin-block:14px;box-shadow:inset 0 0 0 2px #ffffff1f,0 3px #0a101d}
+html[data-skin=mine] #updates-panel .updates-entry h3 {font-size:clamp(17px,3vw,23px)!important;overflow-wrap:anywhere}
+html[data-skin=mine] #updates-panel .updates-entry :is(p,.updates-link) {font-size:16px;line-height:1.5}
+html[data-skin=mine] #updates-panel .updates-entry :is(.updates-entry-date,.updates-launch-status) {font-size:12px;letter-spacing:0}
+html[data-skin=mine] #updates-toast {border-width:3px;backdrop-filter:none}
+html[data-skin=mine] #updates-toast :is(strong,small,button) {letter-spacing:0;font-size:14px}
+html[data-skin=mine] #updates-toast #updates-toast-dismiss {font-size:24px}
+@media(max-width:420px) {
+ html[data-skin=mine] #appearance {padding:17px 13px}
+ html[data-skin=mine] #appearance fieldset:not(#sound-mixer) label {gap:8px;font-size:16px}
+ html[data-skin=mine] #appearance #sound-mixer label {font-size:14px}
+ html[data-skin=mine] #updates-panel {padding:14px}
+ html[data-skin=mine] #updates-panel .updates-window {padding:25px 14px 18px}
+ html[data-skin=mine] #updates-panel .updates-window h2 {padding-right:35px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-skin=mine] :is(.btn,.mat-card,.eventtile,.card,.tile-cta,header a) {transition:none!important;transform:none!important}
+}
